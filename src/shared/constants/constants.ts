@@ -18,3 +18,8 @@ export const ACCESS_TOKEN_LS_KEY = 'accessToken'
 
 export const SIGN_IN_SUCCESS_TITLE = 'Welcome to Lumos SuperAdmin!'
 export const SIGN_IN_SUCCESS_MESSAGE = 'Authentication Successful'
+
+export const VALIDATION_ERROR_COMMON_MESSAGE = 'Please check the data input'
+export const DOMAIN_EMAIL_CONFIRM_ERROR_MESSAGE = 'Email is not confirmed'
+export const DOMAIN_LOGIN_ERROR_MESSAGE = 'Invalid email or password'
+export const DOMAIN_LOGIN_NOT_FOUND_ERROR_MESSAGE = 'User or email is not found'

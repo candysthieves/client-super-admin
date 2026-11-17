@@ -27,7 +27,7 @@ export const passwordSchema = passwordBaseSchema.regex(PASSWORD_PATTERN, PASSWOR
 
 export const loginSchema = z.object({
   email: emailSchema,
-  password: passwordBaseSchema,
+  password: passwordSchema,
 })
 
 export const accessTokenResponseSchema = z.object({

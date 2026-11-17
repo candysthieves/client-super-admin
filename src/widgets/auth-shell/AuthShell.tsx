@@ -30,7 +30,7 @@ export function AuthShell({ children }: { children: ReactNode }) {
             <AuthShellContent>{children}</AuthShellContent>
           </Suspense>
         ) : (
-          'children'
+          children
         )}
       </div>
     </>

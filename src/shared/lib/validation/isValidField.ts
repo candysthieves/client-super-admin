@@ -1,0 +1,13 @@
+// isValidErrorLoginField !== isValidLoginField согласно ответам от бэкенда => далее будут две разных функции-валидатора:
+// используем для проверки Domain ошибки при sign-in
+import { VALID_LOGIN_ERROR_FIELDS, VALID_LOGIN_FIELDS } from '@/shared/constants'
+import { LoginErrorField, LoginField } from '@/shared/types'
+
+export const isValidErrorLoginField = (field: string): field is LoginErrorField => {
+  return VALID_LOGIN_ERROR_FIELDS.includes(field as LoginErrorField)
+}
+
+// используем для setError соотвествующего поля формы sign-in при Validation Error
+export const isValidLoginField = (field: string): field is LoginField => {
+  return VALID_LOGIN_FIELDS.includes(field as LoginField)
+}
