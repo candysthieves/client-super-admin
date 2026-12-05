@@ -1,5 +1,5 @@
 import type { z } from 'zod'
-import { ResponseValidationError } from '@/shared/api'
+import { ResponseValidationError } from '@/shared/api/base/responseValidationError'
 
 export const validateResponse = <S extends z.ZodTypeAny>(
   url: string,

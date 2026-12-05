@@ -30,13 +30,13 @@ A web-based administrative panel **Superadmin** for managing system users. The a
 - 🔐 Sign In
 - 📜 Users list
   - Uploaded files
-  - Payments
+  - PaymentsList
   - Followers
   - Following
 - 📊 Statistics
   - Users
   - Photos
-- 📰Payments list
+- 📰PaymentsList list
 - ❓ Forgot Password
 - 📧 Posts list
 

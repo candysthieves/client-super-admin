@@ -1,6 +1,6 @@
-import { ApiError } from '@/shared/api'
+import { ApiError, isAccessTokenError, isErrorResponse } from '@/shared/api'
+import { refreshAccessToken } from '@/shared/api/base/refreshAccessToken'
 import { ACCESS_TOKEN_LS_KEY, NEXT_PUBLIC_API_URL } from '@/shared/constants'
-import { isAccessTokenError, isErrorResponse, refreshAccessToken } from '@/shared/lib/utils'
 
 let refreshPromise: null | Promise<string> = null
 

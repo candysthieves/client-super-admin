@@ -1,11 +1,11 @@
 import { UseFormSetError } from 'react-hook-form'
-import { ApiError, ErrorStatus } from '@/shared/api'
+import { ApiError, ErrorStatus, isErrorResponse } from '@/shared/api'
 import {
+  DOMAIN_ADMIN_INVALID_CREDENTIALS_MESSAGE,
   DOMAIN_EMAIL_CONFIRM_ERROR_MESSAGE,
   DOMAIN_LOGIN_ERROR_MESSAGE,
   DOMAIN_LOGIN_NOT_FOUND_ERROR_MESSAGE,
 } from '@/shared/constants'
-import { isErrorResponse } from '@/shared/lib/utils'
 import { isValidErrorLoginField } from '@/shared/lib/validation'
 import { LoginRequest } from '@/shared/types'
 
@@ -62,6 +62,14 @@ export function mapLoginDomainError(
       setError('email', {
         type: 'server',
         message: DOMAIN_LOGIN_NOT_FOUND_ERROR_MESSAGE,
+      })
+      return true
+
+    // Admin / moderator access permission
+    case ErrorStatus.AdminInvalidCredentials:
+      setError('email', {
+        type: 'server',
+        message: DOMAIN_ADMIN_INVALID_CREDENTIALS_MESSAGE,
       })
       return true
 

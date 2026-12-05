@@ -30,7 +30,7 @@ export const mobileMenuItems: NavigationItem[] = [
     href: '/payments',
     icon: <CreditCardOutline />,
     id: 'payments list',
-    label: 'Payments list',
+    label: 'PaymentsList list',
   },
   {
     activeIcon: <ImageOutline />,

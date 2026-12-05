@@ -1,7 +1,6 @@
 import type { UseFormSetError } from 'react-hook-form'
-import { ApiError, ErrorStatus } from '@/shared/api'
+import { ApiError, ErrorStatus, isErrorResponse } from '@/shared/api'
 import { VALIDATION_ERROR_COMMON_MESSAGE } from '@/shared/constants'
-import { isErrorResponse } from '@/shared/lib/utils'
 import { isValidLoginField } from '@/shared/lib/validation'
 import { LoginRequest } from '@/shared/types'
 

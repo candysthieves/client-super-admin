@@ -1,6 +1,4 @@
 export * from './toast'
-export { LogoutModal } from './modal/LogoutModal'
-export { AppHeader } from './components/AppHeader/AppHeader'
 export { GlobalLoader } from './loader/GlobalLoader/GlobalLoader'
 export { GlobalSpinner } from './loader/GlobalSpinner/GlobalSpinner'
 export { FormInput } from './form-controls/FormInput'

@@ -1,0 +1,22 @@
+@use '@/shared/ui/styles/mixins' as *;
+
+.headerWrapper {
+  position: fixed;
+  z-index: 100;
+  top: 0;
+  right: 0;
+  left: 0;
+}
+
+.headerPlaceholder {
+  min-height: $header-height;
+  background-color: var(--color-dark-700);
+}
+
+.layout {
+  @include container;
+
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}

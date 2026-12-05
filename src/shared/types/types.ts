@@ -2,11 +2,11 @@ import { z } from 'zod'
 import {
   accessTokenResponseSchema,
   apiErrorResponseSchema,
+  errorMessageSchema,
   loginResponseSchema,
   loginSchema,
   userResponseSchema,
-} from '@/entities/admin/model/schemas/admin-schemas'
-import { errorMessageSchema } from '@/shared/lib'
+} from '@/shared/model/schemas'
 
 // Auth
 export type AccessTokenResponse = z.infer<typeof accessTokenResponseSchema>
@@ -17,3 +17,5 @@ export type LoginResponse = z.infer<typeof loginResponseSchema>
 export type UserResponse = z.infer<typeof userResponseSchema>
 export type LoginErrorField = 'credentials' | 'email'
 export type LoginField = keyof LoginRequest
+
+export type UserProfile = { userId: string }

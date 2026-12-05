@@ -23,3 +23,5 @@ export const VALIDATION_ERROR_COMMON_MESSAGE = 'Please check the data input'
 export const DOMAIN_EMAIL_CONFIRM_ERROR_MESSAGE = 'Email is not confirmed'
 export const DOMAIN_LOGIN_ERROR_MESSAGE = 'Invalid email or password'
 export const DOMAIN_LOGIN_NOT_FOUND_ERROR_MESSAGE = 'User or email is not found'
+export const DOMAIN_ADMIN_INVALID_CREDENTIALS_MESSAGE =
+  'Access denied: your account does not have administrator or moderator privileges'
