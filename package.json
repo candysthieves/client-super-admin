@@ -21,7 +21,7 @@
     "dev:server": "nodemon src/json-server/index.js"
   },
   "dependencies": {
-    "@candy.thieves/ui-kit-lumos": "^0.0.79",
+    "@candy.thieves/ui-kit-lumos": "^0.0.80",
     "@hookform/resolvers": "^7.0.6",
     "@it-incubator/prettier-config": "^0.1.2",
     "@it-incubator/stylelint-config": "^2.0.0",
