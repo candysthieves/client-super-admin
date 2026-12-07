@@ -3,7 +3,7 @@
 import { MutationCache, QueryCache, QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
 import { useState, ReactNode } from 'react'
-import { showGlobalError } from '@/shared/lib/utils'
+import { showGlobalError } from '@/shared/ui/lib'
 
 export const QueryProviders = ({ children }: { children: ReactNode }) => {
   const [queryClient] = useState(

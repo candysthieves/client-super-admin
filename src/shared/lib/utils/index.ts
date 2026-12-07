@@ -1,1 +1,1 @@
-export { showGlobalError } from './show-global-error'
+export { getGlobalErrorMessage } from './get-global-error-message'
