@@ -1,5 +1,5 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query'
-import type { LoginRequest } from '@/shared/types'
+import type { LoginRequest } from '@/shared/model'
 import { ACCESS_TOKEN_LS_KEY } from '@/shared/constants'
 import { authKeys } from '../../../auth-keys'
 import { login } from '../../api'

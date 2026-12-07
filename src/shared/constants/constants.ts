@@ -1,4 +1,5 @@
-import { LoginErrorField, LoginField } from '@/shared/types'
+import type { LoginField } from '@/shared/model'
+import type { LoginErrorField } from '@/shared/types'
 
 export const APP_NAME = 'LumosSuperAdmin'
 export const NEXT_PUBLIC_API_URL = process.env.NEXT_PUBLIC_API_URL

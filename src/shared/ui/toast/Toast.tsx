@@ -2,7 +2,7 @@
 
 import { Alert } from '@candy.thieves/ui-kit-lumos'
 import toast from 'react-hot-toast'
-import { ErrorMessageResponse } from '@/shared/types'
+import type { ErrorMessageResponse } from '@/shared/model'
 
 type ToastMessageProps = {
   duration?: number

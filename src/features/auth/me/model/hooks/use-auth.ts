@@ -1,6 +1,6 @@
 'use client'
 
-import type { UserResponse } from '@/shared/types'
+import type { UserResponse } from '@/shared/model'
 import { useAuthMe } from '../queries/use-auth-me'
 
 type UseAuthReturn = {

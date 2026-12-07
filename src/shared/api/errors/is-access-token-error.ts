@@ -1,4 +1,4 @@
-import type { ApiErrorResponse } from '@/shared/types'
+import type { ApiErrorResponse } from '@/shared/model'
 import { ErrorStatus } from '@/shared/config/api/error-status'
 import { isErrorResponse } from './is-error-response'
 

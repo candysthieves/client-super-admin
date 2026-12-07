@@ -1,5 +1,5 @@
 import type { UseFormSetError } from 'react-hook-form'
-import type { LoginRequest } from '@/shared/types'
+import type { LoginRequest } from '@/shared/model'
 import { ApiError, isErrorResponse } from '@/shared/api'
 import { ErrorStatus } from '@/shared/config/api/error-status'
 import {

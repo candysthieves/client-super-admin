@@ -1,7 +1,8 @@
+import type { LoginField } from '@/shared/model'
+import type { LoginErrorField } from '@/shared/types'
 // isValidErrorLoginField !== isValidLoginField согласно ответам от бэкенда => далее будут две разных функции-валидатора:
 // используем для проверки Domain ошибки при sign-in
 import { VALID_LOGIN_ERROR_FIELDS, VALID_LOGIN_FIELDS } from '@/shared/constants'
-import { LoginErrorField, LoginField } from '@/shared/types'
 
 export const isValidErrorLoginField = (field: string): field is LoginErrorField => {
   return VALID_LOGIN_ERROR_FIELDS.includes(field as LoginErrorField)

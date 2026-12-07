@@ -1,4 +1,4 @@
-import type { AccessTokenResponse } from '@/shared/types'
+import type { AccessTokenResponse } from '@/shared/model'
 import { ACCESS_TOKEN_LS_KEY, NEXT_PUBLIC_API_URL } from '@/shared/constants'
 import { ApiError } from '../apiError'
 

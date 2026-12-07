@@ -59,3 +59,11 @@ export const userResponseSchema = z.object({
   isEmailConfirmed: z.boolean(),
   subscription_type: accountTypeSchema,
 })
+
+export type AccessTokenResponse = z.infer<typeof accessTokenResponseSchema>
+export type ErrorMessageResponse = z.infer<typeof errorMessageSchema>
+export type ApiErrorResponse = z.infer<typeof apiErrorResponseSchema>
+export type LoginRequest = z.infer<typeof loginSchema>
+export type LoginField = keyof LoginRequest
+export type LoginResponse = z.infer<typeof loginResponseSchema>
+export type UserResponse = z.infer<typeof userResponseSchema>

@@ -1,4 +1,4 @@
-import type { ApiErrorResponse } from '@/shared/types'
+import type { ApiErrorResponse } from '@/shared/model'
 
 export function isErrorResponse(value: unknown): value is ApiErrorResponse {
   if (typeof value !== 'object' || value === null) {
