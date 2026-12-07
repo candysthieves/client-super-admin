@@ -1,9 +1,9 @@
 import type { UseFormSetError } from 'react-hook-form'
+import type { LoginRequest } from '@/shared/types'
 import { ApiError, isErrorResponse } from '@/shared/api'
 import { ErrorStatus } from '@/shared/config/api/error-status'
 import { VALIDATION_ERROR_COMMON_MESSAGE } from '@/shared/constants'
 import { isValidLoginField } from '@/shared/lib'
-import { LoginRequest } from '@/shared/types'
 
 export function mapLoginValidationError(
   error: ApiError,

@@ -1,7 +1,7 @@
 'use client'
 
-import { getGlobalErrorMessage } from '@/shared/lib'
-import { ToastError } from '@/shared/ui'
+import { getGlobalErrorMessage } from '../../api'
+import { ToastError } from '../../ui'
 
 export function showGlobalError(error: unknown) {
   const result = getGlobalErrorMessage(error)

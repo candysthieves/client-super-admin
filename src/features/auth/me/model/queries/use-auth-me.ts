@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { useSyncExternalStore } from 'react'
-import { authKeys } from '@/features/auth'
 import { ACCESS_TOKEN_LS_KEY } from '@/shared/constants'
+import { authKeys } from '../../../auth-keys'
 import { authMe } from '../../api/auth-me'
 
 // localStorage isn't available during SSR, and reading it synchronously in the render body

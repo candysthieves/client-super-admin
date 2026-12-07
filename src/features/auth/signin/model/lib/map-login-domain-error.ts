@@ -1,4 +1,5 @@
-import { UseFormSetError } from 'react-hook-form'
+import type { UseFormSetError } from 'react-hook-form'
+import type { LoginRequest } from '@/shared/types'
 import { ApiError, isErrorResponse } from '@/shared/api'
 import { ErrorStatus } from '@/shared/config/api/error-status'
 import {
@@ -8,7 +9,6 @@ import {
   DOMAIN_LOGIN_NOT_FOUND_ERROR_MESSAGE,
 } from '@/shared/constants'
 import { isValidErrorLoginField } from '@/shared/lib'
-import { LoginRequest } from '@/shared/types'
 
 /**
  * Specific auth/login Domain errors:
