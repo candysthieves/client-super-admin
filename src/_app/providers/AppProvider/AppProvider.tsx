@@ -1,8 +1,8 @@
 'use client'
 
 import { ReactNode } from 'react'
-import { QueryProviders } from '@/_app/providers'
 import { ToastContainer } from '@/_app/ui/ToastContainer'
+import { QueryProviders } from '../QueryProviders'
 
 export const AppProvider = ({ children }: { children: ReactNode }) => {
   return (
