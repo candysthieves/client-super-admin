@@ -1,7 +1,7 @@
 'use client'
 
-import { useAuthMe } from '@/features/auth/me/model/queries/use-auth-me'
-import { UserResponse } from '@/shared/types'
+import type { UserResponse } from '@/shared/types'
+import { useAuthMe } from '../queries/use-auth-me'
 
 type UseAuthReturn = {
   user: null | UserResponse

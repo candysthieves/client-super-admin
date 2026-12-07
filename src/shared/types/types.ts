@@ -6,7 +6,7 @@ import {
   loginResponseSchema,
   loginSchema,
   userResponseSchema,
-} from '@/shared/model/schemas'
+} from '@/shared/model'
 
 // Auth
 export type AccessTokenResponse = z.infer<typeof accessTokenResponseSchema>

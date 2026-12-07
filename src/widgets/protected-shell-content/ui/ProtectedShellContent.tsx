@@ -2,7 +2,7 @@
 
 import { usePathname, useRouter } from 'next/navigation'
 import { ReactNode, useEffect } from 'react'
-import { useAuth } from '@/features/auth/me/model/hooks'
+import { useAuth } from '@/features/auth/me'
 import s from './ProtectedShellContent.module.scss'
 
 export const ProtectedShellContent = ({ children }: { children: ReactNode }) => {

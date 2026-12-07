@@ -1,9 +1,9 @@
 'use client'
 
 import { Suspense, ReactNode } from 'react'
-import { useAuth } from '@/features/auth/me/model/hooks'
+import { useAuth } from '@/features/auth/me'
 import { GlobalLoader } from '@/shared/ui'
-import { AppHeader } from '@/widgets/app-header/ui'
+import { AppHeader } from '@/widgets/app-header'
 import { AuthShellContent } from '@/widgets/auth-shell-content'
 import s from './AuthShell.module.scss'
 

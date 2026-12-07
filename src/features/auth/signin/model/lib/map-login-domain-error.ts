@@ -6,7 +6,7 @@ import {
   DOMAIN_LOGIN_ERROR_MESSAGE,
   DOMAIN_LOGIN_NOT_FOUND_ERROR_MESSAGE,
 } from '@/shared/constants'
-import { isValidErrorLoginField } from '@/shared/lib/validation'
+import { isValidErrorLoginField } from '@/shared/lib'
 import { LoginRequest } from '@/shared/types'
 
 /**

@@ -1,5 +1,5 @@
 import { requestValidated } from '@/shared/api'
-import { userResponseSchema } from '@/shared/model/schemas'
+import { userResponseSchema } from '@/shared/model'
 import { UserResponse } from '@/shared/types'
 
 // method: 'GET'

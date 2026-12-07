@@ -1,5 +1,5 @@
 import { requestValidated } from '@/shared/api'
-import { loginResponseSchema } from '@/shared/model/schemas'
+import { loginResponseSchema } from '@/shared/model'
 import { LoginRequest, LoginResponse } from '@/shared/types'
 
 export const login = (data: LoginRequest): Promise<LoginResponse> => {

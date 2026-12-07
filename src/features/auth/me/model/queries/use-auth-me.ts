@@ -1,8 +1,8 @@
 import { useQuery } from '@tanstack/react-query'
 import { useSyncExternalStore } from 'react'
 import { authKeys } from '@/features/auth'
-import { authMe } from '@/features/auth/me/api'
 import { ACCESS_TOKEN_LS_KEY } from '@/shared/constants'
+import { authMe } from '../../api/auth-me'
 
 // localStorage isn't available during SSR, and reading it synchronously in the render body
 // makes the client's first (pre-hydration) render disagree with the server's — a hydration

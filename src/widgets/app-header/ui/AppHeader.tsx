@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useState } from 'react'
 import { LogoutModal } from '@/features/auth/logout'
-import { useAuth } from '@/features/auth/me/model/hooks'
+import { useAuth } from '@/features/auth/me'
 import { mobileHeaderItems } from '@/shared/navigation'
 
 export const AppHeader = () => {

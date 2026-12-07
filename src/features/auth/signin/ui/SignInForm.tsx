@@ -8,7 +8,7 @@ import { mapLoginDomainError, mapLoginValidationError } from '@/features/auth/si
 import { useLogin } from '@/features/auth/signin/model/mutations/use-login'
 import { ApiError, isErrorResponse } from '@/shared/api'
 import { SIGN_IN_SUCCESS_MESSAGE, SIGN_IN_SUCCESS_TITLE } from '@/shared/constants'
-import { loginSchema } from '@/shared/model/schemas'
+import { loginSchema } from '@/shared/model'
 import { LoginRequest } from '@/shared/types'
 import { FormInput, FormPasswordInput, ToastError, ToastSuccess } from '@/shared/ui'
 import s from './SignInForm.module.scss'
