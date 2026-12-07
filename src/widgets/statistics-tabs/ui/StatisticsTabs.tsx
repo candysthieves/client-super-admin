@@ -7,7 +7,7 @@ import {
   STATISTICS_TAB_ICONS,
   STATISTICS_TAB_LABELS,
   StatisticsPart,
-} from '@/widgets/statistics-tabs'
+} from '../model/tabs'
 import s from './StatisticsTabs.module.scss'
 
 type StatisticsTabsProps = {
