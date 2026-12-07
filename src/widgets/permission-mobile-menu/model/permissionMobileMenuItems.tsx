@@ -1,7 +1,9 @@
 import type { ReactNode } from 'react'
 import { CreditCardOutline, ImageOutline, Person, TrendingUp } from '@candy.thieves/ui-kit-lumos'
+import { Permissions } from '@/features/permissions/permissions'
+import { Permission } from '@/features/permissions/types'
 
-type NavigationItem = {
+type MenuItem = {
   id: string
   label: string
   href?: ((userId: string) => string) | string
@@ -9,13 +11,18 @@ type NavigationItem = {
   activeIcon: ReactNode
 }
 
-export const mobileMenuItems: NavigationItem[] = [
+export type PermissionMenuItem = MenuItem & {
+  permission?: Permission
+}
+
+export const permissionMobileMenuItems: PermissionMenuItem[] = [
   {
     activeIcon: <Person />,
     href: '/users',
     icon: <Person />,
     id: 'users list',
     label: 'Users list',
+    permission: Permissions.UsersRead,
   },
   {
     activeIcon: <TrendingUp />,
@@ -23,6 +30,7 @@ export const mobileMenuItems: NavigationItem[] = [
     icon: <TrendingUp />,
     id: 'statistics',
     label: 'Statistics',
+    permission: Permissions.StatisticsRead,
   },
 
   {
@@ -31,6 +39,7 @@ export const mobileMenuItems: NavigationItem[] = [
     icon: <CreditCardOutline />,
     id: 'payments list',
     label: 'PaymentsList list',
+    permission: Permissions.PaymentsRead,
   },
   {
     activeIcon: <ImageOutline />,
@@ -38,5 +47,6 @@ export const mobileMenuItems: NavigationItem[] = [
     icon: <ImageOutline />,
     id: 'posts list',
     label: 'Posts list',
+    permission: Permissions.PostsRead,
   },
 ]

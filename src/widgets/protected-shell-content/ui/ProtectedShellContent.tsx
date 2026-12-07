@@ -8,15 +8,15 @@ import s from './ProtectedShellContent.module.scss'
 export const ProtectedShellContent = ({ children }: { children: ReactNode }) => {
   const pathname = usePathname()
   const router = useRouter()
-  const { isAuthenticated, isLoading, isHydrated } = useAuth()
+  const { isAuthenticated, isHydrated, isLoading, isSessionResolved } = useAuth()
 
   const isPublicRoute = pathname === '/'
 
   useEffect(() => {
-    if (isHydrated && !isLoading && !isAuthenticated && !isPublicRoute) {
+    if (isSessionResolved && !isAuthenticated && !isPublicRoute) {
       router.replace('/')
     }
-  }, [isAuthenticated, isHydrated, isLoading, isPublicRoute, router])
+  }, [isSessionResolved, isAuthenticated, isPublicRoute, router])
 
   if (!isHydrated || isLoading || (!isAuthenticated && !isPublicRoute)) {
     return <div>Loading....</div> // change Loading... later

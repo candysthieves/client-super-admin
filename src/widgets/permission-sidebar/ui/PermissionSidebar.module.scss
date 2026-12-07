@@ -1,0 +1,12 @@
+@use '@/shared/ui/styles/mixins' as *;
+
+.sidebar {
+  position: sticky;
+  top: $header-height;
+  flex-shrink: 0;
+  height: calc(100vh - $header-height);
+
+  @include media-tablet {
+    display: none;
+  }
+}

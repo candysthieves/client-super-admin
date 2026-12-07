@@ -16,30 +16,3 @@
   position: relative;
   min-width: 0;
 }
-
-.sidebar {
-  position: sticky;
-  top: $header-height;
-  flex-shrink: 0;
-  height: calc(100vh - $header-height);
-
-  @include media-tablet {
-    display: none;
-  }
-}
-
-.bottomNavigation {
-  display: none;
-
-  @include media-tablet {
-    position: fixed;
-    z-index: 100;
-    bottom: 0;
-    left: 0;
-
-    display: block;
-
-    width: 100%;
-    height: $header-height;
-  }
-}
