@@ -1,5 +1,6 @@
 import { UseFormSetError } from 'react-hook-form'
-import { ApiError, ErrorStatus, isErrorResponse } from '@/shared/api'
+import { ApiError, isErrorResponse } from '@/shared/api'
+import { ErrorStatus } from '@/shared/config/api/error-status'
 import {
   DOMAIN_ADMIN_INVALID_CREDENTIALS_MESSAGE,
   DOMAIN_EMAIL_CONFIRM_ERROR_MESSAGE,

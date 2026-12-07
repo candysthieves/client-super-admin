@@ -1,5 +1,4 @@
 export { ApiError } from './apiError'
-export { ErrorStatus } from './errors/enum/error-status'
 export { request } from './base/request'
 export { requestValidated } from './base/requestValidated'
 export * from './errors'

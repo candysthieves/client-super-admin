@@ -1,5 +1,6 @@
-import { ErrorStatus, isErrorResponse } from '@/shared/api'
-import { ApiErrorResponse } from '@/shared/types'
+import type { ApiErrorResponse } from '@/shared/types'
+import { ErrorStatus } from '@/shared/config/api/error-status'
+import { isErrorResponse } from './is-error-response'
 
 export function isAccessTokenError(value: unknown): value is ApiErrorResponse {
   if (!isErrorResponse(value)) {

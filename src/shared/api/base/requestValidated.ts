@@ -1,6 +1,6 @@
 import type { z } from 'zod'
-import { request } from '@/shared/api'
-import { validateResponse } from '@/shared/api/base/validateResponse'
+import { request } from './request'
+import { validateResponse } from './validateResponse'
 
 export const requestValidated = async <S extends z.ZodTypeAny>(
   url: string,

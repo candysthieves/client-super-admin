@@ -36,8 +36,8 @@
 //   ToastError({ messages: 'Something went wrong' })
 // }
 
-import { ApiError } from '@/shared/api'
-import { ResponseValidationError } from '@/shared/api/base/responseValidationError'
+import { ApiError } from '../apiError'
+import { ResponseValidationError } from '../base/responseValidationError'
 
 export type GlobalErrorMessage = {
   title?: string

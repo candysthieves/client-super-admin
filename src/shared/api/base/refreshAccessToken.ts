@@ -1,6 +1,6 @@
-import { ApiError } from '@/shared/api'
+import type { AccessTokenResponse } from '@/shared/types'
 import { ACCESS_TOKEN_LS_KEY, NEXT_PUBLIC_API_URL } from '@/shared/constants'
-import { AccessTokenResponse } from '@/shared/types'
+import { ApiError } from '../apiError'
 
 export const refreshAccessToken = async (): Promise<string> => {
   const response = await fetch(`${NEXT_PUBLIC_API_URL}/auth/refresh-token`, {

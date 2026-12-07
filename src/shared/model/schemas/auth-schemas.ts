@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { ErrorStatus } from '@/shared/api'
+import { ErrorStatus } from '@/shared/config/api/error-status'
 import {
   PASSWORD_PATTERN,
   PASSWORD_PATTERN_MESSAGE,
