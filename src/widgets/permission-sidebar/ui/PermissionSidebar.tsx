@@ -1,6 +1,6 @@
 import { LogOut, Sidebar } from '@candy.thieves/ui-kit-lumos'
 import Link from 'next/link'
-import { usePermissions } from '@/features/permissions/use-permissions'
+import { usePermissions } from '@/features/permissions'
 import { permissionSidebarItems } from '@/widgets/permission-sidebar/model'
 import s from './PermissionSidebar.module.scss'
 

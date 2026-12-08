@@ -1,10 +1,10 @@
 'use client'
 
+import type { ReactNode } from 'react'
 import { useRouter } from 'next/navigation'
-import { ReactNode } from 'react'
 import { useEffect } from 'react'
-import { Permission } from '@/features/permissions/types'
-import { usePermissions } from './use-permissions'
+import type { Permission } from '../../model/types'
+import { usePermissions } from '../../model/use-permissions'
 
 type Props = {
   permission: Permission

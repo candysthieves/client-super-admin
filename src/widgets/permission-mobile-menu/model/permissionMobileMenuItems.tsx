@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react'
 import { CreditCardOutline, ImageOutline, Person, TrendingUp } from '@candy.thieves/ui-kit-lumos'
-import { Permissions } from '@/features/permissions/permissions'
-import { Permission } from '@/features/permissions/types'
+import { Permissions, type Permission } from '@/features/permissions'
 
 type MenuItem = {
   id: string

@@ -5,8 +5,7 @@ import {
   SidebarItem,
   TrendingUp,
 } from '@candy.thieves/ui-kit-lumos'
-import { Permissions } from '@/features/permissions/permissions'
-import { Permission } from '@/features/permissions/types'
+import { Permissions, type Permission } from '@/features/permissions'
 
 export type PermissionSidebarItem = SidebarItem & {
   permission?: Permission

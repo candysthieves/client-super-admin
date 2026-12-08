@@ -1,9 +1,6 @@
 import { usePathname, useSearchParams } from 'next/navigation'
 import { permissionMobileMenuItems } from '@/widgets/permission-mobile-menu/model'
-import {
-  PermissionSidebarItem,
-  permissionSidebarItems,
-} from '@/widgets/permission-sidebar/model/permissionSidebarItems'
+import { PermissionSidebarItem, permissionSidebarItems } from '@/widgets/permission-sidebar/model'
 
 export function useActiveMenuItem(userId?: string) {
   const pathname = usePathname()

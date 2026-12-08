@@ -1,6 +1,6 @@
 import { Menu } from '@candy.thieves/ui-kit-lumos'
 import Link from 'next/link'
-import { usePermissions } from '@/features/permissions/use-permissions'
+import { usePermissions } from '@/features/permissions'
 import { permissionMobileMenuItems } from '@/widgets/permission-mobile-menu/model'
 import s from './PermissionMobileMenu.module.scss'
 

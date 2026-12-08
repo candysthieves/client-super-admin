@@ -1,7 +1,7 @@
 'use client'
 
-import { useAuth } from '@/features/auth/me/model/hooks'
-import { Permission } from '@/features/permissions/types'
+import { useAuth } from '@/features/auth/me'
+import type { Permission } from './types'
 
 export const usePermissions = () => {
   const { user, isSessionResolved } = useAuth()
