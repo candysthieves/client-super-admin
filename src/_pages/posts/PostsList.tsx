@@ -1,3 +1,3 @@
 export const PostsList = () => {
-  return <div>Posts list page content</div>
+  return <>Posts list page content</>
 }

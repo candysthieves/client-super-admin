@@ -1,3 +1,3 @@
 export const PaymentsList = () => {
-  return <div>Payments list page content</div>
+  return <>Payments list page content</>
 }

@@ -1,9 +1,8 @@
 'use client'
 
 import { usePathname, useRouter } from 'next/navigation'
-import { ReactNode, useEffect } from 'react'
+import { useEffect, type ReactNode } from 'react'
 import { useAuth } from '@/features/auth/me'
-import s from './ProtectedShellContent.module.scss'
 
 export const ProtectedShellContent = ({ children }: { children: ReactNode }) => {
   const pathname = usePathname()
@@ -22,5 +21,5 @@ export const ProtectedShellContent = ({ children }: { children: ReactNode }) => 
     return <div>Loading....</div> // change Loading... later
   }
 
-  return <main className={s.content}>{children}</main>
+  return <>{children}</>
 }

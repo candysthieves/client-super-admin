@@ -30,9 +30,9 @@ export async function Statistics({ searchParams }: StatisticsPageProps) {
   }
 
   return (
-    <div>
+    <>
       <StatisticsTabs part={part} />
       <div>{CONTENT[part]}</div>
-    </div>
+    </>
   )
 }
