@@ -2,8 +2,8 @@
 
 import { Button, Modal, Typography } from '@candy.thieves/ui-kit-lumos'
 import { useRouter } from 'next/navigation'
-import { useLogout } from '@/features/auth'
 import { ToastWarning } from '@/shared/ui'
+import { useLogout } from '../../model/mutations/use-logout'
 import s from './LogoutModal.module.scss'
 
 type LogoutModalProps = {
