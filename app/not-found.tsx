@@ -5,7 +5,7 @@ import s from './not-found-error.module.scss'
 
 export default function NotFound() {
   return (
-    <main className={s.notFoundContainer}>
+    <section className={s.notFoundContainer}>
       <div className={s.notFoundContent}>
         <UniversalLottie animationName={'robot-404-fixed'} className={s.animationWrapper} />
 
@@ -19,6 +19,6 @@ export default function NotFound() {
           Back to Home
         </Button>
       </div>
-    </main>
+    </section>
   )
 }

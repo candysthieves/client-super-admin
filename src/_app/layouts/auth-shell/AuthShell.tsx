@@ -25,7 +25,7 @@ export function AuthShell({ children }: { children: ReactNode }) {
         <GlobalLoader />
       </div>
 
-      <div className={s.layout}>
+      <main className={s.layout}>
         {isSessionResolved && isAuthenticated ? (
           <Suspense fallback={null}>
             <AuthShellContent>{children}</AuthShellContent>
@@ -33,7 +33,7 @@ export function AuthShell({ children }: { children: ReactNode }) {
         ) : (
           children
         )}
-      </div>
+      </main>
     </>
   )
 }

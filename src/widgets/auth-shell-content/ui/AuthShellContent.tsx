@@ -36,7 +36,7 @@ export const AuthShellContent = ({ children }: { children: ReactNode }) => {
 
       <LogoutModal open={logoutOpen} onClose={() => setLogoutOpen(false)} />
 
-      <main className={s.content}>{children}</main>
+      <div className={s.content}>{children}</div>
 
       {!isMobileMenuHidden && (
         <div className={s.bottomNavigation}>
