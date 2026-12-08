@@ -21,6 +21,8 @@
     "dev:server": "nodemon src/json-server/index.js"
   },
   "dependencies": {
+    "@apollo/client": "^4.3.9",
+    "@apollo/client-integration-nextjs": "^0.14.5",
     "@candy.thieves/ui-kit-lumos": "^0.0.80",
     "@hookform/resolvers": "^7.0.6",
     "@it-incubator/prettier-config": "^0.1.2",
@@ -34,6 +36,7 @@
     "eslint-plugin-import": "^2.32.0",
     "eslint-plugin-perfectionist": "^5.13.0",
     "eslint-plugin-react-hooks": "^7.1.1",
+    "graphql": "^17.1.0",
     "lint-staged": "^17.6.0",
     "next": "16.4.6",
     "react": "19.3.0",
@@ -41,6 +44,7 @@
     "react-hook-form": "^7.92.0",
     "react-hot-toast": "^2.6.1",
     "react-loading-skeleton": "^3.5.0",
+    "rxjs": "^7.8.2",
     "sass": "^1.108.2",
     "socket.io-client": "^4.8.4",
     "zod": "^4.6.7"
