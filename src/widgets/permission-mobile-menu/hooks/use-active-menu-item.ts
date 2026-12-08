@@ -1,13 +1,16 @@
-import { SidebarItem } from '@candy.thieves/ui-kit-lumos'
 import { usePathname, useSearchParams } from 'next/navigation'
-import { mobileMenuItems, sidebarItems } from '@/shared/navigation'
+import { permissionMobileMenuItems } from '@/widgets/permission-mobile-menu/model'
+import {
+  PermissionSidebarItem,
+  permissionSidebarItems,
+} from '@/widgets/permission-sidebar/model/permissionSidebarItems'
 
 export function useActiveMenuItem(userId?: string) {
   const pathname = usePathname()
   const searchParams = useSearchParams()
 
   // Select link to highlight in Sidebar and Menu
-  const getActiveId = (items: SidebarItem[]) => {
+  const getActiveId = (items: PermissionSidebarItem[]) => {
     const action = searchParams.get('action')
 
     const exactMatch = items.find(item => {
@@ -31,7 +34,7 @@ export function useActiveMenuItem(userId?: string) {
   }
 
   return {
-    sidebarId: getActiveId(sidebarItems),
-    mobileMenuId: getActiveId(mobileMenuItems),
+    sidebarId: getActiveId(permissionSidebarItems),
+    mobileMenuId: getActiveId(permissionMobileMenuItems),
   }
 }

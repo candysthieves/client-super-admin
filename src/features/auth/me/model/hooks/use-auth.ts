@@ -8,6 +8,7 @@ type UseAuthReturn = {
   isLoading: boolean
   isAuthenticated: boolean
   isHydrated: boolean
+  isSessionResolved: boolean
 }
 
 export function useAuth(): UseAuthReturn {
@@ -18,6 +19,6 @@ export function useAuth(): UseAuthReturn {
     isLoading,
     isAuthenticated: !!user,
     isHydrated,
-    // isAuthenticated: true,
+    isSessionResolved: isHydrated && !isLoading,
   }
 }
