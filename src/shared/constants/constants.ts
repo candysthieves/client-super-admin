@@ -1,4 +1,3 @@
-import type { LoginField } from '@/shared/model'
 import type { LoginErrorField } from '@/shared/types'
 
 export const APP_NAME = 'LumosSuperAdmin'
@@ -12,7 +11,7 @@ export const PASSWORD_PATTERN =
 
 export const PASSWORD_PATTERN_MESSAGE = `Password must contain at least one uppercase / lowercase letter, one digit and may have one special character`
 
-export const VALID_LOGIN_FIELDS: LoginField[] = ['email', 'password'] as const
+export const VALID_LOGIN_FIELDS = ['email', 'password'] as const
 export const VALID_LOGIN_ERROR_FIELDS: LoginErrorField[] = ['email', 'credentials'] as const
 
 export const ACCESS_TOKEN_LS_KEY = 'accessToken'
