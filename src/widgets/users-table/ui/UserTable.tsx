@@ -20,10 +20,12 @@ import { useState } from 'react'
 import type { User } from '@/entities/user'
 import { MOCK_USERS } from '@/entities/user'
 import { formatDate } from '@/shared/lib'
+import { SortArrows } from '@/shared/ui'
 import s from './UserTable.module.scss'
 
-const USERS_PER_PAGE = 8
 const DEFAULT_PAGE = 1
+const DEFAULT_PAGE_SIZE = 8
+const PAGE_SIZE_OPTIONS = [8, 16, 24]
 
 type UserStatusFilter = 'all' | 'blocked' | 'notBlocked'
 
@@ -49,7 +51,7 @@ const getFilteredUsers = (users: User[], statusFilter: UserStatusFilter) => {
     return users.filter(user => !user.isBanned)
   }
 
-  return users
+  return [...users]
 }
 
 const compareUsers = (a: User, b: User, field: SortField) => {
@@ -100,15 +102,16 @@ const getActionItems = (user: User, handlers: ActionHandlers) => [
 export const UserTable = () => {
   const router = useRouter()
   const [page, setPage] = useState(DEFAULT_PAGE)
+  const [pageSize, setPageSize] = useState(DEFAULT_PAGE_SIZE)
   const [sortState, setSortState] = useState<SortState>(null)
   const [statusFilter, setStatusFilter] = useState<UserStatusFilter>('all')
 
   const filteredUsers = getFilteredUsers(MOCK_USERS, statusFilter)
   const sortedUsers = getSortedUsers(filteredUsers, sortState)
-  const totalPages = Math.max(1, Math.ceil(sortedUsers.length / USERS_PER_PAGE))
+  const totalPages = Math.max(1, Math.ceil(sortedUsers.length / pageSize))
   const currentPage = Math.min(Math.max(page, DEFAULT_PAGE), totalPages)
-  const startIndex = (currentPage - 1) * USERS_PER_PAGE
-  const users = sortedUsers.slice(startIndex, startIndex + USERS_PER_PAGE)
+  const startIndex = (currentPage - 1) * pageSize
+  const users = sortedUsers.slice(startIndex, startIndex + pageSize)
 
   const handleDeleteUser = (user: User) => {
     console.log(`Delete user: id=${user.id}, username=${user.username}`)
@@ -145,6 +148,11 @@ export const UserTable = () => {
     setPage(DEFAULT_PAGE)
   }
 
+  const handlePageSizeChange = (nextPageSize: number) => {
+    setPageSize(nextPageSize)
+    setPage(DEFAULT_PAGE)
+  }
+
   const actionHandlers: ActionHandlers = {
     onDeleteUser: handleDeleteUser,
     onMoreInformation: handleMoreInformation,
@@ -160,10 +168,7 @@ export const UserTable = () => {
       <TableHeaderCell aria-sort={ariaSort}>
         <button className={s.sortButton} onClick={() => handleSort(field)} type={'button'}>
           {label}
-          <span aria-hidden={'true'} className={s.sortArrows}>
-            <span className={s.sortArrow} data-active={direction === 'asc'} />
-            <span className={s.sortArrow} data-active={direction === 'desc'} />
-          </span>
+          <SortArrows direction={direction} />
         </button>
       </TableHeaderCell>
     )
@@ -220,14 +225,15 @@ export const UserTable = () => {
           ))}
         </TableBody>
       </Table>
-      {totalPages > 1 && (
+      {(totalPages > 1 || pageSize !== DEFAULT_PAGE_SIZE) && (
         <Pagination
           className={s.pagination}
           currentPage={currentPage}
           onPageChange={setPage}
+          onPageSizeChange={handlePageSizeChange}
           pageCount={totalPages}
-          pageSize={USERS_PER_PAGE}
-          pageSizeOptions={[USERS_PER_PAGE]}
+          pageSize={pageSize}
+          pageSizeOptions={PAGE_SIZE_OPTIONS}
         />
       )}
     </>

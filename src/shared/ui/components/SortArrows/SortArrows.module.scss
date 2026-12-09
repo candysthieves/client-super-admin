@@ -1,0 +1,32 @@
+@use '@/shared/ui/styles/mixins' as *;
+
+.arrows {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  margin-left: 0.125rem;
+}
+
+.arrow {
+  @include transition-basic(border-color);
+  @include width-height(0);
+
+  border-right: 0.188rem solid transparent;
+  border-left: 0.188rem solid transparent;
+}
+
+.arrow:first-child {
+  border-bottom: 0.25rem solid var(--color-dark-100);
+}
+
+.arrow:last-child {
+  border-top: 0.25rem solid var(--color-dark-100);
+}
+
+.arrow[data-active='true']:first-child {
+  border-bottom-color: var(--color-light-100);
+}
+
+.arrow[data-active='true']:last-child {
+  border-top-color: var(--color-light-100);
+}
