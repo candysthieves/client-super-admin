@@ -1,3 +1,5 @@
+import { UserTable } from '@/widgets/users-table'
+
 export const UsersList = () => {
-  return <>Users list page content</>
+  return <UserTable />
 }

@@ -74,22 +74,16 @@ ul {
   z-index: 105 !important;
 }
 
-// react-remove-scroll (Radix Dialog scroll lock) writes onto body[data-scroll-locked]:
-//   1. `margin-right: <scrollbar width>px !important` — its own compensation for
-//      the scrollbar it hides. `scrollbar-gutter: stable` on the root already
-//      keeps that space reserved while the lock is on, so the margin is a second
-//      compensation: it narrows the centred column and shifts the sticky sidebar.
-//   2. `padding-top: <body margin-top>px` — 0 here — which drops the offset that
-//      reserves room for the fixed header, so the content jumps up under it.
-//   3. `position: relative !important`, which turns body into the containing
-//      block for portalled absolutely positioned overlays.
-// The layout is width-stable without any of this, so the lock is simply neutralised.
-html body[data-scroll-locked] {
-  position: static !important;
-  margin-right: 0 !important;
-  padding: $header-height 0 0 0 !important;
+// react-remove-scroll (Radix Select/Dialog) locks body scroll and adds compensation.
+// Lock the root scroller instead; neutralise body compensation so the stable
+// scrollbar gutter keeps the layout from shifting and sticky keeps working.
+html:has(body[data-scroll-locked]) {
+  overflow-y: hidden;
 }
 
-[data-radix-popper-content-wrapper] {
-  z-index: 105 !important;
+html body[data-scroll-locked] {
+  position: static !important;
+  overflow: visible !important;
+  margin-right: 0 !important;
+  padding: $header-height 0 0 0 !important;
 }

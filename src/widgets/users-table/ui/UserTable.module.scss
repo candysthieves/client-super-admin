@@ -1,0 +1,67 @@
+@use '@/shared/ui/styles/mixins' as *;
+
+.table {
+  margin-top: 1.5rem;
+}
+
+.bannedIndicator {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+}
+
+.statusCell {
+  width: 2rem;
+  padding-right: 0;
+  padding-left: 0.75rem;
+  text-align: center;
+}
+
+.actionsCell {
+  width: 5.5rem;
+  text-align: right;
+}
+
+.toolbar {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  margin-top: 3.75rem;
+}
+
+.filterSelect {
+  width: 14.625rem;
+  margin-left: auto;
+}
+
+.sortButton {
+  @include transition-basic(color);
+
+  cursor: pointer;
+
+  display: inline-flex;
+  gap: 0.25rem;
+  align-items: center;
+
+  padding: 0;
+  border: 0;
+
+  font: inherit;
+  color: inherit;
+
+  background: transparent;
+}
+
+.sortButton:hover {
+  color: var(--color-accent-100);
+}
+
+.sortButton:focus-visible {
+  outline: 2px solid var(--color-accent-700);
+  outline-offset: 2px;
+}
+
+.pagination {
+  margin-top: 2.25rem;
+  margin-bottom: 3rem;
+}
