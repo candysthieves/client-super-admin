@@ -50,6 +50,12 @@ export const apiErrorResponseSchema = z.object({
   errorsMessages: z.array(errorMessageSchema),
 })
 
+export const adminResponseSchema = z.object({
+  id: z.string(),
+  email: emailSchema,
+  createdAt: z.string(),
+})
+
 export const userResponseSchema = z.object({
   id: z.string(),
   email: emailSchema,
@@ -60,6 +66,8 @@ export const userResponseSchema = z.object({
   subscription_type: accountTypeSchema,
 })
 
+export const deleteUserErrorFieldSchema = z.enum(['userId', 'Admin'])
+
 export type AccessTokenResponse = z.infer<typeof accessTokenResponseSchema>
 export type ErrorMessageResponse = z.infer<typeof errorMessageSchema>
 export type ApiErrorResponse = z.infer<typeof apiErrorResponseSchema>
@@ -67,3 +75,5 @@ export type LoginRequest = z.infer<typeof loginSchema>
 export type LoginField = keyof LoginRequest
 export type LoginResponse = z.infer<typeof loginResponseSchema>
 export type UserResponse = z.infer<typeof userResponseSchema>
+export type AdminResponse = z.infer<typeof adminResponseSchema>
+export type DeleteUserErrorField = z.infer<typeof deleteUserErrorFieldSchema>
