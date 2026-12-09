@@ -55,11 +55,11 @@ export async function request<T>(input: string, init?: RequestInit): Promise<T> 
 
   /**
    * Refresh token error 401 - revalidate refresh token - logic starts
-   * In the case of simultaneous 401 errors, only one `/auth/refresh-token` request will execute,
+   * In the case of simultaneous 401 errors, only one `/admin/auth/refresh-token` request will execute,
    * while the others will wait for its result.
    *
    * Revalidate access token flow (not refresh token, refresh token is set in the HttpOnly cookies by backend):
-   * API request with token -> response 401 (access token invalid) -> refreshAccessToken() -> POST /auth/refresh-token ->
+   * API request with token -> response 401 (access token invalid) -> refreshAccessToken() -> POST /admin/auth/refresh-token ->
    * -> HttpOnly refreshToken auto sending -> response code 200 with body { accessToken: newToken } ->
    * -> localStorage.setItem(ACCESS_TOKEN_LS_KEY, 'new-token') -> resending the original initial request -> success code (200, ...)
    *
@@ -208,7 +208,7 @@ export async function request<T>(input: string, init?: RequestInit): Promise<T> 
  * In this scenario, the error propagates outward, allowing the AuthProvider or subsequent logic to treat the session as invalid.
  *
  * if access token and !!! refresh token !!! are invalid:
- *  GET /auth/me -> 401 -> POST /auth/refresh-token -> 401 -> localStorage.removeItem(ACCESS_TOKEN_LS_KEY) -> request() throws ApiError
+ *  GET /admin/auth/me -> 401 -> POST /admin/auth/refresh-token -> 401 -> localStorage.removeItem(ACCESS_TOKEN_LS_KEY) -> request() throws ApiError
  *
  * try {
  *   const user = await authMe()
@@ -226,7 +226,7 @@ export async function request<T>(input: string, init?: RequestInit): Promise<T> 
  * }
  */
 
-//                      GET /auth/me
+//                      GET /admin/auth/me
 //                           │
 //                           ↓
 //                         401
@@ -247,4 +247,4 @@ export async function request<T>(input: string, init?: RequestInit): Promise<T> 
 //  новый token    logout
 //        │
 //        ↓
-//  повторить request GET /auth/me
+//  повторить request GET /admin/auth/me
