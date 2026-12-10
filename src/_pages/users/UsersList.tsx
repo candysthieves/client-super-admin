@@ -13,6 +13,7 @@ export function UsersList() {
 
   return (
     <div>
+      {/*@ts-expect-error Apollo returns `user` as `unknown` until codegen types are generated // ToDO refactor later when types by GraphQL schema will be generated*/}
       {data.users.map(user => (
         <div key={user.id}>{user.username}</div>
       ))}
