@@ -5,6 +5,6 @@ import { permissionSchema } from '../../../../permissions/model/schemas/permissi
 export const meResponseSchema = z.object({
   id: z.string(),
   email: emailSchema,
-  createdAt: z.string(),
+  createdAt: z.iso.datetime(),
   permissions: z.array(permissionSchema),
 })
