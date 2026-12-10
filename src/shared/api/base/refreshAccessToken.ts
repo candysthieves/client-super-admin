@@ -3,7 +3,7 @@ import { ACCESS_TOKEN_LS_KEY, NEXT_PUBLIC_API_URL } from '@/shared/constants'
 import { ApiError } from '../apiError'
 
 export const refreshAccessToken = async (): Promise<string> => {
-  const response = await fetch(`${NEXT_PUBLIC_API_URL}/auth/refresh-token`, {
+  const response = await fetch(`${NEXT_PUBLIC_API_URL}/admin/auth/refresh-token`, {
     method: 'POST',
     credentials: 'include',
     headers: {

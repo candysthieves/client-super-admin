@@ -1,10 +1,10 @@
 'use client'
 
-import type { UserResponse } from '@/shared/model'
+import type { AdminResponse } from '@/shared/model'
 import { useAuthMe } from '../queries/use-auth-me'
 
 type UseAuthReturn = {
-  user: null | UserResponse
+  user: AdminResponse | null
   isLoading: boolean
   isAuthenticated: boolean
   isHydrated: boolean
