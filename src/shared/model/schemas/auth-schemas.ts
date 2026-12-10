@@ -53,7 +53,7 @@ export const apiErrorResponseSchema = z.object({
 export const adminResponseSchema = z.object({
   id: z.string(),
   email: emailSchema,
-  createdAt: z.string(),
+  createdAt: z.iso.datetime(),
 })
 
 export type AccessTokenResponse = z.infer<typeof accessTokenResponseSchema>
