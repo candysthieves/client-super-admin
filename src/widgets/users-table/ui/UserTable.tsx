@@ -21,7 +21,7 @@ import type { User } from '@/entities/user'
 import { MOCK_USERS } from '@/entities/user'
 import { formatDate } from '@/shared/lib'
 import { SortArrows } from '@/shared/ui'
-import type { ActionHandlers, SortField, SortState, UserStatusFilter } from '../model/types'
+import type { ActionHandlers, UsersTableQuery, UserStatusFilter } from '../model/types'
 import {
   DEFAULT_PAGE,
   DEFAULT_PAGE_SIZE,
@@ -29,6 +29,7 @@ import {
   USER_STATUS_FILTER_OPTIONS,
 } from '../model/constants'
 import { getFilteredUsers, getSortedUsers } from '../model/lib/users-table-utils'
+import { UserSortBy } from '../model/types'
 import s from './UserTable.module.scss'
 
 const getActionItems = (user: User, handlers: ActionHandlers) => [
@@ -56,11 +57,10 @@ export const UserTable = () => {
   const router = useRouter()
   const [page, setPage] = useState(DEFAULT_PAGE)
   const [pageSize, setPageSize] = useState(DEFAULT_PAGE_SIZE)
-  const [sortState, setSortState] = useState<SortState>(null)
-  const [statusFilter, setStatusFilter] = useState<UserStatusFilter>('all')
+  const [query, setQuery] = useState<UsersTableQuery>({ sort: null, statusFilter: 'all' })
 
-  const filteredUsers = getFilteredUsers(MOCK_USERS, statusFilter)
-  const sortedUsers = getSortedUsers(filteredUsers, sortState)
+  const filteredUsers = getFilteredUsers(MOCK_USERS, query.statusFilter)
+  const sortedUsers = getSortedUsers(filteredUsers, query.sort)
   const totalPages = Math.max(1, Math.ceil(sortedUsers.length / pageSize))
   const currentPage = Math.min(Math.max(page, DEFAULT_PAGE), totalPages)
   const startIndex = (currentPage - 1) * pageSize
@@ -82,22 +82,28 @@ export const UserTable = () => {
     router.push(`/users/${userId}`)
   }
 
-  const handleSort = (field: SortField) => {
-    setSortState(currentSortState => {
-      if (!currentSortState || currentSortState.field !== field) {
-        return { field, direction: 'asc' }
+  const handleSort = (field: UserSortBy) => {
+    setQuery(currentQuery => {
+      if (!currentQuery.sort || currentQuery.sort.field !== field) {
+        return { ...currentQuery, sort: { field, direction: 'asc' } }
       }
 
       return {
-        field,
-        direction: currentSortState.direction === 'asc' ? 'desc' : 'asc',
+        ...currentQuery,
+        sort: {
+          field,
+          direction: currentQuery.sort.direction === 'asc' ? 'desc' : 'asc',
+        },
       }
     })
     setPage(DEFAULT_PAGE)
   }
 
   const handleStatusFilterChange = (value: string) => {
-    setStatusFilter(value as UserStatusFilter)
+    setQuery(currentQuery => ({
+      ...currentQuery,
+      statusFilter: value as UserStatusFilter,
+    }))
     setPage(DEFAULT_PAGE)
   }
 
@@ -112,8 +118,8 @@ export const UserTable = () => {
     onToggleBan: handleToggleBan,
   }
 
-  const renderSortableHeader = (label: string, field: SortField) => {
-    const direction = sortState?.field === field ? sortState.direction : null
+  const renderSortableHeader = (label: string, field: UserSortBy) => {
+    const direction = query.sort?.field === field ? query.sort.direction : null
     const ariaSort =
       direction === 'asc' ? 'ascending' : direction === 'desc' ? 'descending' : 'none'
 
@@ -135,7 +141,7 @@ export const UserTable = () => {
           onValueChange={handleStatusFilterChange}
           options={USER_STATUS_FILTER_OPTIONS}
           triggerProps={{ 'aria-label': 'Filter users by status' }}
-          value={statusFilter}
+          value={query.statusFilter}
         />
       </div>
       <Table className={s.table}>
@@ -143,9 +149,9 @@ export const UserTable = () => {
           <TableRow>
             <TableHeaderCell aria-label={'Ban status'} className={s.statusCell} />
             <TableHeaderCell>User ID</TableHeaderCell>
-            {renderSortableHeader('Email', 'email')}
-            {renderSortableHeader('Username', 'username')}
-            {renderSortableHeader('Date added', 'createdAt')}
+            {renderSortableHeader('Email', UserSortBy.EMAIL)}
+            {renderSortableHeader('Username', UserSortBy.USERNAME)}
+            {renderSortableHeader('Date added', UserSortBy.CREATED_AT)}
             <TableHeaderCell className={s.actionsCell}>Actions</TableHeaderCell>
           </TableRow>
         </TableHead>

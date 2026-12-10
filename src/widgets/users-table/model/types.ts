@@ -1,12 +1,23 @@
 import type { User } from '@/entities/user'
 
+export enum UserSortBy {
+  CREATED_AT = 'createdAt',
+  EMAIL = 'email',
+  USERNAME = 'username',
+}
+
+export type SortDirection = 'asc' | 'desc'
+
 export type UserStatusFilter = 'all' | 'blocked' | 'notBlocked'
 
-export type SortField = 'createdAt' | 'email' | 'username'
-export type SortDirection = 'asc' | 'desc'
 export type SortState = null | {
-  field: SortField
+  field: UserSortBy
   direction: SortDirection
+}
+
+export type UsersTableQuery = {
+  sort: SortState
+  statusFilter: UserStatusFilter
 }
 
 export type ActionHandlers = {
