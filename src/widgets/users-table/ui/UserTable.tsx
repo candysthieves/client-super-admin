@@ -21,62 +21,15 @@ import type { User } from '@/entities/user'
 import { MOCK_USERS } from '@/entities/user'
 import { formatDate } from '@/shared/lib'
 import { SortArrows } from '@/shared/ui'
+import type { ActionHandlers, SortField, SortState, UserStatusFilter } from '../model/types'
+import {
+  DEFAULT_PAGE,
+  DEFAULT_PAGE_SIZE,
+  PAGE_SIZE_OPTIONS,
+  USER_STATUS_FILTER_OPTIONS,
+} from '../model/constants'
+import { getFilteredUsers, getSortedUsers } from '../model/lib/users-table-utils'
 import s from './UserTable.module.scss'
-
-const DEFAULT_PAGE = 1
-const DEFAULT_PAGE_SIZE = 8
-const PAGE_SIZE_OPTIONS = [8, 16, 24]
-
-type UserStatusFilter = 'all' | 'blocked' | 'notBlocked'
-
-const USER_STATUS_FILTER_OPTIONS: Array<{ label: string; value: UserStatusFilter }> = [
-  { label: 'Not selected', value: 'all' },
-  { label: 'Blocked', value: 'blocked' },
-  { label: 'Not Blocked', value: 'notBlocked' },
-]
-
-type SortField = 'createdAt' | 'email' | 'username'
-type SortDirection = 'asc' | 'desc'
-type SortState = null | {
-  field: SortField
-  direction: SortDirection
-}
-
-const getFilteredUsers = (users: User[], statusFilter: UserStatusFilter) => {
-  if (statusFilter === 'blocked') {
-    return users.filter(user => user.isBanned)
-  }
-
-  if (statusFilter === 'notBlocked') {
-    return users.filter(user => !user.isBanned)
-  }
-
-  return [...users]
-}
-
-const compareUsers = (a: User, b: User, field: SortField) => {
-  if (field === 'createdAt') {
-    return new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime()
-  }
-
-  return a[field].toLowerCase().localeCompare(b[field].toLowerCase())
-}
-
-const getSortedUsers = (users: User[], sortState: SortState) => {
-  if (!sortState) {
-    return users
-  }
-
-  const direction = sortState.direction === 'asc' ? 1 : -1
-
-  return [...users].sort((a, b) => compareUsers(a, b, sortState.field) * direction)
-}
-
-type ActionHandlers = {
-  onDeleteUser: (user: User) => void
-  onMoreInformation: (userId: string) => void
-  onToggleBan: (user: User) => void
-}
 
 const getActionItems = (user: User, handlers: ActionHandlers) => [
   {
