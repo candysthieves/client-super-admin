@@ -1,8 +1,10 @@
 // import { useApolloClient } from "@apollo/client/react";
 import { useMutation } from '@tanstack/react-query'
+import { ApiError, isErrorResponse } from '@/shared/api'
 // import { GET_ALL_USERS } from '@/entities/user/api'
 import { ToastError, ToastSuccess } from '@/shared/ui'
 import { deleteUser } from '../../api'
+import { mapDeleteUserDomainError } from '../lib'
 
 export const useDeleteUser = () => {
   // const apolloClient = useApolloClient() ToDO: add when Apollo client will be installed
@@ -24,11 +26,18 @@ export const useDeleteUser = () => {
       })
     },
 
-    onError: () => {
-      ToastError({
-        title: 'Delete failed',
-        messages: 'Failed to delete user. Please try again.',
-      })
+    onError: error => {
+      if (error instanceof ApiError) {
+        const isDomainError = mapDeleteUserDomainError(error)
+        if (isDomainError) {
+          ToastError({
+            title: 'Domain Error',
+            messages: error.data.errorsMessages,
+          })
+        }
+        return
+      }
+      ToastError({ messages: 'Something went wrong. Please try again.' })
     },
   })
 }
