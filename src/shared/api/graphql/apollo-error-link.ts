@@ -11,15 +11,15 @@ export const apolloErrorLink = new ErrorLink(({ error, operation, forward }) => 
     return
   }
 
-  const isTokenError = error.errors.some(graphQLError => {
-    return isAccessTokenError(graphQLError.extensions) || isAccessTokenError(graphQLError)
-  })
+  // const isTokenError = error.errors.some(graphQLError => {
+  //   return isAccessTokenError(graphQLError.extensions) || isAccessTokenError(graphQLError)
+  // })
 
-  if (!isTokenError) {
-    return
-  }
+  const isTokenError = error.errors.some(graphQLError =>
+    isAccessTokenError(graphQLError.extensions)
+  )
 
-  if (typeof window === 'undefined') {
+  if (!isTokenError || typeof window === 'undefined') {
     return
   }
 
@@ -32,3 +32,18 @@ export const apolloErrorLink = new ErrorLink(({ error, operation, forward }) => 
 })
 
 // предусмотрены оба варианта расположения REST-структуры ошибки — непосредственно в GraphQL error и в extensions
+// но делаем проверку только по extensions
+// - Ошибка 83 — недостаточно прав, refresh не запускается. - уточнить code 83
+// "extensions": {
+//   "code": 83,
+//     "errorsMessages": [
+//     {
+//       "field": "permissions",
+//       "message": "Insufficient permissions"
+//     }
+//   ]
+// }
+// - Ошибка AccessTokenInvalid — запускается refresh.
+// - Ошибка AccessTokenExpired — запускается refresh.
+// - Успешный refresh — исходный запрос повторяется с новым токеном.
+// - Неудачный refresh — access token удаляется.
