@@ -144,46 +144,48 @@ export const UserTable = () => {
           value={query.statusFilter}
         />
       </div>
-      <Table className={s.table}>
-        <TableHead>
-          <TableRow>
-            <TableHeaderCell aria-label={'Ban status'} className={s.statusCell} />
-            <TableHeaderCell>User ID</TableHeaderCell>
-            {renderSortableHeader('Email', UserSortBy.EMAIL)}
-            {renderSortableHeader('Username', UserSortBy.USERNAME)}
-            {renderSortableHeader('Date added', UserSortBy.CREATED_AT)}
-            <TableHeaderCell className={s.actionsCell}>Actions</TableHeaderCell>
-          </TableRow>
-        </TableHead>
-        <TableBody>
-          {users.map(user => (
-            <TableRow key={user.id}>
-              <TableCell className={s.statusCell}>
-                {user.isBanned && (
-                  <span
-                    aria-label={'Banned user'}
-                    className={s.bannedIndicator}
-                    role={'img'}
-                    title={'Banned user'}
-                  >
-                    <Block size={20} />
-                  </span>
-                )}
-              </TableCell>
-              <TableCell>{user.id}</TableCell>
-              <TableCell>{user.email}</TableCell>
-              <TableCell>{user.username}</TableCell>
-              <TableCell>{formatDate(user.createdAt)}</TableCell>
-              <TableCell className={s.actionsCell}>
-                <ActionMenu
-                  ariaLabel={`Actions for ${user.username}`}
-                  items={getActionItems(user, actionHandlers)}
-                />
-              </TableCell>
+      <div className={s.tableWrapper}>
+        <Table className={s.table}>
+          <TableHead>
+            <TableRow>
+              <TableHeaderCell aria-label={'Ban status'} className={s.statusCell} />
+              <TableHeaderCell>User ID</TableHeaderCell>
+              {renderSortableHeader('Email', UserSortBy.EMAIL)}
+              {renderSortableHeader('Username', UserSortBy.USERNAME)}
+              {renderSortableHeader('Date added', UserSortBy.CREATED_AT)}
+              <TableHeaderCell className={s.actionsCell}>Actions</TableHeaderCell>
             </TableRow>
-          ))}
-        </TableBody>
-      </Table>
+          </TableHead>
+          <TableBody>
+            {users.map(user => (
+              <TableRow key={user.id}>
+                <TableCell className={s.statusCell}>
+                  {user.isBanned && (
+                    <span
+                      aria-label={'Banned user'}
+                      className={s.bannedIndicator}
+                      role={'img'}
+                      title={'Banned user'}
+                    >
+                      <Block size={20} />
+                    </span>
+                  )}
+                </TableCell>
+                <TableCell>{user.id}</TableCell>
+                <TableCell>{user.email}</TableCell>
+                <TableCell>{user.username}</TableCell>
+                <TableCell>{formatDate(user.createdAt)}</TableCell>
+                <TableCell className={s.actionsCell}>
+                  <ActionMenu
+                    ariaLabel={`Actions for ${user.username}`}
+                    items={getActionItems(user, actionHandlers)}
+                  />
+                </TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </div>
       {(totalPages > 1 || pageSize !== DEFAULT_PAGE_SIZE) && (
         <Pagination
           className={s.pagination}
