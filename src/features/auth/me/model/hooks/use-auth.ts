@@ -1,13 +1,14 @@
 'use client'
 
-import type { AdminResponse } from '@/shared/model'
 import { useAuthMe } from '../queries/use-auth-me'
+import { MeResponse } from '../types'
 
 type UseAuthReturn = {
-  user: AdminResponse | null
+  user: MeResponse | null
   isLoading: boolean
   isAuthenticated: boolean
   isHydrated: boolean
+  isSessionResolved: boolean
 }
 
 export function useAuth(): UseAuthReturn {
@@ -18,6 +19,6 @@ export function useAuth(): UseAuthReturn {
     isLoading,
     isAuthenticated: !!user,
     isHydrated,
-    // isAuthenticated: true,
+    isSessionResolved: isHydrated && !isLoading,
   }
 }

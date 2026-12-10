@@ -1,7 +1,7 @@
-import type { AdminResponse } from '@/shared/model'
 import { requestValidated } from '@/shared/api'
-import { adminResponseSchema } from '@/shared/model'
+import type { MeResponse } from '../model/types'
+import { meResponseSchema } from '../model/schemas/me-schemas'
 
 // method: 'GET'
-export const authMe = (): Promise<AdminResponse> =>
-  requestValidated('/admin/auth/me', adminResponseSchema)
+export const authMe = (): Promise<MeResponse> =>
+  requestValidated('/admin/auth/me', meResponseSchema)
