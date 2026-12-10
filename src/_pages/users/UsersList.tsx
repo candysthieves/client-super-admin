@@ -1,22 +1,30 @@
 'use client'
 
-import { useSuspenseQuery } from '@apollo/client/react'
-import { GET_USERS } from '@/entities/user/api/graphql'
+import { useUsersQuery } from '@/entities/user'
+import { SortDirection, UserSortBy } from '@/shared/types'
 
 export function UsersList() {
-  const { data } = useSuspenseQuery(GET_USERS, {
-    variables: {
-      page: 1,
-      pageSize: 2,
-    },
+  const { data: usersCollection, error } = useUsersQuery({
+    page: 1,
+    pageSize: 8,
+    sortBy: UserSortBy.CreatedAt,
+    sortDirection: SortDirection.Desc,
   })
 
   return (
     <div>
-      {/*@ts-expect-error Apollo returns `user` as `unknown` until codegen types are generated // ToDO refactor later when types by GraphQL schema will be generated*/}
-      {data.users.map(user => (
+      {usersCollection.users.map(user => (
         <div key={user.id}>{user.username}</div>
       ))}
     </div>
   )
 }
+//
+// {
+//   users(page: 1, pageSize: 2, sortBy: USERNAME, sortDirection: DESC) {
+//   id
+//   username
+//   и тд...
+//   posts {}
+// }
+// }

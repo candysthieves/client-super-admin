@@ -17,7 +17,7 @@ import {
 } from '@candy.thieves/ui-kit-lumos'
 import { useRouter } from 'next/navigation'
 import { useState } from 'react'
-import type { User } from '@/entities/user'
+import type { User } from '@/entities/user' // ToDo delete this type for mocked data and use from: import {User} from "@/entities/user/model/types";
 import { MOCK_USERS } from '@/entities/user'
 import { DeleteUserConfirmModal, useDeleteUser } from '@/features/delete-user'
 import { formatDate } from '@/shared/lib'

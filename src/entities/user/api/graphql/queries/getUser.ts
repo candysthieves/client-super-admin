@@ -1,6 +1,7 @@
-import { gql } from '@apollo/client'
+import { gql, type TypedDocumentNode } from '@apollo/client'
+import type { GetUserQuery, GetUserQueryVariables } from './getUser.types'
 
-export const GET_USER = gql`
+export const GET_USER: TypedDocumentNode<GetUserQuery, GetUserQueryVariables> = gql`
   query GetUser($id: Int!) {
     user(id: $id) {
       id
