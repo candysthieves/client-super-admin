@@ -28,7 +28,7 @@ const DEFAULT_PAGE = 1
 const DEFAULT_PAGE_SIZE = 8
 const PAGE_SIZE_OPTIONS = [8, 16, 24]
 
-type UserStatusFilter = 'all' | 'blocked' | 'notBlocked'
+type UserStatusFilter = 'all' | 'blocked' | 'notBlocked' // change in accordance with backend contract
 
 const USER_STATUS_FILTER_OPTIONS: Array<{ label: string; value: UserStatusFilter }> = [
   { label: 'Not selected', value: 'all' },
@@ -36,8 +36,8 @@ const USER_STATUS_FILTER_OPTIONS: Array<{ label: string; value: UserStatusFilter
   { label: 'Not Blocked', value: 'notBlocked' },
 ]
 
-type SortField = 'createdAt' | 'email' | 'username'
-type SortDirection = 'asc' | 'desc'
+type SortField = 'createdAt' | 'email' | 'username' // change in accordance with backend contract
+type SortDirection = 'asc' | 'desc' // change in accordance with backend contract
 type SortState = null | {
   field: SortField
   direction: SortDirection
