@@ -3,11 +3,13 @@
 import type { PropsWithChildren } from 'react'
 import { ApolloLink, HttpLink } from '@apollo/client'
 import {
-  ApolloNextAppProvider,
   ApolloClient,
+  ApolloNextAppProvider,
   InMemoryCache,
 } from '@apollo/client-integration-nextjs'
-import { apolloAuthLink, apolloErrorLink } from '@/shared/api/graphql'
+import { apolloAuthLink } from '@/shared/api/graphql'
+import { createApolloErrorLink } from '@/shared/api/graphql'
+import { handleApolloGraphQLError } from './apolloErrorHandler'
 
 function makeClient() {
   const uri = process.env.NEXT_PUBLIC_GRAPHQL_URL
@@ -26,9 +28,13 @@ function makeClient() {
     },
   })
 
+  const errorLink = createApolloErrorLink({
+    onGraphQLError: handleApolloGraphQLError,
+  })
+
   return new ApolloClient({
     cache: new InMemoryCache(),
-    link: ApolloLink.from([apolloErrorLink, apolloAuthLink, httpLink]),
+    link: ApolloLink.from([errorLink, apolloAuthLink, httpLink]),
   })
 }
 
