@@ -1,7 +1,33 @@
-import { gql, type TypedDocumentNode } from '@apollo/client'
-import type { GetUsersQuery, GetUsersQueryVariables } from './getUsers.types'
+// import { gql, type TypedDocumentNode } from '@apollo/client'
+// import type { GetUsersQuery, GetUsersQueryVariables } from './getUsers.types'
+//
+// export const GET_USERS: TypedDocumentNode<GetUsersQuery, GetUsersQueryVariables> = gql`
+//   query GetUsers($page: Int!, $pageSize: Int!, $sortBy: UserSortBy, $sortDirection: SortDirection) {
+//     users(page: $page, pageSize: $pageSize, sortBy: $sortBy, sortDirection: $sortDirection) {
+//       id
+//       username
+//       createdAt
+//       firstName
+//       lastName
+//       isBanned
+//       email
+//       posts {
+//         id
+//         description
+//         images {
+//           fileId
+//           url
+//           height
+//           width
+//         }
+//       }
+//     }
+//   }
+// `
 
-export const GET_USERS: TypedDocumentNode<GetUsersQuery, GetUsersQueryVariables> = gql`
+import { graphql } from '@/shared/api/graphql/generated/gql'
+
+export const GET_USERS = graphql(/* GraphQL */ `
   query GetUsers($page: Int!, $pageSize: Int!, $sortBy: UserSortBy, $sortDirection: SortDirection) {
     users(page: $page, pageSize: $pageSize, sortBy: $sortBy, sortDirection: $sortDirection) {
       id
@@ -23,4 +49,4 @@ export const GET_USERS: TypedDocumentNode<GetUsersQuery, GetUsersQueryVariables>
       }
     }
   }
-`
+`)
