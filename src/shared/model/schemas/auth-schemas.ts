@@ -1,17 +1,6 @@
 import { z } from 'zod'
 import { ErrorStatus } from '@/shared/config/api/error-status'
-import {
-  PASSWORD_PATTERN,
-  PASSWORD_PATTERN_MESSAGE,
-  USERNAME_PATTERN,
-  USERNAME_PATTERN_MESSAGE,
-} from '@/shared/constants'
-
-export const usernameSchema = z
-  .string()
-  .min(6, 'Username must be longer than or equal to 6 characters')
-  .max(30, 'Username must be shorter than or equal to 30 characters')
-  .regex(USERNAME_PATTERN, USERNAME_PATTERN_MESSAGE)
+import { PASSWORD_PATTERN, PASSWORD_PATTERN_MESSAGE } from '../../constants'
 
 export const emailSchema = z
   .string()
@@ -30,16 +19,6 @@ export const loginSchema = z.object({
   password: passwordSchema,
 })
 
-export const accountTypeSchema = z.enum(['Personal', 'Business'], {
-  error: 'Please select an account type',
-})
-
-export const accessTokenResponseSchema = z.object({
-  accessToken: z.string(),
-})
-
-export const loginResponseSchema = accessTokenResponseSchema
-
 export const errorMessageSchema = z.object({
   field: z.string(),
   message: z.string(),
@@ -50,16 +29,15 @@ export const apiErrorResponseSchema = z.object({
   errorsMessages: z.array(errorMessageSchema),
 })
 
-export const adminResponseSchema = z.object({
-  id: z.string(),
-  email: emailSchema,
-  createdAt: z.iso.datetime(),
+export const accessTokenResponseSchema = z.object({
+  accessToken: z.string(),
 })
 
-export type AccessTokenResponse = z.infer<typeof accessTokenResponseSchema>
+export const loginResponseSchema = accessTokenResponseSchema
+
 export type ErrorMessageResponse = z.infer<typeof errorMessageSchema>
 export type ApiErrorResponse = z.infer<typeof apiErrorResponseSchema>
+export type AccessTokenResponse = z.infer<typeof accessTokenResponseSchema>
+export type LoginResponse = z.infer<typeof loginResponseSchema>
 export type LoginRequest = z.infer<typeof loginSchema>
 export type LoginField = keyof LoginRequest
-export type LoginResponse = z.infer<typeof loginResponseSchema>
-export type AdminResponse = z.infer<typeof adminResponseSchema>

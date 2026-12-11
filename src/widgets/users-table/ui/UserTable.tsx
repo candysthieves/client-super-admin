@@ -20,6 +20,7 @@ import { useRouter } from 'next/navigation'
 import { useState } from 'react'
 import type { User } from '@/entities/user'
 import { MOCK_USERS } from '@/entities/user'
+import { DeleteUserConfirmModal, useDeleteUser } from '@/features/delete-user'
 import { formatDate } from '@/shared/lib'
 import { SortArrows } from '@/shared/ui'
 import type { ActionHandlers, UsersTableQuery, UserStatusFilter } from '../model/types'
@@ -59,6 +60,8 @@ export const UserTable = () => {
   const [page, setPage] = useState(DEFAULT_PAGE)
   const [pageSize, setPageSize] = useState(DEFAULT_PAGE_SIZE)
   const [query, setQuery] = useState<UsersTableQuery>({ sort: null, statusFilter: 'all' })
+  const [selectedUser, setSelectedUser] = useState<null | User>(null)
+  const { mutate: deleteUser, isPending: isDeleting } = useDeleteUser()
 
   const filteredUsers = getFilteredUsers(MOCK_USERS, query.statusFilter)
   const sortedUsers = getSortedUsers(filteredUsers, query.sort)
@@ -68,7 +71,18 @@ export const UserTable = () => {
   const users = sortedUsers.slice(startIndex, startIndex + pageSize)
 
   const handleDeleteUser = (user: User) => {
-    console.log(`Delete user: id=${user.id}, username=${user.username}`)
+    // console.log(`Delete user: id=${user.id}, username=${user.username}`)
+    setSelectedUser(user)
+  }
+
+  const handleConfirmDelete = () => {
+    if (!selectedUser) return
+
+    deleteUser(selectedUser.id, {
+      onSettled: () => {
+        setSelectedUser(null)
+      },
+    })
   }
 
   const handleToggleBan = (user: User) => {
@@ -200,6 +214,14 @@ export const UserTable = () => {
           pageSizeOptions={PAGE_SIZE_OPTIONS}
         />
       )}
+
+      <DeleteUserConfirmModal
+        userName={selectedUser?.username}
+        open={!!selectedUser}
+        isPending={isDeleting}
+        onClose={() => setSelectedUser(null)}
+        onConfirm={handleConfirmDelete}
+      />
     </>
   )
 }

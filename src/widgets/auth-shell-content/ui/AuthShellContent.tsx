@@ -1,13 +1,15 @@
 'use client'
 
-import { clsx, LogOut, Menu, Sidebar } from '@candy.thieves/ui-kit-lumos'
-import Link from 'next/link'
+import type { ReactNode } from 'react'
+import { clsx } from '@candy.thieves/ui-kit-lumos'
 import { usePathname } from 'next/navigation'
-import { ReactNode, useState } from 'react'
+import { useState } from 'react'
 import { LogoutModal } from '@/features/auth/logout'
 import { useAuth } from '@/features/auth/me'
-import { useActiveMenuItem } from '@/shared/lib'
-import { isMobileMenuHiddenByPath, mobileMenuItems, sidebarItems } from '@/shared/navigation'
+import { useActiveMenuItem } from '@/widgets/permission-mobile-menu/hooks'
+import { isMobileMenuHiddenByPath } from '@/widgets/permission-mobile-menu/model'
+import { PermissionMobileMenu } from '@/widgets/permission-mobile-menu/ui'
+import { PermissionSidebar } from '@/widgets/permission-sidebar/ui'
 import s from './AuthShellContent.module.scss'
 
 export const AuthShellContent = ({ children }: { children: ReactNode }) => {
@@ -21,32 +23,22 @@ export const AuthShellContent = ({ children }: { children: ReactNode }) => {
 
   const userId = user?.id
 
+  const openLogoutModal = () => setLogoutOpen(true)
+
   return (
     <div className={clsx(s.container, s.containerAuthenticated)}>
-      <aside className={s.sidebar}>
-        <Sidebar
-          linkTag={Link}
-          userId={userId}
-          activeId={activeSidebarId}
-          items={sidebarItems}
-          logOutIcon={<LogOut />}
-          onLogout={() => setLogoutOpen(true)}
-        />
-      </aside>
+      <PermissionSidebar
+        userId={userId}
+        activeSidebarId={activeSidebarId}
+        onLogout={openLogoutModal}
+      />
 
       <LogoutModal open={logoutOpen} onClose={() => setLogoutOpen(false)} />
 
       <div className={s.content}>{children}</div>
 
       {!isMobileMenuHidden && (
-        <div className={s.bottomNavigation}>
-          <Menu
-            userId={userId}
-            linkTag={Link}
-            activeId={activeMobileMenuId}
-            items={mobileMenuItems}
-          />
-        </div>
+        <PermissionMobileMenu userId={userId} activeMobileMenuId={activeMobileMenuId} />
       )}
     </div>
   )

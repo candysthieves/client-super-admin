@@ -1,0 +1,16 @@
+@use '@/shared/ui/styles/mixins' as *;
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 2.625rem;
+}
+
+.controls {
+  @include flex(flex, space-between, center);
+}
+
+.userName {
+  font-weight: bold;
+  color: (var(--color-accent-500));
+}

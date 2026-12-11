@@ -1,0 +1,8 @@
+@use '@/shared/ui/styles/mixins' as *;
+
+.pageWrapper {
+  @include flex(flex, center, center);
+  @include width-height(100%, 100vh); // check when the layout with header be added
+
+  background-color: var(--color-dark-900);
+}

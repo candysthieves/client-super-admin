@@ -1,0 +1,17 @@
+@use '@/shared/ui/styles/mixins' as *;
+
+.navigation {
+  display: none;
+
+  @include media-tablet {
+    position: fixed;
+    z-index: 100;
+    bottom: 0;
+    left: 0;
+
+    display: block;
+
+    width: 100%;
+    height: $header-height;
+  }
+}

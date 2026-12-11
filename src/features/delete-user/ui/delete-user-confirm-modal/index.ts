@@ -1,0 +1,1 @@
+export { DeleteUserConfirmModal } from './DeleteUserConfirmModal'
