@@ -2,9 +2,9 @@ import { ACCESS_TOKEN_LS_KEY, NEXT_PUBLIC_API_URL } from '@/shared/constants'
 import { ApiError } from '../apiError'
 import { isAccessTokenError } from '../errors/is-access-token-error'
 import { isErrorResponse } from '../errors/is-error-response'
-import { refreshAccessTokenSingleFlight } from './refreshAccessTokenSingleFlight'
+import { refreshAccessToken } from './refreshAccessToken'
 
-const refreshPromise: null | Promise<string> = null
+let refreshPromise: null | Promise<string> = null
 
 export async function request<T>(input: string, init?: RequestInit): Promise<T> {
   const accessToken =
@@ -110,9 +110,14 @@ export async function request<T>(input: string, init?: RequestInit): Promise<T> 
          *
          * Other requests wait for the same Promise.
          */
+        if (!refreshPromise) {
+          refreshPromise = refreshAccessToken().finally(() => {
+            refreshPromise = null
+          })
+        }
         // waiting of the Promise ends
 
-        const newAccessToken = await refreshAccessTokenSingleFlight()
+        const newAccessToken = await refreshPromise
 
         /**
          * Retry the original request with the new access token.
