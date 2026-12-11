@@ -1,4 +1,5 @@
 import { z } from 'zod'
-import { meResponseSchema } from './schemas/me-schemas'
+import { meResponseSchema, userStatusSchema } from './schemas/me-schemas'
 
+export type UserStatus = z.infer<typeof userStatusSchema>
 export type MeResponse = z.infer<typeof meResponseSchema>
