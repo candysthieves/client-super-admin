@@ -28,8 +28,18 @@
 import { graphql } from '@/shared/api/graphql/generated/gql'
 
 export const GET_USERS = graphql(/* GraphQL */ `
-  query GetUsers($page: Int!, $pageSize: Int!, $sortBy: UserSortBy, $sortDirection: SortDirection) {
-    users(page: $page, pageSize: $pageSize, sortBy: $sortBy, sortDirection: $sortDirection) {
+  query GetUsers(
+    $page: Int!
+    $pageSize: Int!
+    $sortBy: UserSortBy
+    $sortDirection: SortDirection
+  ) {
+    users(
+      page: $page
+      pageSize: $pageSize
+      sortBy: $sortBy
+      sortDirection: $sortDirection
+    ) {
       id
       username
       createdAt
