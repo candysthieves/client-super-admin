@@ -22,10 +22,11 @@ function makeClient() {
     // Use an absolute URL for SSR
     uri,
     credentials: 'include',
-    fetchOptions: {
-      // Optional: Next.js-specific fetch options
-      // Note: This doesn't work with `export const dynamic = "force-static"`
-    },
+    // // // ToDo: check Отключаем серверное кэширование Next.js (запрещает использовать Next.js Data Cache для GrapHQL запросов)
+    // fetchOptions: {
+    //   cache: 'no-store',
+    // },
+    // //
   })
 
   const errorLink = createApolloErrorLink({
@@ -34,6 +35,18 @@ function makeClient() {
 
   return new ApolloClient({
     cache: new InMemoryCache(),
+
+    // // // ToDo: check GraphQL-запросы вообще не сохранялись в Apollo Cache
+    // defaultOptions: {
+    //   watchQuery: {
+    //     fetchPolicy: 'no-cache',
+    //   },
+    //   query: {
+    //     fetchPolicy: 'no-cache',
+    //   },
+    // },
+    // //
+
     link: ApolloLink.from([errorLink, apolloAuthLink, httpLink]),
   })
 }
