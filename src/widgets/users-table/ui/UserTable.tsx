@@ -18,23 +18,22 @@ import {
 } from '@candy.thieves/ui-kit-lumos'
 import { useRouter } from 'next/navigation'
 import { useState } from 'react'
-import type { User } from '@/entities/user'
-import { MOCK_USERS } from '@/entities/user'
+import { useUsersQuery } from '@/entities/user'
 import { DeleteUserConfirmModal, useDeleteUser } from '@/features/delete-user'
 import { formatDate } from '@/shared/lib'
+import { SortDirection, UserSortBy } from '@/shared/types'
 import { SortArrows } from '@/shared/ui'
-import type { ActionHandlers, UsersTableQuery, UserStatusFilter } from '../model/types'
+import type { ActionHandlers, TableUser, UserStatusFilter, UsersTableQuery } from '../model/types'
 import {
   DEFAULT_PAGE,
   DEFAULT_PAGE_SIZE,
   PAGE_SIZE_OPTIONS,
   USER_STATUS_FILTER_OPTIONS,
 } from '../model/constants'
-import { getFilteredUsers, getSortedUsers } from '../model/lib/users-table-utils'
-import { UserSortBy } from '../model/types'
+import { getFilteredUsers } from '../model/lib/users-table-utils'
 import s from './UserTable.module.scss'
 
-const getActionItems = (user: User, handlers: ActionHandlers) => [
+const getActionItems = (user: TableUser, handlers: ActionHandlers) => [
   {
     id: 'delete-user',
     icon: <PersonRemoveOutline size={18} />,
@@ -60,18 +59,20 @@ export const UserTable = () => {
   const [page, setPage] = useState(DEFAULT_PAGE)
   const [pageSize, setPageSize] = useState(DEFAULT_PAGE_SIZE)
   const [query, setQuery] = useState<UsersTableQuery>({ sort: null, statusFilter: 'all' })
-  const [selectedUser, setSelectedUser] = useState<null | User>(null)
+  const [selectedUser, setSelectedUser] = useState<null | TableUser>(null)
   const { mutate: deleteUser, isPending: isDeleting } = useDeleteUser()
+  const { data } = useUsersQuery({
+    page,
+    pageSize,
+    sortBy: query.sort?.field,
+    sortDirection: query.sort?.direction,
+  })
 
-  const filteredUsers = getFilteredUsers(MOCK_USERS, query.statusFilter)
-  const sortedUsers = getSortedUsers(filteredUsers, query.sort)
-  const totalPages = Math.max(1, Math.ceil(sortedUsers.length / pageSize))
-  const currentPage = Math.min(Math.max(page, DEFAULT_PAGE), totalPages)
-  const startIndex = (currentPage - 1) * pageSize
-  const users = sortedUsers.slice(startIndex, startIndex + pageSize)
+  const users = getFilteredUsers(data?.users ?? [], query.statusFilter)
+  const totalPages = Math.max(1, page + (users.length === pageSize ? 1 : 0))
+  const currentPage = page
 
-  const handleDeleteUser = (user: User) => {
-    // console.log(`Delete user: id=${user.id}, username=${user.username}`)
+  const handleDeleteUser = (user: TableUser) => {
     setSelectedUser(user)
   }
 
@@ -85,7 +86,7 @@ export const UserTable = () => {
     })
   }
 
-  const handleToggleBan = (user: User) => {
+  const handleToggleBan = (user: TableUser) => {
     const action = user.isBanned ? 'Unban' : 'Ban'
 
     console.log(
@@ -100,14 +101,17 @@ export const UserTable = () => {
   const handleSort = (field: UserSortBy) => {
     setQuery(currentQuery => {
       if (!currentQuery.sort || currentQuery.sort.field !== field) {
-        return { ...currentQuery, sort: { field, direction: 'asc' } }
+        return { ...currentQuery, sort: { field, direction: SortDirection.Asc } }
       }
 
       return {
         ...currentQuery,
         sort: {
           field,
-          direction: currentQuery.sort.direction === 'asc' ? 'desc' : 'asc',
+          direction:
+            currentQuery.sort.direction === SortDirection.Asc
+              ? SortDirection.Desc
+              : SortDirection.Asc,
         },
       }
     })
@@ -136,7 +140,11 @@ export const UserTable = () => {
   const renderSortableHeader = (label: string, field: UserSortBy) => {
     const direction = query.sort?.field === field ? query.sort.direction : null
     const ariaSort =
-      direction === 'asc' ? 'ascending' : direction === 'desc' ? 'descending' : 'none'
+      direction === SortDirection.Asc
+        ? 'ascending'
+        : direction === SortDirection.Desc
+          ? 'descending'
+          : 'none'
 
     return (
       <TableHeaderCell aria-sort={ariaSort}>
@@ -166,39 +174,47 @@ export const UserTable = () => {
               <TableRow>
                 <TableHeaderCell aria-label={'Ban status'} className={s.statusCell} />
                 <TableHeaderCell>User ID</TableHeaderCell>
-                {renderSortableHeader('Email', UserSortBy.EMAIL)}
-                {renderSortableHeader('Username', UserSortBy.USERNAME)}
-                {renderSortableHeader('Date added', UserSortBy.CREATED_AT)}
+                {renderSortableHeader('Email', UserSortBy.Email)}
+                {renderSortableHeader('Username', UserSortBy.UserName)}
+                {renderSortableHeader('Date added', UserSortBy.CreatedAt)}
                 <TableHeaderCell className={s.actionsCell}>Actions</TableHeaderCell>
               </TableRow>
             </TableHead>
             <TableBody>
-              {users.map(user => (
-                <TableRow key={user.id}>
-                  <TableCell className={s.statusCell}>
-                    {user.isBanned && (
-                      <span
-                        aria-label={'Banned user'}
-                        className={s.bannedIndicator}
-                        role={'img'}
-                        title={'Banned user'}
-                      >
-                        <Block size={20} />
-                      </span>
-                    )}
-                  </TableCell>
-                  <TableCell>{user.id}</TableCell>
-                  <TableCell>{user.email}</TableCell>
-                  <TableCell>{user.username}</TableCell>
-                  <TableCell>{formatDate(user.createdAt)}</TableCell>
-                  <TableCell className={s.actionsCell}>
-                    <ActionMenu
-                      ariaLabel={`Actions for ${user.username}`}
-                      items={getActionItems(user, actionHandlers)}
-                    />
+              {users.length > 0 ? (
+                users.map(user => (
+                  <TableRow key={user.id}>
+                    <TableCell className={s.statusCell}>
+                      {user.isBanned && (
+                        <span
+                          aria-label={'Banned user'}
+                          className={s.bannedIndicator}
+                          role={'img'}
+                          title={'Banned user'}
+                        >
+                          <Block size={20} />
+                        </span>
+                      )}
+                    </TableCell>
+                    <TableCell>{user.id}</TableCell>
+                    <TableCell>{user.email}</TableCell>
+                    <TableCell>{user.username}</TableCell>
+                    <TableCell>{formatDate(String(user.createdAt))}</TableCell>
+                    <TableCell className={s.actionsCell}>
+                      <ActionMenu
+                        ariaLabel={`Actions for ${user.username}`}
+                        items={getActionItems(user, actionHandlers)}
+                      />
+                    </TableCell>
+                  </TableRow>
+                ))
+              ) : (
+                <TableRow>
+                  <TableCell className={s.emptyCell} colSpan={6}>
+                    No users found
                   </TableCell>
                 </TableRow>
-              ))}
+              )}
             </TableBody>
           </Table>
         </Scroll>
