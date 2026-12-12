@@ -7,21 +7,22 @@ type DeleteUserConfirmModalProps = {
   userName?: string
   open: boolean
   isPending: boolean
-  onClose: () => void
-  onConfirm: () => void
+  onCloseAction: () => void
+  onConfirmAction: () => void
 }
 
 export const DeleteUserConfirmModal = ({
   userName = '',
   open,
   isPending,
-  onClose,
-  onConfirm,
+  onCloseAction,
+  onConfirmAction,
 }: DeleteUserConfirmModalProps) => {
   return (
     <Modal
+      className={s.modal}
       open={open}
-      onClose={onClose}
+      onClose={onCloseAction}
       modalTitle={'Delete user'}
       size={'s'}
       showHeader
@@ -33,11 +34,11 @@ export const DeleteUserConfirmModal = ({
         </Typography>
 
         <div className={s.controls}>
-          <Button variant={'primary'} disabled={isPending} onClick={onClose}>
+          <Button variant={'primary'} disabled={isPending} onClick={onCloseAction}>
             No
           </Button>
 
-          <Button variant={'outlined'} disabled={isPending} onClick={onConfirm}>
+          <Button variant={'outlined'} disabled={isPending} onClick={onConfirmAction}>
             {isPending ? 'Deleting user...' : 'Yes'}
           </Button>
         </div>

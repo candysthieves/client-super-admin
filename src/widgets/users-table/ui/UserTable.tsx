@@ -17,9 +17,12 @@ import {
   TableRow,
 } from '@candy.thieves/ui-kit-lumos'
 import { useRouter } from 'next/navigation'
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import type { User } from '@/entities/user'
 import { MOCK_USERS } from '@/entities/user'
+import { type BanReasonSelectOption, BanUserConfirmModal } from '@/features/ban-user'
+import { useBanReasons } from '@/features/ban-user'
+import { useBanUser } from '@/features/ban-user'
 import { DeleteUserConfirmModal, useDeleteUser } from '@/features/delete-user'
 import { formatDate } from '@/shared/lib'
 import { SortArrows } from '@/shared/ui'
@@ -60,8 +63,15 @@ export const UserTable = () => {
   const [page, setPage] = useState(DEFAULT_PAGE)
   const [pageSize, setPageSize] = useState(DEFAULT_PAGE_SIZE)
   const [query, setQuery] = useState<UsersTableQuery>({ sort: null, statusFilter: 'all' })
-  const [selectedUser, setSelectedUser] = useState<null | User>(null)
+  const [selectedDeleteUser, setSelectedDeleteUser] = useState<null | User>(null)
+  const [selectedBanUser, setSelectedBanUser] = useState<null | User>(null)
+  const {
+    data: reasons,
+    isPending: isBanReasonsPending,
+    isError: isBanReasonsError,
+  } = useBanReasons()
   const { mutate: deleteUser, isPending: isDeleting } = useDeleteUser()
+  const { mutate: banUser, isPending: isBanning } = useBanUser(selectedBanUser?.id ?? '')
 
   const filteredUsers = getFilteredUsers(MOCK_USERS, query.statusFilter)
   const sortedUsers = getSortedUsers(filteredUsers, query.sort)
@@ -70,24 +80,48 @@ export const UserTable = () => {
   const startIndex = (currentPage - 1) * pageSize
   const users = sortedUsers.slice(startIndex, startIndex + pageSize)
 
+  const banReasonSelectOptions = useMemo<BanReasonSelectOption[]>(
+    () =>
+      reasons?.map(reason => ({
+        id: reason.id,
+        value: String(reason.id),
+        label: reason.name,
+      })) ?? [],
+    [reasons]
+  )
+
   const handleDeleteUser = (user: User) => {
     // console.log(`Delete user: id=${user.id}, username=${user.username}`)
-    setSelectedUser(user)
+    setSelectedDeleteUser(user)
   }
 
   const handleConfirmDelete = () => {
-    if (!selectedUser) return
+    if (!selectedDeleteUser) return
 
-    deleteUser(selectedUser.id, {
+    deleteUser(selectedDeleteUser.id, {
       onSettled: () => {
-        setSelectedUser(null)
+        setSelectedDeleteUser(null)
       },
     })
+  }
+
+  const handleConfirmBan = (reasonId: string) => {
+    if (!selectedBanUser) return
+
+    banUser(
+      { reasonId: Number(reasonId) },
+      {
+        onSettled: () => {
+          setSelectedBanUser(null)
+        },
+      }
+    )
   }
 
   const handleToggleBan = (user: User) => {
     const action = user.isBanned ? 'Unban' : 'Ban'
 
+    setSelectedBanUser(user)
     console.log(
       `${action} user: id=${user.id}, username=${user.username}, isBanned=${user.isBanned}`
     )
@@ -216,11 +250,22 @@ export const UserTable = () => {
       )}
 
       <DeleteUserConfirmModal
-        userName={selectedUser?.username}
-        open={!!selectedUser}
+        userName={selectedDeleteUser?.username}
+        open={!!selectedDeleteUser}
         isPending={isDeleting}
-        onClose={() => setSelectedUser(null)}
-        onConfirm={handleConfirmDelete}
+        onCloseAction={() => setSelectedDeleteUser(null)}
+        onConfirmAction={handleConfirmDelete}
+      />
+
+      <BanUserConfirmModal
+        userName={selectedBanUser?.username}
+        open={!!selectedBanUser}
+        isBanPending={isBanning}
+        onCloseAction={() => setSelectedBanUser(null)}
+        onConfirmAction={handleConfirmBan}
+        options={banReasonSelectOptions}
+        isReasonsPending={isBanReasonsPending}
+        isReasonsError={isBanReasonsError}
       />
     </>
   )

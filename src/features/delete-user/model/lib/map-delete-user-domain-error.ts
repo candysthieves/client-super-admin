@@ -26,6 +26,7 @@ export function mapDeleteUserDomainError(error: ApiError): boolean {
     case ErrorStatus.AccessTokenExpired:
     case ErrorStatus.SessionNotFound:
     case ErrorStatus.AdminInvalidCredentials:
+    case ErrorStatus.InsufficientPermissions:
       return true
     default:
       return false

@@ -22,7 +22,7 @@ export const useDeleteUser = () => {
 
       ToastSuccess({
         title: 'User deleted',
-        message: 'The user has been deleted successfully.',
+        message: 'The user has been deleted successfully',
       })
     },
 
@@ -37,7 +37,7 @@ export const useDeleteUser = () => {
         }
         return
       }
-      ToastError({ messages: 'Something went wrong. Please try again.' })
+      ToastError({ messages: 'Something went wrong. Please try again' })
     },
   })
 }

@@ -1,0 +1,31 @@
+@use '@/shared/ui/styles/mixins' as *;
+
+.modal {
+  width: min($modal-width-m, calc(100vw - 2rem));
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+}
+
+.banReasonSelect {
+  margin-bottom: 3rem;
+}
+
+.controls {
+  @include flex(flex, center, center);
+
+  gap: 4.375rem;
+
+  @include media-tablet-small {
+    @include flex(flex, space-between, center);
+
+    gap: unset;
+  }
+}
+
+.userName {
+  font-weight: bold;
+  color: (var(--color-accent-500));
+}

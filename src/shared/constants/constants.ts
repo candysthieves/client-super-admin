@@ -14,6 +14,7 @@ export const PASSWORD_PATTERN_MESSAGE = `Password must contain at least one uppe
 export const VALID_LOGIN_FIELDS = ['email', 'password'] as const
 export const VALID_LOGIN_ERROR_FIELDS: LoginErrorField[] = ['email', 'credentials'] as const
 export const VALID_DELETE_USER_ERROR_FIELDS = ['userId', 'Admin'] as const
+export const VALID_BAN_USER_ERROR_FIELDS = ['userId', 'Admin'] as const
 
 export const ACCESS_TOKEN_LS_KEY = 'accessToken'
 
