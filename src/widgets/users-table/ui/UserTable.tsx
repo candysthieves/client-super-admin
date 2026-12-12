@@ -181,32 +181,40 @@ export const UserTable = () => {
               </TableRow>
             </TableHead>
             <TableBody>
-              {users.map(user => (
-                <TableRow key={user.id}>
-                  <TableCell className={s.statusCell}>
-                    {user.isBanned && (
-                      <span
-                        aria-label={'Banned user'}
-                        className={s.bannedIndicator}
-                        role={'img'}
-                        title={'Banned user'}
-                      >
-                        <Block size={20} />
-                      </span>
-                    )}
-                  </TableCell>
-                  <TableCell>{user.id}</TableCell>
-                  <TableCell>{user.email}</TableCell>
-                  <TableCell>{user.username}</TableCell>
-                  <TableCell>{formatDate(String(user.createdAt))}</TableCell>
-                  <TableCell className={s.actionsCell}>
-                    <ActionMenu
-                      ariaLabel={`Actions for ${user.username}`}
-                      items={getActionItems(user, actionHandlers)}
-                    />
+              {users.length > 0 ? (
+                users.map(user => (
+                  <TableRow key={user.id}>
+                    <TableCell className={s.statusCell}>
+                      {user.isBanned && (
+                        <span
+                          aria-label={'Banned user'}
+                          className={s.bannedIndicator}
+                          role={'img'}
+                          title={'Banned user'}
+                        >
+                          <Block size={20} />
+                        </span>
+                      )}
+                    </TableCell>
+                    <TableCell>{user.id}</TableCell>
+                    <TableCell>{user.email}</TableCell>
+                    <TableCell>{user.username}</TableCell>
+                    <TableCell>{formatDate(String(user.createdAt))}</TableCell>
+                    <TableCell className={s.actionsCell}>
+                      <ActionMenu
+                        ariaLabel={`Actions for ${user.username}`}
+                        items={getActionItems(user, actionHandlers)}
+                      />
+                    </TableCell>
+                  </TableRow>
+                ))
+              ) : (
+                <TableRow>
+                  <TableCell className={s.emptyCell} colSpan={6}>
+                    No users found
                   </TableCell>
                 </TableRow>
-              ))}
+              )}
             </TableBody>
           </Table>
         </Scroll>

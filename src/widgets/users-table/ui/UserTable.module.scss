@@ -24,6 +24,12 @@
   text-align: right;
 }
 
+.emptyCell {
+  padding: 2rem 1rem;
+  color: var(--color-light-900);
+  text-align: center;
+}
+
 .toolbar {
   display: flex;
   gap: 1rem;
