@@ -1,7 +1,7 @@
 import type { GetUsersQuery } from '@/shared/api/graphql/generated/graphql'
 import type { SortDirection, UserSortBy } from '@/shared/types'
 
-export type TableUser = GetUsersQuery['users'][number]
+export type TableUser = GetUsersQuery['users']['items'][number]
 
 export type UserStatusFilter = 'all' | 'blocked' | 'notBlocked'
 

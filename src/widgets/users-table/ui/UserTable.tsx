@@ -6,6 +6,7 @@ import {
   BlockOutline,
   MoreHorizontalOutline,
   Pagination,
+  Paid,
   PersonRemoveOutline,
   Scroll,
   Select,
@@ -30,8 +31,13 @@ import {
   PAGE_SIZE_OPTIONS,
   USER_STATUS_FILTER_OPTIONS,
 } from '../model/constants'
-import { getFilteredUsers } from '../model/lib/users-table-utils'
 import s from './UserTable.module.scss'
+
+const STATUS_FILTER_TO_IS_BANNED: Record<UserStatusFilter, boolean | undefined> = {
+  all: undefined,
+  blocked: true,
+  notBlocked: false,
+}
 
 const getActionItems = (user: TableUser, handlers: ActionHandlers) => [
   {
@@ -64,12 +70,13 @@ export const UserTable = () => {
   const { data } = useUsersQuery({
     page,
     pageSize,
+    isBanned: STATUS_FILTER_TO_IS_BANNED[query.statusFilter],
     sortBy: query.sort?.field,
     sortDirection: query.sort?.direction,
   })
 
-  const users = getFilteredUsers(data?.users ?? [], query.statusFilter)
-  const totalPages = Math.max(1, page + (users.length === pageSize ? 1 : 0))
+  const users = data?.users.items ?? []
+  const totalPages = data?.users.totalPages ?? 1
   const currentPage = page
 
   const handleDeleteUser = (user: TableUser) => {
@@ -198,7 +205,21 @@ export const UserTable = () => {
                     </TableCell>
                     <TableCell>{user.id}</TableCell>
                     <TableCell>{user.email}</TableCell>
-                    <TableCell>{user.username}</TableCell>
+                    <TableCell>
+                      <span className={s.username}>
+                        {user.username}
+                        {user.isVerified && (
+                          <span
+                            aria-label={'Verified user'}
+                            className={s.verifiedIndicator}
+                            role={'img'}
+                            title={'Verified user'}
+                          >
+                            <Paid size={18} />
+                          </span>
+                        )}
+                      </span>
+                    </TableCell>
                     <TableCell>{formatDate(String(user.createdAt))}</TableCell>
                     <TableCell className={s.actionsCell}>
                       <ActionMenu

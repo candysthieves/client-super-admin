@@ -31,32 +31,38 @@ export const GET_USERS = graphql(/* GraphQL */ `
   query GetUsers(
     $page: Int!
     $pageSize: Int!
+    $isBanned: Boolean
     $sortBy: UserSortBy
     $sortDirection: SortDirection
   ) {
     users(
       page: $page
       pageSize: $pageSize
+      isBanned: $isBanned
       sortBy: $sortBy
       sortDirection: $sortDirection
     ) {
-      id
-      username
-      createdAt
-      firstName
-      lastName
-      isBanned
-      email
-      posts {
+      items {
         id
-        description
-        images {
-          fileId
-          url
-          height
-          width
+        username
+        createdAt
+        firstName
+        lastName
+        isBanned
+        isVerified
+        email
+        posts {
+          id
+          description
+          images {
+            fileId
+            url
+            height
+            width
+          }
         }
       }
+      totalPages
     }
   }
 `)

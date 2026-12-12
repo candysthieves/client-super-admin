@@ -12,6 +12,19 @@
   align-items: center;
 }
 
+.username {
+  display: inline-flex;
+  gap: 0.25rem;
+  align-items: center;
+}
+
+.verifiedIndicator {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  color: var(--color-accent-100);
+}
+
 .statusCell {
   width: 2rem;
   padding-right: 0;

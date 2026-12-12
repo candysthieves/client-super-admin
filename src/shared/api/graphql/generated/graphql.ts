@@ -35,25 +35,30 @@ export type GetUserQuery = {
 export type GetUsersQueryVariables = Exact<{
   page: number
   pageSize: number
+  isBanned?: boolean | null | undefined
   sortBy?: UserSortBy | null | undefined
   sortDirection?: SortDirection | null | undefined
 }>
 
 export type GetUsersQuery = {
-  users: Array<{
-    id: string
-    username: string
-    createdAt: unknown
-    firstName: string | null
-    lastName: string | null
-    isBanned: boolean
-    email: string
-    posts: Array<{
+  users: {
+    totalPages: number
+    items: Array<{
       id: string
-      description: string
-      images: Array<{ fileId: string; url: string; height: number; width: number } | null> | null
-    } | null> | null
-  }>
+      username: string
+      createdAt: unknown
+      firstName: string | null
+      lastName: string | null
+      isBanned: boolean
+      isVerified: boolean
+      email: string
+      posts: Array<{
+        id: string
+        description: string
+        images: Array<{ fileId: string; url: string; height: number; width: number } | null> | null
+      } | null> | null
+    }>
+  }
 }
 
 export const GetUserDocument = {
@@ -154,6 +159,11 @@ export const GetUsersDocument = {
         },
         {
           kind: 'VariableDefinition',
+          variable: { kind: 'Variable', name: { kind: 'Name', value: 'isBanned' } },
+          type: { kind: 'NamedType', name: { kind: 'Name', value: 'Boolean' } },
+        },
+        {
+          kind: 'VariableDefinition',
           variable: { kind: 'Variable', name: { kind: 'Name', value: 'sortBy' } },
           type: { kind: 'NamedType', name: { kind: 'Name', value: 'UserSortBy' } },
         },
@@ -182,6 +192,11 @@ export const GetUsersDocument = {
               },
               {
                 kind: 'Argument',
+                name: { kind: 'Name', value: 'isBanned' },
+                value: { kind: 'Variable', name: { kind: 'Name', value: 'isBanned' } },
+              },
+              {
+                kind: 'Argument',
                 name: { kind: 'Name', value: 'sortBy' },
                 value: { kind: 'Variable', name: { kind: 'Name', value: 'sortBy' } },
               },
@@ -194,37 +209,48 @@ export const GetUsersDocument = {
             selectionSet: {
               kind: 'SelectionSet',
               selections: [
-                { kind: 'Field', name: { kind: 'Name', value: 'id' } },
-                { kind: 'Field', name: { kind: 'Name', value: 'username' } },
-                { kind: 'Field', name: { kind: 'Name', value: 'createdAt' } },
-                { kind: 'Field', name: { kind: 'Name', value: 'firstName' } },
-                { kind: 'Field', name: { kind: 'Name', value: 'lastName' } },
-                { kind: 'Field', name: { kind: 'Name', value: 'isBanned' } },
-                { kind: 'Field', name: { kind: 'Name', value: 'email' } },
                 {
                   kind: 'Field',
-                  name: { kind: 'Name', value: 'posts' },
+                  name: { kind: 'Name', value: 'items' },
                   selectionSet: {
                     kind: 'SelectionSet',
                     selections: [
                       { kind: 'Field', name: { kind: 'Name', value: 'id' } },
-                      { kind: 'Field', name: { kind: 'Name', value: 'description' } },
+                      { kind: 'Field', name: { kind: 'Name', value: 'username' } },
+                      { kind: 'Field', name: { kind: 'Name', value: 'createdAt' } },
+                      { kind: 'Field', name: { kind: 'Name', value: 'firstName' } },
+                      { kind: 'Field', name: { kind: 'Name', value: 'lastName' } },
+                      { kind: 'Field', name: { kind: 'Name', value: 'isBanned' } },
+                      { kind: 'Field', name: { kind: 'Name', value: 'isVerified' } },
+                      { kind: 'Field', name: { kind: 'Name', value: 'email' } },
                       {
                         kind: 'Field',
-                        name: { kind: 'Name', value: 'images' },
+                        name: { kind: 'Name', value: 'posts' },
                         selectionSet: {
                           kind: 'SelectionSet',
                           selections: [
-                            { kind: 'Field', name: { kind: 'Name', value: 'fileId' } },
-                            { kind: 'Field', name: { kind: 'Name', value: 'url' } },
-                            { kind: 'Field', name: { kind: 'Name', value: 'height' } },
-                            { kind: 'Field', name: { kind: 'Name', value: 'width' } },
+                            { kind: 'Field', name: { kind: 'Name', value: 'id' } },
+                            { kind: 'Field', name: { kind: 'Name', value: 'description' } },
+                            {
+                              kind: 'Field',
+                              name: { kind: 'Name', value: 'images' },
+                              selectionSet: {
+                                kind: 'SelectionSet',
+                                selections: [
+                                  { kind: 'Field', name: { kind: 'Name', value: 'fileId' } },
+                                  { kind: 'Field', name: { kind: 'Name', value: 'url' } },
+                                  { kind: 'Field', name: { kind: 'Name', value: 'height' } },
+                                  { kind: 'Field', name: { kind: 'Name', value: 'width' } },
+                                ],
+                              },
+                            },
                           ],
                         },
                       },
                     ],
                   },
                 },
+                { kind: 'Field', name: { kind: 'Name', value: 'totalPages' } },
               ],
             },
           },
