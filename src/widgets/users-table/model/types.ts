@@ -1,12 +1,7 @@
-import type { User } from '@/entities/user'
+import type { GetUsersQuery } from '@/shared/api/graphql/generated/graphql'
+import type { SortDirection, UserSortBy } from '@/shared/types'
 
-export enum UserSortBy {
-  CREATED_AT = 'createdAt',
-  EMAIL = 'email',
-  USERNAME = 'username',
-}
-
-export type SortDirection = 'asc' | 'desc'
+export type TableUser = GetUsersQuery['users'][number]
 
 export type UserStatusFilter = 'all' | 'blocked' | 'notBlocked'
 
@@ -21,7 +16,7 @@ export type UsersTableQuery = {
 }
 
 export type ActionHandlers = {
-  onDeleteUser: (user: User) => void
+  onDeleteUser: (user: TableUser) => void
   onMoreInformation: (userId: string) => void
-  onToggleBan: (user: User) => void
+  onToggleBan: (user: TableUser) => void
 }
