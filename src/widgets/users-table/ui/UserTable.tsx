@@ -4,6 +4,7 @@ import { Select } from '@candy.thieves/ui-kit-lumos'
 import { useRouter } from 'next/navigation'
 import { Suspense, useState } from 'react'
 import { DeleteUserConfirmModal, useDeleteUser } from '@/features/delete-user'
+import { useVerifyUser } from '@/features/verify-user'
 import { SortDirection, UserSortBy } from '@/shared/types'
 import type { ActionHandlers, TableUser, UserStatusFilter, UsersTableQuery } from '../model/types'
 import { DEFAULT_PAGE, DEFAULT_PAGE_SIZE, USER_STATUS_FILTER_OPTIONS } from '../model/constants'
@@ -18,6 +19,7 @@ export const UserTable = () => {
   const [query, setQuery] = useState<UsersTableQuery>({ sort: null, statusFilter: 'all' })
   const [selectedUser, setSelectedUser] = useState<null | TableUser>(null)
   const { mutate: deleteUser, isPending: isDeleting } = useDeleteUser()
+  const { mutate: verifyUser } = useVerifyUser()
 
   const handleDeleteUser = (user: TableUser) => {
     setSelectedUser(user)
@@ -39,6 +41,10 @@ export const UserTable = () => {
     console.log(
       `${action} user: id=${user.id}, username=${user.username}, isBanned=${user.isBanned}`
     )
+  }
+
+  const handleToggleVerify = (user: TableUser) => {
+    verifyUser({ userId: user.id, isVerified: !user.isVerified })
   }
 
   const handleMoreInformation = (userId: string) => {
@@ -82,6 +88,7 @@ export const UserTable = () => {
     onDeleteUser: handleDeleteUser,
     onMoreInformation: handleMoreInformation,
     onToggleBan: handleToggleBan,
+    onToggleVerify: handleToggleVerify,
   }
 
   return (

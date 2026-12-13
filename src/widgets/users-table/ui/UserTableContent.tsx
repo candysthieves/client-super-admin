@@ -44,6 +44,16 @@ const getActionItems = (user: TableUser, handlers: ActionHandlers) => [
     onSelect: () => handlers.onToggleBan(user),
   },
   {
+    id: 'toggle-verify',
+    icon: user.isVerified ? (
+      <Paid color={"var(--color-dark-100)"} size={18} />
+    ) : (
+      <Paid color={"var(--color-accent-100)"} size={18} />
+    ),
+    label: user.isVerified ? 'Unverify user' : 'Verify user',
+    onSelect: () => handlers.onToggleVerify(user),
+  },
+  {
     id: 'more-information',
     icon: <MoreHorizontalOutline size={18} />,
     label: 'More Information',

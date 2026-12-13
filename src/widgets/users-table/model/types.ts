@@ -19,4 +19,5 @@ export type ActionHandlers = {
   onDeleteUser: (user: TableUser) => void
   onMoreInformation: (userId: string) => void
   onToggleBan: (user: TableUser) => void
+  onToggleVerify: (user: TableUser) => void
 }
