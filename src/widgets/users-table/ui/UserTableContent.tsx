@@ -153,7 +153,6 @@ export const UserTableContent = ({
                       <ActionMenu
                         ariaLabel={`Actions for ${user.username}`}
                         items={getActionItems(user, actionHandlers)}
-                        triggerClassName={s.alignMiddle}
                       />
                     </TableCell>
                   </TableRow>
