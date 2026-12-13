@@ -10,6 +10,7 @@
   display: inline-flex;
   flex-shrink: 0;
   align-items: center;
+  vertical-align: middle;
 }
 
 .username {
@@ -25,10 +26,13 @@
   color: var(--color-accent-100);
 }
 
+.alignMiddle {
+  vertical-align: middle;
+}
+
 .statusCell {
-  width: 2rem;
+  width: 4rem;
   padding-right: 0;
-  padding-left: 0.75rem;
   text-align: center;
 }
 
