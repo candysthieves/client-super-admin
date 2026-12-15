@@ -3,9 +3,13 @@
 import { Select } from '@candy.thieves/ui-kit-lumos'
 import { useRouter } from 'next/navigation'
 import { Suspense, useMemo, useState } from 'react'
-import { type BanReasonSelectOption, BanUserConfirmModal } from '@/features/ban-user'
+import {
+  type BanReasonSelectOption,
+  BanUserConfirmModal,
+  USER_ACCESS_CONTROL_ACTION,
+} from '@/features/ban-user'
 import { useBanReasons } from '@/features/ban-user'
-import { useBanUser } from '@/features/ban-user'
+import { useBanUser, useUnBanUser } from '@/features/ban-user'
 import { DeleteUserConfirmModal, useDeleteUser } from '@/features/delete-user'
 import { useVerifyUser } from '@/features/verify-user'
 import { SortDirection, UserSortBy } from '@/shared/types'
@@ -30,6 +34,7 @@ export const UserTable = () => {
   const { mutate: deleteUser, isPending: isDeleting } = useDeleteUser()
   const { mutate: verifyUser } = useVerifyUser()
   const { mutate: banUser, isPending: isBanning } = useBanUser(selectedBanUser?.id ?? '')
+  const { mutate: unBanUser, isPending: isUnBanning } = useUnBanUser(selectedBanUser?.id ?? '')
 
   const banReasonSelectOptions = useMemo<BanReasonSelectOption[]>(
     () =>
@@ -68,13 +73,31 @@ export const UserTable = () => {
     )
   }
 
-  const handleToggleBan = (user: TableUser) => {
-    const action = user.isBanned ? 'Unban' : 'Ban'
+  const handleConfirmUnBan = () => {
+    if (!selectedBanUser) return
 
+    unBanUser(undefined, {
+      onSettled: () => {
+        setSelectedBanUser(null)
+      },
+    })
+  }
+
+  const handleConfirmBanAction = (reasonId?: string) => {
+    if (!selectedBanUser) return
+
+    if (selectedBanUser.isBanned) {
+      handleConfirmUnBan()
+      return
+    }
+
+    if (!reasonId) return
+
+    handleConfirmBan(reasonId)
+  }
+
+  const handleToggleBan = (user: TableUser) => {
     setSelectedBanUser(user)
-    console.log(
-      `${action} user: id=${user.id}, username=${user.username}, isBanned=${user.isBanned}`
-    )
   }
 
   const handleToggleVerify = (user: TableUser) => {
@@ -125,6 +148,10 @@ export const UserTable = () => {
     onToggleVerify: handleToggleVerify,
   }
 
+  const userAccessControlAction = selectedBanUser?.isBanned
+    ? USER_ACCESS_CONTROL_ACTION.unban
+    : USER_ACCESS_CONTROL_ACTION.ban
+
   return (
     <>
       <div className={s.toolbar}>
@@ -159,9 +186,10 @@ export const UserTable = () => {
       <BanUserConfirmModal
         userName={selectedBanUser?.username}
         open={!!selectedBanUser}
-        isBanPending={isBanning}
+        mode={userAccessControlAction}
+        isBanPending={isBanning || isUnBanning}
         onCloseAction={() => setSelectedBanUser(null)}
-        onConfirmAction={handleConfirmBan}
+        onConfirmAction={handleConfirmBanAction}
         options={banReasonSelectOptions}
         isReasonsPending={isBanReasonsPending}
         isReasonsError={isBanReasonsError}

@@ -1,4 +1,6 @@
+import { useApolloClient } from '@apollo/client/react'
 import { useMutation } from '@tanstack/react-query'
+import { GET_USERS } from '@/entities/user'
 import { ApiError } from '@/shared/api'
 import { ToastError, ToastSuccess } from '@/shared/ui'
 import type { BanUserRequest } from '../../model'
@@ -7,8 +9,7 @@ import { banUserKeys } from '../../ban-user-keys'
 import { mapBanUserDomainError } from '../lib'
 
 export function useBanUser(userId: string) {
-  // const apolloClient = useApolloClient() ToDO: add when Apollo client will be installed
-
+  const apolloClient = useApolloClient()
   return useMutation({
     mutationKey: banUserKeys.ban(),
     mutationFn: (body: BanUserRequest) => banUser(userId, body),
@@ -17,11 +18,10 @@ export function useBanUser(userId: string) {
       skipGlobalError: true,
     },
 
-    onSuccess: () => {
-      // Обновление списка пользователей после успешного бана
-      // await apolloClient.refetchQueries({ ToDO: add when Apollo client will be installed
-      //   include: [GET_ALL_USERS],
-      // })
+    onSuccess: async () => {
+      await apolloClient.refetchQueries({
+        include: [GET_USERS],
+      })
 
       ToastSuccess({
         title: 'User banned',

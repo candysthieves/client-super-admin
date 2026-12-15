@@ -1,5 +1,5 @@
-export type * from './model'
-export { banUserKeys } from './ban-user-keys'
-export { BanUserConfirmModal } from './ui/ban-user-confirm-modal'
+export * from './model'
 export * from './model/queries'
 export * from './model/mutations'
+export { banUserKeys } from './ban-user-keys'
+export { BanUserConfirmModal } from './ui/ban-user-confirm-modal'

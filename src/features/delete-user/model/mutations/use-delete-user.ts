@@ -1,7 +1,7 @@
 import { useApolloClient } from '@apollo/client/react'
 import { useMutation } from '@tanstack/react-query'
 import { GET_USERS } from '@/entities/user'
-import { ApiError, isErrorResponse } from '@/shared/api'
+import { ApiError } from '@/shared/api'
 import { ToastError, ToastSuccess } from '@/shared/ui'
 import { deleteUser } from '../../api'
 import { mapDeleteUserDomainError } from '../lib'

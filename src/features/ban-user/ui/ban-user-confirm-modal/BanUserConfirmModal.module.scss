@@ -9,14 +9,11 @@
   flex-direction: column;
 }
 
-.banReasonSelect {
-  margin-bottom: 3rem;
-}
-
 .controls {
   @include flex(flex, center, center);
 
   gap: 4.375rem;
+  margin-top: 3rem;
 
   @include media-tablet-small {
     @include flex(flex, space-between, center);
