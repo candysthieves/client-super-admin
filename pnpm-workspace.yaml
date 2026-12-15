@@ -4,4 +4,4 @@ allowBuilds:
   sharp: false
   unrs-resolver: false
 minimumReleaseAgeExclude:
-  - '@candy.thieves/ui-kit-lumos@0.0.78 || 0.0.79 || 0.0.81'
+  - '@candy.thieves/ui-kit-lumos@0.0.78 || 0.0.79 || 0.0.81 || 0.0.82'
