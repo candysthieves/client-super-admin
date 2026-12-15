@@ -1,0 +1,1 @@
+export { mapVerifyUserDomainError } from './lib'
