@@ -1,5 +1,9 @@
 import { z } from 'zod'
-import { adminPersonStatusSchema, permissionSchema } from '@/shared/model'
+import {
+  adminPersonStatusSchema,
+  permissionSchema,
+  permissionsCollectionSchema,
+} from '@/shared/model'
 
 // Get all admins
 export const adminPersonSchema = z.object({
@@ -22,8 +26,6 @@ export const permissionDataSchema = z.object({
 export const permissionDataResponseSchema = z.array(permissionDataSchema)
 
 // Provide permissions to moderator
-export const providePermissionSchema = z.array(permissionSchema)
-
 export const providePermissionsRequestSchema = z.object({
-  permissions: providePermissionSchema,
+  permissions: permissionsCollectionSchema,
 })
