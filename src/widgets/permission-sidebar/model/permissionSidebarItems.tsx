@@ -5,7 +5,8 @@ import {
   SidebarItem,
   TrendingUp,
 } from '@candy.thieves/ui-kit-lumos'
-import { Permissions, type Permission } from '@/features/permissions'
+import type { Permission } from '@/shared/types'
+import { PERMISSIONS } from '@/shared/constants'
 
 export type PermissionSidebarItem = SidebarItem & {
   permission?: Permission
@@ -18,7 +19,7 @@ export const permissionSidebarItems: PermissionSidebarItem[] = [
     icon: <Person />,
     id: 'users list',
     label: 'Users list',
-    permission: Permissions.UsersRead,
+    permission: PERMISSIONS.UsersRead,
   },
   {
     activeIcon: <TrendingUp />,
@@ -27,7 +28,7 @@ export const permissionSidebarItems: PermissionSidebarItem[] = [
     id: 'statistics',
     label: 'Statistics',
     // permission: Permissions.StatisticsRead,
-    permission: Permissions.AllSuperAdmin, // ToDo change later to Permissions.StatisticsRead
+    permission: PERMISSIONS.AllSuperAdmin, // ToDo change later to Permissions.StatisticsRead
   },
 
   {
@@ -36,7 +37,7 @@ export const permissionSidebarItems: PermissionSidebarItem[] = [
     icon: <CreditCardOutline />,
     id: 'payments list',
     label: 'Payments list',
-    permission: Permissions.PaymentsRead,
+    permission: PERMISSIONS.PaymentsRead,
   },
   {
     activeIcon: <ImageOutline />,
@@ -44,7 +45,7 @@ export const permissionSidebarItems: PermissionSidebarItem[] = [
     icon: <ImageOutline />,
     id: 'posts list',
     label: 'Posts list',
-    permission: Permissions.PostsRead,
+    permission: PERMISSIONS.PostsRead,
   },
 ]
 
