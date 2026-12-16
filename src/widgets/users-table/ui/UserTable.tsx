@@ -1,25 +1,34 @@
 'use client'
 
 import { Select } from '@candy.thieves/ui-kit-lumos'
-import { useRouter } from 'next/navigation'
-import { Suspense, useState } from 'react'
+import { usePathname, useRouter, useSearchParams } from 'next/navigation'
+import { Suspense, useMemo, useState } from 'react'
 import { DeleteUserConfirmModal, useDeleteUser } from '@/features/delete-user'
 import { useVerifyUser } from '@/features/verify-user'
 import { SortDirection, UserSortBy } from '@/shared/types'
-import type { ActionHandlers, TableUser, UserStatusFilter, UsersTableQuery } from '../model/types'
-import { DEFAULT_PAGE, DEFAULT_PAGE_SIZE, USER_STATUS_FILTER_OPTIONS } from '../model/constants'
+import type { ActionHandlers, TableUser, UsersTableQuery } from '../model/types'
+import { DEFAULT_PAGE, USER_STATUS_FILTER_OPTIONS } from '../model/constants'
+import {
+  createUsersTableQuery,
+  parseUserStatusFilter,
+  parseUsersTableQuery,
+} from '../model/url-query'
 import s from './UserTable.module.scss'
 import { UserTableContent } from './UserTableContent'
 import { UserTableSkeleton } from './UserTableSkeleton'
 
 export const UserTable = () => {
   const router = useRouter()
-  const [page, setPage] = useState(DEFAULT_PAGE)
-  const [pageSize, setPageSize] = useState(DEFAULT_PAGE_SIZE)
-  const [query, setQuery] = useState<UsersTableQuery>({ sort: null, statusFilter: 'all' })
+  const pathname = usePathname()
+  const searchParams = useSearchParams()
+  const query = useMemo(() => parseUsersTableQuery(searchParams), [searchParams])
   const [selectedUser, setSelectedUser] = useState<null | TableUser>(null)
   const { mutate: deleteUser, isPending: isDeleting } = useDeleteUser()
   const { mutate: verifyUser } = useVerifyUser()
+
+  const navigateToQuery = (nextQuery: UsersTableQuery) => {
+    router.push(`${pathname}${createUsersTableQuery(searchParams, nextQuery)}`, { scroll: false })
+  }
 
   const handleDeleteUser = (user: TableUser) => {
     setSelectedUser(user)
@@ -52,36 +61,32 @@ export const UserTable = () => {
   }
 
   const handleSort = (field: UserSortBy) => {
-    setQuery(currentQuery => {
-      if (!currentQuery.sort || currentQuery.sort.field !== field) {
-        return { ...currentQuery, sort: { field, direction: SortDirection.Asc } }
-      }
+    const direction =
+      query.sort?.field === field && query.sort.direction === SortDirection.Asc
+        ? SortDirection.Desc
+        : SortDirection.Asc
 
-      return {
-        ...currentQuery,
-        sort: {
-          field,
-          direction:
-            currentQuery.sort.direction === SortDirection.Asc
-              ? SortDirection.Desc
-              : SortDirection.Asc,
-        },
-      }
+    navigateToQuery({
+      ...query,
+      page: DEFAULT_PAGE,
+      sort: { field, direction },
     })
-    setPage(DEFAULT_PAGE)
   }
 
   const handleStatusFilterChange = (value: string) => {
-    setQuery(currentQuery => ({
-      ...currentQuery,
-      statusFilter: value as UserStatusFilter,
-    }))
-    setPage(DEFAULT_PAGE)
+    navigateToQuery({
+      ...query,
+      page: DEFAULT_PAGE,
+      statusFilter: parseUserStatusFilter(value),
+    })
   }
 
-  const handlePageSizeChange = (nextPageSize: number) => {
-    setPageSize(nextPageSize)
-    setPage(DEFAULT_PAGE)
+  const handlePageChange = (page: number) => {
+    navigateToQuery({ ...query, page })
+  }
+
+  const handlePageSizeChange = (pageSize: number) => {
+    navigateToQuery({ ...query, page: DEFAULT_PAGE, pageSize })
   }
 
   const actionHandlers: ActionHandlers = {
@@ -102,14 +107,12 @@ export const UserTable = () => {
           value={query.statusFilter}
         />
       </div>
-      <Suspense fallback={<UserTableSkeleton rowCount={pageSize} />}>
+      <Suspense fallback={<UserTableSkeleton rowCount={query.pageSize} />}>
         <UserTableContent
           actionHandlers={actionHandlers}
-          onPageChange={setPage}
+          onPageChange={handlePageChange}
           onPageSizeChange={handlePageSizeChange}
           onSort={handleSort}
-          page={page}
-          pageSize={pageSize}
           query={query}
         />
       </Suspense>
