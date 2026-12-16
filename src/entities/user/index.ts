@@ -1,2 +1,2 @@
-export { MOCK_USERS } from './model/mock-users'
-export type { User } from './model/types'
+export * from './api/graphql'
+export * from './model/lib/hooks'

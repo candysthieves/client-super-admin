@@ -1,5 +1,13 @@
-import { UserTable } from '@/widgets/users-table'
+'use client'
 
-export const UsersList = () => {
-  return <UserTable />
+import { Suspense } from 'react'
+import { UserTable, UserTableSkeleton } from '@/widgets/users-table'
+import { DEFAULT_PAGE_SIZE } from '@/widgets/users-table/model/constants'
+
+export function UsersList() {
+  return (
+    <Suspense fallback={<UserTableSkeleton rowCount={DEFAULT_PAGE_SIZE} />}>
+      <UserTable />
+    </Suspense>
+  )
 }

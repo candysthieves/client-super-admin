@@ -1,77 +1,36 @@
 'use client'
 
-import {
-  ActionMenu,
-  Block,
-  BlockOutline,
-  MoreHorizontalOutline,
-  Pagination,
-  PersonRemoveOutline,
-  Scroll,
-  Select,
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeaderCell,
-  TableRow,
-} from '@candy.thieves/ui-kit-lumos'
-import { useRouter } from 'next/navigation'
-import { useState } from 'react'
-import type { User } from '@/entities/user'
-import { MOCK_USERS } from '@/entities/user'
+import { Select } from '@candy.thieves/ui-kit-lumos'
+import { usePathname, useRouter, useSearchParams } from 'next/navigation'
+import { Suspense, useMemo, useState } from 'react'
 import { DeleteUserConfirmModal, useDeleteUser } from '@/features/delete-user'
-import { formatDate } from '@/shared/lib'
-import { SortArrows } from '@/shared/ui'
-import type { ActionHandlers, UsersTableQuery, UserStatusFilter } from '../model/types'
+import { useVerifyUser } from '@/features/verify-user'
+import { SortDirection, UserSortBy } from '@/shared/types'
+import type { ActionHandlers, SortState, TableUser, UsersTableQuery } from '../model/types'
+import { DEFAULT_PAGE, USER_STATUS_FILTER_OPTIONS } from '../model/constants'
 import {
-  DEFAULT_PAGE,
-  DEFAULT_PAGE_SIZE,
-  PAGE_SIZE_OPTIONS,
-  USER_STATUS_FILTER_OPTIONS,
-} from '../model/constants'
-import { getFilteredUsers, getSortedUsers } from '../model/lib/users-table-utils'
-import { UserSortBy } from '../model/types'
+  createUsersTableQuery,
+  parseUserStatusFilter,
+  parseUsersTableQuery,
+} from '../model/url-query'
 import s from './UserTable.module.scss'
-
-const getActionItems = (user: User, handlers: ActionHandlers) => [
-  {
-    id: 'delete-user',
-    icon: <PersonRemoveOutline size={18} />,
-    label: 'Delete User',
-    onSelect: () => handlers.onDeleteUser(user),
-  },
-  {
-    id: 'toggle-ban',
-    icon: user.isBanned ? <BlockOutline size={18} /> : <Block size={18} />,
-    label: user.isBanned ? 'Unban in the system' : 'Ban in the system',
-    onSelect: () => handlers.onToggleBan(user),
-  },
-  {
-    id: 'more-information',
-    icon: <MoreHorizontalOutline size={18} />,
-    label: 'More Information',
-    onSelect: () => handlers.onMoreInformation(user.id),
-  },
-]
+import { UserTableContent } from './UserTableContent'
+import { UserTableSkeleton } from './UserTableSkeleton'
 
 export const UserTable = () => {
   const router = useRouter()
-  const [page, setPage] = useState(DEFAULT_PAGE)
-  const [pageSize, setPageSize] = useState(DEFAULT_PAGE_SIZE)
-  const [query, setQuery] = useState<UsersTableQuery>({ sort: null, statusFilter: 'all' })
-  const [selectedUser, setSelectedUser] = useState<null | User>(null)
+  const pathname = usePathname()
+  const searchParams = useSearchParams()
+  const query = useMemo(() => parseUsersTableQuery(searchParams), [searchParams])
+  const [selectedUser, setSelectedUser] = useState<null | TableUser>(null)
   const { mutate: deleteUser, isPending: isDeleting } = useDeleteUser()
+  const { mutate: verifyUser } = useVerifyUser()
 
-  const filteredUsers = getFilteredUsers(MOCK_USERS, query.statusFilter)
-  const sortedUsers = getSortedUsers(filteredUsers, query.sort)
-  const totalPages = Math.max(1, Math.ceil(sortedUsers.length / pageSize))
-  const currentPage = Math.min(Math.max(page, DEFAULT_PAGE), totalPages)
-  const startIndex = (currentPage - 1) * pageSize
-  const users = sortedUsers.slice(startIndex, startIndex + pageSize)
+  const navigateToQuery = (nextQuery: UsersTableQuery) => {
+    router.push(`${pathname}${createUsersTableQuery(searchParams, nextQuery)}`, { scroll: false })
+  }
 
-  const handleDeleteUser = (user: User) => {
-    // console.log(`Delete user: id=${user.id}, username=${user.username}`)
+  const handleDeleteUser = (user: TableUser) => {
     setSelectedUser(user)
   }
 
@@ -85,7 +44,7 @@ export const UserTable = () => {
     })
   }
 
-  const handleToggleBan = (user: User) => {
+  const handleToggleBan = (user: TableUser) => {
     const action = user.isBanned ? 'Unban' : 'Ban'
 
     console.log(
@@ -93,59 +52,50 @@ export const UserTable = () => {
     )
   }
 
+  const handleToggleVerify = (user: TableUser) => {
+    verifyUser({ userId: user.id, isVerified: !user.isVerified })
+  }
+
   const handleMoreInformation = (userId: string) => {
     router.push(`/users/${userId}`)
   }
 
   const handleSort = (field: UserSortBy) => {
-    setQuery(currentQuery => {
-      if (!currentQuery.sort || currentQuery.sort.field !== field) {
-        return { ...currentQuery, sort: { field, direction: 'asc' } }
-      }
+    let sort: SortState = { field, direction: SortDirection.Asc }
 
-      return {
-        ...currentQuery,
-        sort: {
-          field,
-          direction: currentQuery.sort.direction === 'asc' ? 'desc' : 'asc',
-        },
-      }
+    if (query.sort?.field === field) {
+      sort =
+        query.sort.direction === SortDirection.Asc ? { field, direction: SortDirection.Desc } : null
+    }
+
+    navigateToQuery({
+      ...query,
+      page: DEFAULT_PAGE,
+      sort,
     })
-    setPage(DEFAULT_PAGE)
   }
 
   const handleStatusFilterChange = (value: string) => {
-    setQuery(currentQuery => ({
-      ...currentQuery,
-      statusFilter: value as UserStatusFilter,
-    }))
-    setPage(DEFAULT_PAGE)
+    navigateToQuery({
+      ...query,
+      page: DEFAULT_PAGE,
+      statusFilter: parseUserStatusFilter(value),
+    })
   }
 
-  const handlePageSizeChange = (nextPageSize: number) => {
-    setPageSize(nextPageSize)
-    setPage(DEFAULT_PAGE)
+  const handlePageChange = (page: number) => {
+    navigateToQuery({ ...query, page })
+  }
+
+  const handlePageSizeChange = (pageSize: number) => {
+    navigateToQuery({ ...query, page: DEFAULT_PAGE, pageSize })
   }
 
   const actionHandlers: ActionHandlers = {
     onDeleteUser: handleDeleteUser,
     onMoreInformation: handleMoreInformation,
     onToggleBan: handleToggleBan,
-  }
-
-  const renderSortableHeader = (label: string, field: UserSortBy) => {
-    const direction = query.sort?.field === field ? query.sort.direction : null
-    const ariaSort =
-      direction === 'asc' ? 'ascending' : direction === 'desc' ? 'descending' : 'none'
-
-    return (
-      <TableHeaderCell aria-sort={ariaSort}>
-        <button className={s.sortButton} onClick={() => handleSort(field)} type={'button'}>
-          {label}
-          <SortArrows direction={direction} />
-        </button>
-      </TableHeaderCell>
-    )
+    onToggleVerify: handleToggleVerify,
   }
 
   return (
@@ -159,61 +109,15 @@ export const UserTable = () => {
           value={query.statusFilter}
         />
       </div>
-      <div className={s.tableWrapper}>
-        <Scroll orientation={'horizontal'}>
-          <Table>
-            <TableHead>
-              <TableRow>
-                <TableHeaderCell aria-label={'Ban status'} className={s.statusCell} />
-                <TableHeaderCell>User ID</TableHeaderCell>
-                {renderSortableHeader('Email', UserSortBy.EMAIL)}
-                {renderSortableHeader('Username', UserSortBy.USERNAME)}
-                {renderSortableHeader('Date added', UserSortBy.CREATED_AT)}
-                <TableHeaderCell className={s.actionsCell}>Actions</TableHeaderCell>
-              </TableRow>
-            </TableHead>
-            <TableBody>
-              {users.map(user => (
-                <TableRow key={user.id}>
-                  <TableCell className={s.statusCell}>
-                    {user.isBanned && (
-                      <span
-                        aria-label={'Banned user'}
-                        className={s.bannedIndicator}
-                        role={'img'}
-                        title={'Banned user'}
-                      >
-                        <Block size={20} />
-                      </span>
-                    )}
-                  </TableCell>
-                  <TableCell>{user.id}</TableCell>
-                  <TableCell>{user.email}</TableCell>
-                  <TableCell>{user.username}</TableCell>
-                  <TableCell>{formatDate(user.createdAt)}</TableCell>
-                  <TableCell className={s.actionsCell}>
-                    <ActionMenu
-                      ariaLabel={`Actions for ${user.username}`}
-                      items={getActionItems(user, actionHandlers)}
-                    />
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </Scroll>
-      </div>
-      {(totalPages > 1 || pageSize !== DEFAULT_PAGE_SIZE) && (
-        <Pagination
-          className={s.pagination}
-          currentPage={currentPage}
-          onPageChange={setPage}
+      <Suspense fallback={<UserTableSkeleton rowCount={query.pageSize} />}>
+        <UserTableContent
+          actionHandlers={actionHandlers}
+          onPageChange={handlePageChange}
           onPageSizeChange={handlePageSizeChange}
-          pageCount={totalPages}
-          pageSize={pageSize}
-          pageSizeOptions={PAGE_SIZE_OPTIONS}
+          onSort={handleSort}
+          query={query}
         />
-      )}
+      </Suspense>
 
       <DeleteUserConfirmModal
         userName={selectedUser?.username}

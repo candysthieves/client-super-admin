@@ -41,4 +41,5 @@ export enum ErrorStatus {
   PaymentServiceUnavailable = 95, // TODO check 95 or 96
   // ADMIN / MODERATOR access
   AdminInvalidCredentials = 98,
+  InsufficientPermissions = 99,
 }

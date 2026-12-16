@@ -1,13 +1,13 @@
-// import { useApolloClient } from "@apollo/client/react";
+import { useApolloClient } from '@apollo/client/react'
 import { useMutation } from '@tanstack/react-query'
+import { GET_USERS } from '@/entities/user'
 import { ApiError, isErrorResponse } from '@/shared/api'
-// import { GET_ALL_USERS } from '@/entities/user/api'
 import { ToastError, ToastSuccess } from '@/shared/ui'
 import { deleteUser } from '../../api'
 import { mapDeleteUserDomainError } from '../lib'
 
 export const useDeleteUser = () => {
-  // const apolloClient = useApolloClient() ToDO: add when Apollo client will be installed
+  const apolloClient = useApolloClient()
   return useMutation({
     mutationFn: deleteUser,
 
@@ -16,9 +16,9 @@ export const useDeleteUser = () => {
     },
 
     onSuccess: async () => {
-      // await apolloClient.refetchQueries({ ToDO: add when Apollo client will be installed
-      //   include: [GET_ALL_USERS],
-      // })
+      await apolloClient.refetchQueries({
+        include: [GET_USERS],
+      })
 
       ToastSuccess({
         title: 'User deleted',
