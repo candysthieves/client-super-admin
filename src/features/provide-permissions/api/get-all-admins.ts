@@ -7,17 +7,16 @@ type GetAllAdminsParams = {
 }
 
 export const getAllAdmins = (
-  { status }: GetAllAdminsParams = { status: AdminPersonStatus.Admin },
+  { status = AdminPersonStatus.Admin }: GetAllAdminsParams = {},
   init?: RequestInit
 ): Promise<AdminPersonResponse> => {
   const searchParams = new URLSearchParams()
 
-  if (status !== undefined) {
-    searchParams.set('status', String(status))
-  }
+  searchParams.set('status', String(status))
 
-  const query = searchParams.toString()
-  const resultQuery = query ? `?${query}` : ''
-
-  return requestValidated(`/admin/admins${resultQuery}`, adminPersonResponseSchema, init)
+  return requestValidated(
+    `/admin/admins${searchParams.toString()}`,
+    adminPersonResponseSchema,
+    init
+  )
 }

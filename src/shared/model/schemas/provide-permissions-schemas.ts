@@ -19,9 +19,11 @@ export const permissionDataSchema = z.object({
   description: z.string(),
 })
 
-export const permissionDataResponseSchema = z.array(permissionSchema)
+export const permissionDataResponseSchema = z.array(permissionDataSchema)
 
 // Provide permissions to moderator
-export const providePermissionsResponseSchema = z.object({
-  permissions: permissionDataResponseSchema,
+export const providePermissionSchema = z.array(permissionSchema)
+
+export const providePermissionsRequestSchema = z.object({
+  permissions: providePermissionSchema,
 })

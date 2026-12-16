@@ -1,20 +1,26 @@
-import { useMutation } from '@tanstack/react-query'
-import type { ProvidePermissionsResponse } from '@/shared/types'
+import { useMutation, useQueryClient } from '@tanstack/react-query'
+import type { ProvidePermissionsRequest } from '@/shared/types'
+import { providePermissionsKeys } from '@/features/permissions-keys'
 import { ApiError } from '@/shared/api'
 import { ToastError, ToastSuccess } from '@/shared/ui'
 import { providePermissions } from '../../api'
 import { mapProvidePermissionsDomainError } from '../../model/lib'
 
 export const useProvidePermissions = ({ moderatorId }: { moderatorId: string }) => {
+  const queryClient = useQueryClient()
+
   return useMutation({
-    mutationFn: (data: ProvidePermissionsResponse) => providePermissions(moderatorId, data),
+    mutationFn: (data: ProvidePermissionsRequest) => providePermissions(moderatorId, data),
 
     meta: {
       skipGlobalError: true,
     },
 
     onSuccess: async () => {
-      // ToDo: add invalidation of get all admins Tanstack cash here
+      // ToDo: Check for onSettled
+      await queryClient.invalidateQueries({
+        queryKey: providePermissionsKeys.admins(),
+      })
 
       ToastSuccess({
         title: 'Permissions updated',
