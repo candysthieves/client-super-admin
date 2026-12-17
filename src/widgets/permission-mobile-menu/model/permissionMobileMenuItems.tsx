@@ -1,5 +1,11 @@
 import type { ReactNode } from 'react'
-import { CreditCardOutline, ImageOutline, Person, TrendingUp } from '@candy.thieves/ui-kit-lumos'
+import {
+  CreditCardOutline,
+  ImageOutline,
+  Layers,
+  Person,
+  TrendingUp,
+} from '@candy.thieves/ui-kit-lumos'
 import type { Permission } from '@/shared/types'
 import { PERMISSIONS } from '@/shared/constants'
 
@@ -49,5 +55,13 @@ export const permissionMobileMenuItems: PermissionMenuItem[] = [
     id: 'posts list',
     label: 'Posts list',
     permission: PERMISSIONS.PostsRead,
+  },
+  {
+    activeIcon: <Layers />,
+    href: '/permissions',
+    icon: <Layers />,
+    id: 'permissions',
+    label: 'Permissions',
+    permission: PERMISSIONS.RolesManage,
   },
 ]

@@ -2,20 +2,24 @@ import { requestValidated } from '@/shared/api'
 import { adminPersonResponseSchema } from '@/shared/model'
 import { type AdminPersonResponse, AdminPersonStatus } from '@/shared/types'
 
-type GetAllAdminsParams = {
+type GetAllAdminsParamsProps = {
   status?: AdminPersonStatus
 }
 
 export const getAllAdmins = (
-  { status = AdminPersonStatus.Admin }: GetAllAdminsParams = {},
+  { status }: GetAllAdminsParamsProps = {},
   init?: RequestInit
 ): Promise<AdminPersonResponse> => {
   const searchParams = new URLSearchParams()
 
-  searchParams.set('status', String(status))
+  if (status) {
+    searchParams.set('status', status)
+  }
+
+  const query = searchParams.toString()
 
   return requestValidated(
-    `/admin/admins${searchParams.toString()}`,
+    `/admin/admins${query ? `?${query}` : ''}`,
     adminPersonResponseSchema,
     init
   )

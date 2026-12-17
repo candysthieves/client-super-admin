@@ -10,6 +10,7 @@ export const adminPersonSchema = z.object({
   id: z.number().positive(),
   email: z.email(),
   status: adminPersonStatusSchema,
+  permissions: permissionsCollectionSchema,
   createdAt: z.iso.datetime(),
   updatedAt: z.iso.datetime(),
 })

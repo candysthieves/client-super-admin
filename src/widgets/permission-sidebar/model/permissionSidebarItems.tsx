@@ -1,6 +1,7 @@
 import {
   CreditCardOutline,
   ImageOutline,
+  Layers,
   Person,
   SidebarItem,
   TrendingUp,
@@ -46,6 +47,14 @@ export const permissionSidebarItems: PermissionSidebarItem[] = [
     id: 'posts list',
     label: 'Posts list',
     permission: PERMISSIONS.PostsRead,
+  },
+  {
+    activeIcon: <Layers />,
+    href: '/permissions',
+    icon: <Layers />,
+    id: 'permissions',
+    label: 'Permissions',
+    permission: PERMISSIONS.RolesManage,
   },
 ]
 
