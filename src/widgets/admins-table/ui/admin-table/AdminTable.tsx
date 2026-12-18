@@ -1,25 +1,29 @@
 'use client'
 
 import { Select } from '@candy.thieves/ui-kit-lumos'
+import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 import { Suspense, useState } from 'react'
-import type { AdminPerson, ProvidePermissionsRequest } from '@/shared/types'
 import {
-  mapProvidePermissionsValidationError,
   mapProvidePermissionsDomainError,
+  mapProvidePermissionsValidationError,
 } from '@/features/provide-permissions/model/lib'
 import { useProvidePermissions } from '@/features/provide-permissions/model/mutations'
 import { useGetAllPermissions } from '@/features/provide-permissions/model/queries'
 import { ManagePermissionsModal } from '@/features/provide-permissions/ui/manage-permissions-modal'
 import { ApiError, isErrorResponse } from '@/shared/api'
+import { AdminPerson, AdminPersonStatus, ProvidePermissionsRequest } from '@/shared/types'
 import { ToastError } from '@/shared/ui'
 import type { AdminPersonFilter } from '../../model/types'
-import { ADMIN_PERSON_FILTER_OPTIONS, DEFAULT_ADMIN_PAGE_SIZE } from '../../model/constants'
+import { ADMIN_FILTER_QUERY_PARAMETER, ADMIN_PERSON_FILTER_OPTIONS } from '../../model/constants'
 import s from './AdminTable.module.scss'
 import { AdminTableContent } from './AdminTableContent'
 import { AdminTableSkeleton } from './AdminTableSkeleton'
 
 export const AdminTable = () => {
-  const [adminFilter, setAdminFilter] = useState<AdminPersonFilter>('all')
+  const router = useRouter()
+  const pathname = usePathname()
+  const searchParams = useSearchParams()
+
   const [selectedModerator, setSelectedModerator] = useState<AdminPerson | null>(null)
 
   const { data: permissions, isPending: isPermissionsPending } = useGetAllPermissions()
@@ -28,8 +32,27 @@ export const AdminTable = () => {
     moderatorId: String(selectedModerator?.id ?? ''),
   })
 
+  const queryFilter = searchParams.get(ADMIN_FILTER_QUERY_PARAMETER)
+
+  const adminFilter: AdminPersonFilter =
+    queryFilter === AdminPersonStatus.Admin || queryFilter === AdminPersonStatus.Moderator
+      ? queryFilter
+      : 'all'
+
   const handleAdminFilterChange = (value: string) => {
-    setAdminFilter(value as AdminPersonFilter)
+    const params = new URLSearchParams(searchParams.toString())
+
+    if (value === 'all') {
+      params.delete(ADMIN_FILTER_QUERY_PARAMETER)
+    } else {
+      params.set(ADMIN_FILTER_QUERY_PARAMETER, value)
+    }
+
+    const queryString = params.toString()
+
+    router.replace(queryString ? `${pathname}?${queryString}` : pathname, {
+      scroll: false,
+    })
   }
 
   const showPermissionsControlModal = (admin: AdminPerson) => {

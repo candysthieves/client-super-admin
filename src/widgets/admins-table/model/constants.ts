@@ -7,6 +7,7 @@ export const ADMIN_TABLE_LOADING_MESSAGE = 'Loading...'
 export const MODERATORS_LOAD_ERROR_MESSAGE = 'Failed to load moderators'
 export const NO_MODERATORS_FOUND_MESSAGE = 'No moderators found'
 
+export const ADMIN_FILTER_QUERY_PARAMETER = 'status'
 export const ADMIN_PERSON_FILTER_OPTIONS: Array<AdminPersonFilterOption> = [
   {
     label: 'All',
