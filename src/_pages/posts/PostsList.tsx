@@ -1,3 +1,10 @@
+import { Suspense } from 'react'
+import { PostsGrid } from '@/widgets/posts-grid'
+
 export const PostsList = () => {
-  return <>Posts list page content</>
+  return (
+    <Suspense>
+      <PostsGrid />
+    </Suspense>
+  )
 }
