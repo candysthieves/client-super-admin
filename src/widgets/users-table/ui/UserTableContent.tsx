@@ -81,6 +81,7 @@ export const UserTableContent = ({
     page,
     pageSize,
     isBanned: STATUS_FILTER_TO_IS_BANNED[query.statusFilter],
+    searchByUsername: query.search || undefined,
     sortBy: query.sort?.field,
     sortDirection: query.sort?.direction,
   })

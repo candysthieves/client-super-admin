@@ -49,14 +49,31 @@
 
 .toolbar {
   display: flex;
+  flex-wrap: wrap;
   gap: 1rem;
   align-items: center;
+
   margin-top: 3.75rem;
+}
+
+.search {
+  flex: 1 1 $search-width;
+  min-width: 0;
+  max-width: $search-width;
+
+  @include media-tablet {
+    flex-basis: 100%;
+    max-width: 100%;
+  }
 }
 
 .filterSelect {
   width: 14.625rem;
   margin-left: auto;
+
+  @include media-tablet {
+    margin-left: 0;
+  }
 }
 
 .sortButton {
