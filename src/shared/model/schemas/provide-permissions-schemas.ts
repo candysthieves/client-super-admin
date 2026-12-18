@@ -30,3 +30,5 @@ export const permissionDataResponseSchema = z.array(permissionDataSchema)
 export const providePermissionsRequestSchema = z.object({
   permissions: permissionsCollectionSchema,
 })
+
+export const providePermissionsErrorFieldSchema = z.enum(['permissions'])

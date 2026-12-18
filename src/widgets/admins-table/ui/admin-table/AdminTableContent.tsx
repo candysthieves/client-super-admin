@@ -2,6 +2,7 @@
 
 import {
   ActionMenu,
+  clsx,
   Scroll,
   Table,
   TableBody,
@@ -10,11 +11,17 @@ import {
   TableHeaderCell,
   TableRow,
 } from '@candy.thieves/ui-kit-lumos'
-import type { AdminPerson } from '@/shared/types'
 import { useGetAllAdmins } from '@/features/provide-permissions/model/queries'
 import { formatDate } from '@/shared/lib'
-import type { AdminPersonFilter } from '../model/types'
-import { getAdminActionItems } from '../model/lib'
+import { AdminPerson, AdminPersonStatus } from '@/shared/types'
+import type { AdminPersonFilter } from '../../model/types'
+import {
+  ADMIN_TABLE_COLUMN_COUNT,
+  ADMIN_TABLE_LOADING_MESSAGE,
+  MODERATORS_LOAD_ERROR_MESSAGE,
+  NO_MODERATORS_FOUND_MESSAGE,
+} from '../../model/constants'
+import { getAdminActionItems } from '../../model/lib'
 import s from './AdminTable.module.scss'
 
 type AdminTableContentProps = {
@@ -51,17 +58,27 @@ export const AdminTableContent = ({
           <TableBody>
             {isAdminsPending ? (
               <TableRow>
-                <TableCell colSpan={6}>Loading...</TableCell>
+                <TableCell colSpan={ADMIN_TABLE_COLUMN_COUNT}>
+                  {ADMIN_TABLE_LOADING_MESSAGE}
+                </TableCell>
               </TableRow>
             ) : isAdminsError ? (
               <TableRow>
-                <TableCell colSpan={6}>Failed to load admins</TableCell>
+                <TableCell colSpan={ADMIN_TABLE_COLUMN_COUNT}>
+                  {MODERATORS_LOAD_ERROR_MESSAGE}
+                </TableCell>
               </TableRow>
             ) : admins.length > 0 ? (
               admins.map(admin => (
                 <TableRow key={admin.id}>
                   <TableCell>{admin.id}</TableCell>
-                  <TableCell>{admin.status}</TableCell>
+                  <TableCell
+                    className={clsx(
+                      admin.status === AdminPersonStatus.Admin ? s.adminStatus : s.moderatorStatus
+                    )}
+                  >
+                    {admin.status}
+                  </TableCell>
                   <TableCell>{admin.email}</TableCell>
                   <TableCell>{formatDate(String(admin.createdAt))}</TableCell>
                   <TableCell>{formatDate(String(admin.updatedAt))}</TableCell>
@@ -75,8 +92,8 @@ export const AdminTableContent = ({
               ))
             ) : (
               <TableRow>
-                <TableCell className={s.emptyCell} colSpan={6}>
-                  No moderators found
+                <TableCell className={s.emptyCell} colSpan={ADMIN_TABLE_COLUMN_COUNT}>
+                  {NO_MODERATORS_FOUND_MESSAGE}
                 </TableCell>
               </TableRow>
             )}

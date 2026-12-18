@@ -10,6 +10,7 @@ import {
   permissionDataResponseSchema,
   providePermissionsRequestSchema,
   permissionsCollectionSchema,
+  providePermissionsErrorFieldSchema,
 } from '../model'
 
 export type LoginErrorField = 'credentials' | 'email'
@@ -25,3 +26,4 @@ export type PermissionData = z.infer<typeof permissionDataSchema>
 export type PermissionsCollection = z.infer<typeof permissionsCollectionSchema>
 export type PermissionDataResponse = z.infer<typeof permissionDataResponseSchema>
 export type ProvidePermissionsRequest = z.infer<typeof providePermissionsRequestSchema>
+export type ProvidePermissionsErrorField = z.infer<typeof providePermissionsErrorFieldSchema>

@@ -1,27 +1,76 @@
 'use client'
 
-import { Button, Modal, Typography } from '@candy.thieves/ui-kit-lumos'
-import { PermissionsCollection, ProvidePermissionsRequest } from '@/shared/types'
+import { Button, clsx, Modal, Typography } from '@candy.thieves/ui-kit-lumos'
+import { useState } from 'react'
+import type {
+  AdminPerson,
+  Permission,
+  PermissionDataResponse,
+  ProvidePermissionsRequest,
+} from '@/shared/types'
+import { PERMISSIONS } from '@/shared/constants'
+import {
+  MODAL_PERMISSIONS_TITLE,
+  MODAL_SUBTITLE_ADMIN,
+  MODAL_TITLE_ADMIN,
+  MODAL_TITLE_MODERATOR,
+  SUBMIT_BTN_TITLE_ADMIN,
+  SUBMIT_BTN_TITLE_MODERATOR,
+  SUBMIT_BTN_TITLE_PENDING,
+} from '../../model/lib/constants'
+import { PermissionControlBlock } from '../permission-control-block/PermissionControlBlock'
 import s from './ManagePermissionsModal.module.scss'
 
 type ManagePermissionsModalProps = {
-  email?: string
-  permissions: PermissionsCollection
+  moderator: AdminPerson
+  permissions: PermissionDataResponse
   open: boolean
-  isPending: boolean
+  isManagePending: boolean
+  isPermissionsPending?: boolean
   onCloseAction: () => void
   onConfirmAction: (data: ProvidePermissionsRequest) => void
 }
 
 export const ManagePermissionsModal = ({
-  email = '',
+  moderator,
+  permissions,
   open,
-  isPending,
+  isManagePending,
+  isPermissionsPending = false,
   onCloseAction,
   onConfirmAction,
 }: ManagePermissionsModalProps) => {
-  const onConfirmHandler = async () => {
-    onConfirmAction({ permissions: [] })
+  const [selectedPermissions, setSelectedPermissions] = useState<Permission[]>(() => [
+    ...moderator.permissions,
+  ])
+
+  const isSelectedIsAdmin = moderator.permissions.includes(PERMISSIONS.AllSuperAdmin)
+  const modalTitle = isSelectedIsAdmin ? MODAL_TITLE_ADMIN : MODAL_TITLE_MODERATOR
+  const modalSubTitle = isSelectedIsAdmin ? MODAL_SUBTITLE_ADMIN : null
+  const submitBtnText = isSelectedIsAdmin ? SUBMIT_BTN_TITLE_ADMIN : SUBMIT_BTN_TITLE_MODERATOR
+  const submitBtnTitle = isManagePending ? SUBMIT_BTN_TITLE_PENDING : submitBtnText
+
+  const handlePermissionChange = (permission: Permission, checked: boolean) => {
+    setSelectedPermissions(current =>
+      checked
+        ? current.includes(permission)
+          ? current
+          : [...current, permission]
+        : current.filter(item => item !== permission)
+    )
+  }
+
+  const handleConfirm = () => {
+    if (isSelectedIsAdmin) {
+      onCloseAction()
+      return
+    }
+
+    onConfirmAction({
+      permissions: selectedPermissions.filter(
+        permission => permission !== PERMISSIONS.AllSuperAdmin
+      ),
+    })
   }
 
   return (
@@ -29,24 +78,40 @@ export const ManagePermissionsModal = ({
       className={s.modal}
       open={open}
       onClose={onCloseAction}
-      modalTitle={'Manage Permissions'}
-      size={'l'}
+      modalTitle={MODAL_PERMISSIONS_TITLE}
+      size={'s'}
       showHeader
       showCloseButton
     >
       <div className={s.content}>
         <Typography variant={'subtitle1'} color={'var(--color-light-100)'}>
-          You are configuring the access level for moderator{' '}
-          <span className={s.adminEmail}>{email}</span>
+          {modalTitle}
+          <span className={clsx(isSelectedIsAdmin ? s.adminEmail : s.moderatorEmail)}>
+            {moderator.email}
+          </span>
+          {modalSubTitle}
         </Typography>
 
+        <PermissionControlBlock
+          isAdmin={isSelectedIsAdmin}
+          isManagePending={isManagePending}
+          isPermissionsPending={isPermissionsPending}
+          permissions={permissions}
+          selectedPermissions={selectedPermissions}
+          permissionChangeAction={handlePermissionChange}
+        />
+
         <div className={s.controls}>
-          <Button variant={'outlined'} disabled={isPending} onClick={onCloseAction}>
+          <Button variant={'outlined'} disabled={isManagePending} onClick={onCloseAction}>
             Cancel
           </Button>
 
-          <Button variant={'primary'} disabled={isPending} onClick={onConfirmHandler}>
-            {isPending ? 'Managing...' : 'Confirm'}
+          <Button
+            variant={'primary'}
+            disabled={isManagePending || isPermissionsPending}
+            onClick={handleConfirm}
+          >
+            {submitBtnTitle}
           </Button>
         </div>
       </div>

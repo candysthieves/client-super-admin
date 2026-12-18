@@ -1,6 +1,6 @@
 import { ApiError, isErrorResponse } from '@/shared/api'
 import { ErrorStatus } from '@/shared/config/api/error-status'
-import { isValidDeleteUserField } from '@/shared/lib'
+import { isValidProvidePermissionsField } from '@/shared/lib'
 
 /**
  * Provide permissions to moderator common error:
@@ -16,7 +16,7 @@ export function mapProvidePermissionsDomainError(error: ApiError): boolean {
 
   const { field } = error.data.errorsMessages[0]
 
-  if (!isValidDeleteUserField(field)) {
+  if (!isValidProvidePermissionsField(field)) {
     return false
   }
 

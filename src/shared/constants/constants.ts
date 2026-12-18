@@ -16,6 +16,7 @@ export const VALID_LOGIN_ERROR_FIELDS: LoginErrorField[] = ['email', 'credential
 export const VALID_DELETE_USER_ERROR_FIELDS = ['userId', 'Admin'] as const
 export const VALID_BAN_USER_ERROR_FIELDS = ['userId', 'Admin'] as const
 export const VALID_VERIFY_USER_ERROR_FIELDS = ['userId', 'Admin'] as const
+export const VALID_PROVIDE_PERMISSION_ERROR_FIELDS = ['permissions'] as const
 
 export const ACCESS_TOKEN_LS_KEY = 'accessToken'
 
@@ -42,7 +43,7 @@ export const PERMISSIONS = {
   // Payments
   PaymentsRead: 'payments:read',
   // Statistics
-  // StatisticsRead: 'statistics:read', // added
+  // StatisticsRead: 'statistics:read', // ToDO: add later
   // Other
   PremiumGrant: 'premium:grant',
   VerificationApprove: 'verification:approve',

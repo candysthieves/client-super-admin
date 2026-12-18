@@ -10,7 +10,7 @@ import {
   TableRow,
 } from '@candy.thieves/ui-kit-lumos'
 import Skeleton from 'react-loading-skeleton'
-import { DEFAULT_ADMIN_PAGE_SIZE } from '../model/constants'
+import { DEFAULT_ADMIN_PAGE_SIZE } from '../../model/constants'
 import s from './AdminTable.module.scss'
 
 const SkeletonCell = ({ width }: { width?: string }) => (
@@ -19,11 +19,7 @@ const SkeletonCell = ({ width }: { width?: string }) => (
   </TableCell>
 )
 
-export const AdminTableSkeleton = ({
-  rowCount = DEFAULT_ADMIN_PAGE_SIZE,
-}: {
-  rowCount?: number
-}) => {
+export const AdminTableSkeleton = () => {
   return (
     <div className={s.tableWrapper}>
       <Scroll orientation={'horizontal'}>
@@ -40,7 +36,7 @@ export const AdminTableSkeleton = ({
           </TableHead>
 
           <TableBody>
-            {Array.from({ length: rowCount }).map((_, index) => (
+            {Array.from({ length: DEFAULT_ADMIN_PAGE_SIZE }).map((_, index) => (
               <TableRow key={index}>
                 <SkeletonCell width={'2rem'} />
                 <SkeletonCell width={'5rem'} />

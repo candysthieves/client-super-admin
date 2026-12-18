@@ -1,2 +1,1 @@
-export { AdminTable } from './ui/AdminTable'
-export { AdminTableSkeleton } from './ui/AdminTableSkeleton'
+export * from './ui'
