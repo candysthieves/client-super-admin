@@ -6,8 +6,8 @@ import { useRouter } from 'next/navigation'
 import { useState } from 'react'
 import { LogoutModal } from '@/features/auth/logout'
 import { useAuth } from '@/features/auth/me'
-import { UserStatus } from '@/features/auth/me/model/schemas/me-schemas'
 import { mobileHeaderItems } from '@/shared/navigation'
+import { AdminPersonStatus } from '@/shared/types'
 import { STATUS } from '../model'
 
 export const AppHeader = () => {
@@ -15,7 +15,7 @@ export const AppHeader = () => {
   const router = useRouter()
   const [logoutOpen, setLogoutOpen] = useState(false)
 
-  const status = user?.status === UserStatus.ADMIN ? STATUS.admin : STATUS.moderator
+  const status = user?.status === AdminPersonStatus.Admin ? STATUS.admin : STATUS.moderator
 
   const signInHandler = () => {
     router.push('/sign-in')
