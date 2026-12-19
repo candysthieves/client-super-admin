@@ -2,7 +2,7 @@
 
 import { Select } from '@candy.thieves/ui-kit-lumos'
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
-import { Suspense, useState } from 'react'
+import { useState } from 'react'
 import {
   mapProvidePermissionsDomainError,
   mapProvidePermissionsValidationError,
@@ -17,7 +17,6 @@ import type { AdminPersonFilter } from '../../model/types'
 import { ADMIN_FILTER_QUERY_PARAMETER, ADMIN_PERSON_FILTER_OPTIONS } from '../../model/constants'
 import s from './AdminTable.module.scss'
 import { AdminTableContent } from './AdminTableContent'
-import { AdminTableSkeleton } from './AdminTableSkeleton'
 
 export const AdminTable = () => {
   const router = useRouter()
@@ -103,13 +102,6 @@ export const AdminTable = () => {
         value={adminFilter}
         onValueChange={handleAdminFilterChange}
       />
-
-      {/*<Suspense fallback={<AdminTableSkeleton />}>*/}
-      {/*  <AdminTableContent*/}
-      {/*    adminFilter={adminFilter}*/}
-      {/*    showPermissionsControlAction={showPermissionsControlModal}*/}
-      {/*  />*/}
-      {/*</Suspense>*/}
 
       <AdminTableContent
         adminFilter={adminFilter}
