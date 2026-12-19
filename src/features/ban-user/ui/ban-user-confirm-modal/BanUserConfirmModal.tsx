@@ -44,6 +44,11 @@ export const BanUserConfirmModal = ({
     onCloseAction()
   }
 
+  const handleConfirm = () => {
+    onConfirmAction(isUnban ? undefined : reasonId)
+    setReasonId('')
+  }
+
   return (
     <Modal
       className={s.modal}
@@ -63,7 +68,7 @@ export const BanUserConfirmModal = ({
           <BanReasonSelect
             options={options}
             value={reasonId}
-            onChange={setReasonId}
+            onChangeAction={setReasonId}
             isPending={isReasonsPending}
             isError={isReasonsError}
           />
@@ -81,7 +86,7 @@ export const BanUserConfirmModal = ({
               (!isUnban &&
                 (isReasonsPending || isReasonsError || options.length === 0 || !reasonId))
             }
-            onClick={() => onConfirmAction(isUnban ? undefined : reasonId)}
+            onClick={handleConfirm}
           >
             {isBanPending ? dictionary.pendingButton : dictionary.confirmButton}
           </Button>

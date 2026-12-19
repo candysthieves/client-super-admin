@@ -9,7 +9,7 @@ type BanReasonSelectProps = {
   className?: string
   options: BanReasonSelectOption[]
   value?: string
-  onChange: (value: string) => void
+  onChangeAction: (value: string) => void
   disabled?: boolean
   isPending?: boolean
   isError?: boolean
@@ -19,7 +19,7 @@ export function BanReasonSelect({
   className,
   options,
   value,
-  onChange,
+  onChangeAction,
   disabled,
   isPending,
   isError,
@@ -31,7 +31,7 @@ export function BanReasonSelect({
     <Select
       className={clsx(className, s.banReasonSelect)}
       value={value}
-      onValueChange={onChange}
+      onValueChange={onChangeAction}
       options={options}
       placeholder={placeholder}
       disabled={disabled || isPending || isError || isEmpty}
