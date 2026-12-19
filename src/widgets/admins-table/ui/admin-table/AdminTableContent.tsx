@@ -17,11 +17,11 @@ import { AdminPerson, AdminPersonStatus } from '@/shared/types'
 import type { AdminPersonFilter } from '../../model/types'
 import {
   ADMIN_TABLE_COLUMN_COUNT,
-  ADMIN_TABLE_LOADING_MESSAGE,
   MODERATORS_LOAD_ERROR_MESSAGE,
   NO_MODERATORS_FOUND_MESSAGE,
 } from '../../model/constants'
 import { getAdminActionItems } from '../../model/lib'
+import { AdminTableSkeleton } from '../admin-table/AdminTableSkeleton'
 import s from './AdminTable.module.scss'
 
 type AdminTableContentProps = {
@@ -57,11 +57,7 @@ export const AdminTableContent = ({
           </TableHead>
           <TableBody>
             {isAdminsPending ? (
-              <TableRow>
-                <TableCell colSpan={ADMIN_TABLE_COLUMN_COUNT}>
-                  {ADMIN_TABLE_LOADING_MESSAGE}
-                </TableCell>
-              </TableRow>
+              <AdminTableSkeleton />
             ) : isAdminsError ? (
               <TableRow>
                 <TableCell colSpan={ADMIN_TABLE_COLUMN_COUNT}>

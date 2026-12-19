@@ -104,12 +104,17 @@ export const AdminTable = () => {
         onValueChange={handleAdminFilterChange}
       />
 
-      <Suspense fallback={<AdminTableSkeleton />}>
-        <AdminTableContent
-          adminFilter={adminFilter}
-          showPermissionsControlAction={showPermissionsControlModal}
-        />
-      </Suspense>
+      {/*<Suspense fallback={<AdminTableSkeleton />}>*/}
+      {/*  <AdminTableContent*/}
+      {/*    adminFilter={adminFilter}*/}
+      {/*    showPermissionsControlAction={showPermissionsControlModal}*/}
+      {/*  />*/}
+      {/*</Suspense>*/}
+
+      <AdminTableContent
+        adminFilter={adminFilter}
+        showPermissionsControlAction={showPermissionsControlModal}
+      />
 
       {selectedModerator && (
         <ManagePermissionsModal
