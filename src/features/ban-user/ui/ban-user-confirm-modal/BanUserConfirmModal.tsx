@@ -40,6 +40,8 @@ export const BanUserConfirmModal = ({
   const dictionary: UserAccessControlDictionary = USER_ACCESS_CONTROL_DICTIONARY[mode]
 
   const handleClose = () => {
+    if (isBanPending) return
+
     setReasonId('')
     onCloseAction()
   }
