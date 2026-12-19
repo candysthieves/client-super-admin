@@ -45,7 +45,7 @@ export const UserTableSkeleton = ({ rowCount = DEFAULT_PAGE_SIZE }: { rowCount?:
               <TableRow key={index}>
                 <TableCell className={s.statusCell} />
                 <TableCell>
-                  <Skeleton className={s.alignMiddle} height={'1rem'} width={'1.5rem'} />
+                  <Skeleton className={s.alignMiddle} height={'1.9rem'} width={'1.5rem'} />
                 </TableCell>
                 <TableCell>
                   <Skeleton className={s.alignMiddle} height={'1rem'} width={'12rem'} />

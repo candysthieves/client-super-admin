@@ -1,8 +1,9 @@
+import type { SortDirection as GraphQLSortDirection } from '@/shared/api/graphql/generated/graphql'
 import { SortDirection } from '@/shared/types'
 import s from './SortArrows.module.scss'
 
 type Props = {
-  direction?: null | SortDirection
+  direction?: GraphQLSortDirection | null
 }
 
 export const SortArrows = ({ direction = null }: Props) => {
