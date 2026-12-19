@@ -50,6 +50,12 @@ export const ManagePermissionsModal = ({
   const submitBtnText = isSelectedIsAdmin ? SUBMIT_BTN_TITLE_ADMIN : SUBMIT_BTN_TITLE_MODERATOR
   const submitBtnTitle = isManagePending ? SUBMIT_BTN_TITLE_PENDING : submitBtnText
 
+  const handleClose = () => {
+    if (isManagePending) return
+
+    onCloseAction()
+  }
+
   const handlePermissionChange = (permission: Permission, checked: boolean) => {
     setSelectedPermissions(current =>
       checked
@@ -62,7 +68,7 @@ export const ManagePermissionsModal = ({
 
   const handleConfirm = () => {
     if (isSelectedIsAdmin) {
-      onCloseAction()
+      handleClose()
       return
     }
 
@@ -77,7 +83,7 @@ export const ManagePermissionsModal = ({
     <Modal
       className={s.modal}
       open={open}
-      onClose={onCloseAction}
+      onClose={handleClose}
       modalTitle={MODAL_PERMISSIONS_TITLE}
       size={'s'}
       showHeader
@@ -102,7 +108,7 @@ export const ManagePermissionsModal = ({
         />
 
         <div className={s.controls}>
-          <Button variant={'outlined'} disabled={isManagePending} onClick={onCloseAction}>
+          <Button variant={'outlined'} disabled={isManagePending} onClick={handleClose}>
             Cancel
           </Button>
 
