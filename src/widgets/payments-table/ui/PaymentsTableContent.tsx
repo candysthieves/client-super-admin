@@ -22,6 +22,7 @@ import { SortArrows } from '@/shared/ui'
 import type { PaymentsTableQuery, TablePayment } from '../model/types'
 import {
   DEFAULT_PAYMENTS_PAGE_SIZE,
+  MAX_PAYMENTS_SNAPSHOTS,
   MIN_PAYMENTS_PAGE_COUNT,
   PAYMENTS_PAGE_SIZE_OPTIONS,
   PAYMENTS_TABLE_COLUMNS,
@@ -65,7 +66,9 @@ export const PaymentsTableContent = ({
     autoUpdateRef.current = autoUpdate
   }, [autoUpdate])
 
-  const [snapshot, setSnapshot] = useState<null | { key: string; data: PaymentsSubscription }>(null)
+  const [snapshots, setSnapshots] = useState<ReadonlyMap<string, PaymentsSubscription>>(
+    () => new Map<string, PaymentsSubscription>()
+  )
   const [errorKey, setErrorKey] = useState<null | string>(null)
 
   const { data: subData, loading: subLoading } = usePaymentsSubscription(variables, {
@@ -74,12 +77,25 @@ export const PaymentsTableContent = ({
       if (!nextData) return
 
       setErrorKey(null)
-      setSnapshot(prev => {
-        if (!autoUpdateRef.current && prev?.key === variablesKey) {
+      setSnapshots(prev => {
+        if (!autoUpdateRef.current && prev.has(variablesKey)) {
           return prev
         }
 
-        return { key: variablesKey, data: nextData }
+        const next = new Map(prev)
+        next.delete(variablesKey)
+        next.set(variablesKey, nextData)
+
+        while (next.size > MAX_PAYMENTS_SNAPSHOTS) {
+          const oldestKey = next.keys().next().value
+          if (oldestKey === undefined) {
+            break
+          }
+
+          next.delete(oldestKey)
+        }
+
+        return next
       })
     },
     onError: () => {
@@ -88,7 +104,7 @@ export const PaymentsTableContent = ({
   })
 
   const liveData = subData ?? null
-  const frozenData = snapshot?.key === variablesKey ? snapshot.data : null
+  const frozenData = snapshots.get(variablesKey) ?? null
   const currentData = autoUpdate ? (liveData ?? frozenData) : (frozenData ?? liveData)
   const hasData = currentData != null
   const isLoading = subLoading && !hasData
