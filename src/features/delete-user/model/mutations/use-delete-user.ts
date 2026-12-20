@@ -1,7 +1,7 @@
 import { useApolloClient } from '@apollo/client/react'
 import { useMutation } from '@tanstack/react-query'
 import { GET_USERS } from '@/entities/user'
-import { ApiError, isErrorResponse } from '@/shared/api'
+import { ApiError } from '@/shared/api'
 import { ToastError, ToastSuccess } from '@/shared/ui'
 import { deleteUser } from '../../api'
 import { mapDeleteUserDomainError } from '../lib'
@@ -22,7 +22,7 @@ export const useDeleteUser = () => {
 
       ToastSuccess({
         title: 'User deleted',
-        message: 'The user has been deleted successfully.',
+        message: 'The user has been deleted successfully',
       })
     },
 
@@ -37,7 +37,7 @@ export const useDeleteUser = () => {
         }
         return
       }
-      ToastError({ messages: 'Something went wrong. Please try again.' })
+      ToastError({ messages: 'Something went wrong. Please try again' })
     },
   })
 }
