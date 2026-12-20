@@ -44,6 +44,7 @@ export const parseUsersTableQuery = (searchParams: ReadonlyURLSearchParams): Use
       PAGE_SIZE_OPTIONS,
       DEFAULT_PAGE_SIZE
     ),
+    search: searchParams.get(USERS_TABLE_QUERY_PARAMS.search) ?? '',
     sort: parseSortState(searchParams),
     statusFilter: parseUserStatusFilter(searchParams.get(USERS_TABLE_QUERY_PARAMS.statusFilter)),
   }
@@ -68,6 +69,7 @@ export const createUsersTableQuery = (
     query.statusFilter,
     DEFAULT_USER_STATUS_FILTER
   )
+  setQueryParam(params, USERS_TABLE_QUERY_PARAMS.search, query.search, '')
   setSortQueryParams(params, query.sort, {
     directionKey: USERS_TABLE_QUERY_PARAMS.sortDirection,
     fieldKey: USERS_TABLE_QUERY_PARAMS.sortBy,
