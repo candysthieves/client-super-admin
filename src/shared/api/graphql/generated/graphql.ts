@@ -71,6 +71,7 @@ export type GetUsersQueryVariables = Exact<{
   page: number
   pageSize: number
   isBanned?: boolean | null | undefined
+  searchByUsername?: string | null | undefined
   sortBy?: UserSortBy | null | undefined
   sortDirection?: SortDirection | null | undefined
 }>
@@ -317,6 +318,11 @@ export const GetUsersDocument = {
         },
         {
           kind: 'VariableDefinition',
+          variable: { kind: 'Variable', name: { kind: 'Name', value: 'searchByUsername' } },
+          type: { kind: 'NamedType', name: { kind: 'Name', value: 'String' } },
+        },
+        {
+          kind: 'VariableDefinition',
           variable: { kind: 'Variable', name: { kind: 'Name', value: 'sortBy' } },
           type: { kind: 'NamedType', name: { kind: 'Name', value: 'UserSortBy' } },
         },
@@ -347,6 +353,11 @@ export const GetUsersDocument = {
                 kind: 'Argument',
                 name: { kind: 'Name', value: 'isBanned' },
                 value: { kind: 'Variable', name: { kind: 'Name', value: 'isBanned' } },
+              },
+              {
+                kind: 'Argument',
+                name: { kind: 'Name', value: 'searchByUsername' },
+                value: { kind: 'Variable', name: { kind: 'Name', value: 'searchByUsername' } },
               },
               {
                 kind: 'Argument',
