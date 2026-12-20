@@ -7,5 +7,6 @@ export type TablePayment = PaymentsSubscription['payments']['items'][number]
 export type PaymentsTableQuery = {
   page: number
   pageSize: number
+  search: string
   sort: SortState<AdminPaymentSortBy>
 }

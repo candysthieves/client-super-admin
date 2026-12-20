@@ -45,19 +45,20 @@ export const PaymentsTableContent = ({
   onPageChange,
   onPageSizeChange,
 }: PaymentsTableContentProps) => {
-  const { page, pageSize, sort } = query
+  const { page, pageSize, search, sort } = query
   const sortField = sort?.field ?? AdminPaymentSortBy.Date
   const sortDirection = sort?.direction ?? SortDirection.Desc
   const variables = useMemo<PaymentsSubscriptionVariables>(
     () => ({
       page,
       pageSize,
+      searchByUsername: search || undefined,
       sortBy: sortField,
       sortDirection,
     }),
-    [page, pageSize, sortDirection, sortField]
+    [page, pageSize, search, sortDirection, sortField]
   )
-  const variablesKey = `${page}|${pageSize}|${sortField}|${sortDirection}`
+  const variablesKey = `${page}|${pageSize}|${search}|${sortField}|${sortDirection}`
 
   const autoUpdateRef = useRef(autoUpdate)
   useEffect(() => {

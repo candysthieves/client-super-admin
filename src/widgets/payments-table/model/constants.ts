@@ -8,6 +8,7 @@ export const PAYMENTS_PAGE_SIZE_OPTIONS = [8, 16, 24]
 export const PAYMENTS_TABLE_QUERY_PARAMS = {
   page: 'page',
   pageSize: 'pageSize',
+  search: 'search',
   sortBy: 'sortBy',
   sortDirection: 'sortDirection',
 } as const

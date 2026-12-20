@@ -40,6 +40,7 @@ export const parsePaymentsTableQuery = (
       PAYMENTS_PAGE_SIZE_OPTIONS,
       DEFAULT_PAYMENTS_PAGE_SIZE
     ),
+    search: searchParams.get(PAYMENTS_TABLE_QUERY_PARAMS.search) ?? '',
     sort: parseSortState(searchParams),
   }
 }
@@ -62,6 +63,7 @@ export const createPaymentsTableQuery = (
     String(query.pageSize),
     String(DEFAULT_PAYMENTS_PAGE_SIZE)
   )
+  setQueryParam(params, PAYMENTS_TABLE_QUERY_PARAMS.search, query.search, '')
   setSortQueryParams(params, query.sort, {
     directionKey: PAYMENTS_TABLE_QUERY_PARAMS.sortDirection,
     fieldKey: PAYMENTS_TABLE_QUERY_PARAMS.sortBy,

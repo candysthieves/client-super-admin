@@ -2,8 +2,20 @@
 
 .toolbar {
   display: flex;
-  justify-content: flex-end;
+  flex-direction: column;
+  gap: 1rem;
+  align-items: stretch;
+
   margin-top: 1.5rem;
+}
+
+.autoUpdate {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.search {
+  width: 100%;
 }
 
 .tableWrapper {
