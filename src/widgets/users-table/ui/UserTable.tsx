@@ -2,10 +2,12 @@
 
 import { Select } from '@candy.thieves/ui-kit-lumos'
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
-import { Suspense, useMemo, useState } from 'react'
+import { Suspense, useCallback, useEffect, useMemo, useState } from 'react'
 import { DeleteUserConfirmModal, useDeleteUser } from '@/features/delete-user'
 import { useVerifyUser } from '@/features/verify-user'
+import { useDebounce } from '@/shared/lib/hooks'
 import { SortDirection, UserSortBy } from '@/shared/types'
+import { Search } from '@/shared/ui'
 import type { ActionHandlers, SortState, TableUser, UsersTableQuery } from '../model/types'
 import { DEFAULT_PAGE, USER_STATUS_FILTER_OPTIONS } from '../model/constants'
 import {
@@ -22,13 +24,24 @@ export const UserTable = () => {
   const pathname = usePathname()
   const searchParams = useSearchParams()
   const query = useMemo(() => parseUsersTableQuery(searchParams), [searchParams])
+  const [searchValue, setSearchValue] = useState(query.search)
   const [selectedUser, setSelectedUser] = useState<null | TableUser>(null)
+  const debouncedSearchValue = useDebounce(searchValue)
   const { mutate: deleteUser, isPending: isDeleting } = useDeleteUser()
   const { mutate: verifyUser } = useVerifyUser()
 
-  const navigateToQuery = (nextQuery: UsersTableQuery) => {
-    router.push(`${pathname}${createUsersTableQuery(searchParams, nextQuery)}`, { scroll: false })
-  }
+  const navigateToQuery = useCallback(
+    (nextQuery: UsersTableQuery) => {
+      router.push(`${pathname}${createUsersTableQuery(searchParams, nextQuery)}`, { scroll: false })
+    },
+    [pathname, router, searchParams]
+  )
+
+  useEffect(() => {
+    if (debouncedSearchValue === query.search) return
+
+    navigateToQuery({ ...query, page: DEFAULT_PAGE, search: debouncedSearchValue })
+  }, [debouncedSearchValue, navigateToQuery, query])
 
   const handleDeleteUser = (user: TableUser) => {
     setSelectedUser(user)
@@ -101,6 +114,14 @@ export const UserTable = () => {
   return (
     <>
       <div className={s.toolbar}>
+        <div className={s.search}>
+          <Search
+            aria-label={'Search users by username'}
+            onChange={setSearchValue}
+            placeholder={'Search by username'}
+            value={searchValue}
+          />
+        </div>
         <Select
           className={s.filterSelect}
           onValueChange={handleStatusFilterChange}
