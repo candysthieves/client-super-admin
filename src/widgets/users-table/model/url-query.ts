@@ -1,10 +1,15 @@
 import type { ReadonlyURLSearchParams } from 'next/navigation'
-import type {
-  SortDirection as GraphQLSortDirection,
-  UserSortBy as GraphQLUserSortBy,
-} from '@/shared/api/graphql/generated/graphql'
-import { SortDirection, UserSortBy } from '@/shared/types'
-import type { SortState, UserStatusFilter, UsersTableQuery } from './types'
+import type { UserSortBy as GraphQLUserSortBy } from '@/shared/api/graphql/generated/graphql'
+import {
+  parseOneOf,
+  parsePageSize,
+  parsePositiveInteger,
+  parseSortState as parseSortStateBase,
+  setQueryParam,
+  setSortQueryParams,
+} from '@/shared/lib'
+import { UserSortBy } from '@/shared/types'
+import type { UserStatusFilter, UsersTableQuery } from './types'
 import {
   DEFAULT_PAGE,
   DEFAULT_PAGE_SIZE,
@@ -15,66 +20,33 @@ import {
 } from './constants'
 
 const USER_SORT_BY_VALUES: readonly GraphQLUserSortBy[] = Object.values(UserSortBy)
-const SORT_DIRECTION_VALUES: readonly GraphQLSortDirection[] = Object.values(SortDirection)
 const USER_STATUS_FILTER_VALUES: readonly UserStatusFilter[] = USER_STATUS_FILTER_OPTIONS.map(
   option => option.value
 )
-
-const parsePositiveInteger = (value: null | string, fallback: number) => {
-  if (!value || !/^\d+$/.test(value)) return fallback
-
-  const parsed = Number(value)
-
-  return parsed > 0 ? parsed : fallback
-}
-
-const parsePageSize = (value: null | string) => {
-  const parsed = parsePositiveInteger(value, DEFAULT_PAGE_SIZE)
-
-  return PAGE_SIZE_OPTIONS.includes(parsed) ? parsed : DEFAULT_PAGE_SIZE
-}
-
-const parseOneOf = <T extends string>(values: readonly T[], value: null | string): null | T => {
-  return values.find(item => item === value) ?? null
-}
 
 export const parseUserStatusFilter = (value: null | string): UserStatusFilter => {
   return parseOneOf(USER_STATUS_FILTER_VALUES, value) ?? DEFAULT_USER_STATUS_FILTER
 }
 
-const parseSortState = (searchParams: ReadonlyURLSearchParams): SortState => {
-  const field = parseOneOf(USER_SORT_BY_VALUES, searchParams.get(USERS_TABLE_QUERY_PARAMS.sortBy))
-
-  if (!field) return null
-
-  const direction =
-    parseOneOf(SORT_DIRECTION_VALUES, searchParams.get(USERS_TABLE_QUERY_PARAMS.sortDirection)) ??
-    SortDirection.Asc
-
-  return { field, direction }
+const parseSortState = (searchParams: ReadonlyURLSearchParams) => {
+  return parseSortStateBase(searchParams, {
+    directionKey: USERS_TABLE_QUERY_PARAMS.sortDirection,
+    fieldKey: USERS_TABLE_QUERY_PARAMS.sortBy,
+    values: USER_SORT_BY_VALUES,
+  })
 }
 
 export const parseUsersTableQuery = (searchParams: ReadonlyURLSearchParams): UsersTableQuery => {
   return {
     page: parsePositiveInteger(searchParams.get(USERS_TABLE_QUERY_PARAMS.page), DEFAULT_PAGE),
-    pageSize: parsePageSize(searchParams.get(USERS_TABLE_QUERY_PARAMS.pageSize)),
+    pageSize: parsePageSize(
+      searchParams.get(USERS_TABLE_QUERY_PARAMS.pageSize),
+      PAGE_SIZE_OPTIONS,
+      DEFAULT_PAGE_SIZE
+    ),
     sort: parseSortState(searchParams),
     statusFilter: parseUserStatusFilter(searchParams.get(USERS_TABLE_QUERY_PARAMS.statusFilter)),
   }
-}
-
-const setQueryParam = (
-  params: URLSearchParams,
-  key: string,
-  value: string,
-  defaultValue: string
-) => {
-  if (value === defaultValue) {
-    params.delete(key)
-    return
-  }
-
-  params.set(key, value)
 }
 
 export const createUsersTableQuery = (
@@ -96,14 +68,10 @@ export const createUsersTableQuery = (
     query.statusFilter,
     DEFAULT_USER_STATUS_FILTER
   )
-
-  if (query.sort) {
-    params.set(USERS_TABLE_QUERY_PARAMS.sortBy, query.sort.field)
-    params.set(USERS_TABLE_QUERY_PARAMS.sortDirection, query.sort.direction)
-  } else {
-    params.delete(USERS_TABLE_QUERY_PARAMS.sortBy)
-    params.delete(USERS_TABLE_QUERY_PARAMS.sortDirection)
-  }
+  setSortQueryParams(params, query.sort, {
+    directionKey: USERS_TABLE_QUERY_PARAMS.sortDirection,
+    fieldKey: USERS_TABLE_QUERY_PARAMS.sortBy,
+  })
 
   const queryString = params.toString()
 
