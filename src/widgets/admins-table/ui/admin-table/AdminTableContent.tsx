@@ -42,60 +42,58 @@ export const AdminTableContent = ({
   } = useGetAllAdmins(status)
 
   return (
-    <div className={s.tableWrapper}>
-      <Scroll orientation={'horizontal'}>
-        <Table>
-          <TableHead>
+    <Scroll orientation={'horizontal'}>
+      <Table>
+        <TableHead>
+          <TableRow>
+            <TableHeaderCell>Admin ID</TableHeaderCell>
+            <TableHeaderCell>Status</TableHeaderCell>
+            <TableHeaderCell>Email</TableHeaderCell>
+            <TableHeaderCell>Date added</TableHeaderCell>
+            <TableHeaderCell>Date updated</TableHeaderCell>
+            <TableHeaderCell>Actions</TableHeaderCell>
+          </TableRow>
+        </TableHead>
+        <TableBody>
+          {isAdminsPending ? (
+            <AdminTableSkeleton />
+          ) : isAdminsError ? (
             <TableRow>
-              <TableHeaderCell>Admin ID</TableHeaderCell>
-              <TableHeaderCell>Status</TableHeaderCell>
-              <TableHeaderCell>Email</TableHeaderCell>
-              <TableHeaderCell>Date added</TableHeaderCell>
-              <TableHeaderCell>Date updated</TableHeaderCell>
-              <TableHeaderCell className={s.actionsCell}>Actions</TableHeaderCell>
+              <TableCell colSpan={ADMIN_TABLE_COLUMN_COUNT}>
+                {MODERATORS_LOAD_ERROR_MESSAGE}
+              </TableCell>
             </TableRow>
-          </TableHead>
-          <TableBody>
-            {isAdminsPending ? (
-              <AdminTableSkeleton />
-            ) : isAdminsError ? (
-              <TableRow>
-                <TableCell colSpan={ADMIN_TABLE_COLUMN_COUNT}>
-                  {MODERATORS_LOAD_ERROR_MESSAGE}
+          ) : admins.length > 0 ? (
+            admins.map(admin => (
+              <TableRow key={admin.id}>
+                <TableCell>{admin.id}</TableCell>
+                <TableCell
+                  className={clsx(
+                    admin.status === AdminPersonStatus.Admin ? s.adminStatus : s.moderatorStatus
+                  )}
+                >
+                  {admin.status}
+                </TableCell>
+                <TableCell>{admin.email}</TableCell>
+                <TableCell>{formatDate(String(admin.createdAt))}</TableCell>
+                <TableCell>{formatDate(String(admin.updatedAt))}</TableCell>
+                <TableCell>
+                  <ActionMenu
+                    ariaLabel={`Actions for ${admin.email}`}
+                    items={getAdminActionItems({ admin, showPermissionsControlAction })}
+                  />
                 </TableCell>
               </TableRow>
-            ) : admins.length > 0 ? (
-              admins.map(admin => (
-                <TableRow key={admin.id}>
-                  <TableCell>{admin.id}</TableCell>
-                  <TableCell
-                    className={clsx(
-                      admin.status === AdminPersonStatus.Admin ? s.adminStatus : s.moderatorStatus
-                    )}
-                  >
-                    {admin.status}
-                  </TableCell>
-                  <TableCell>{admin.email}</TableCell>
-                  <TableCell>{formatDate(String(admin.createdAt))}</TableCell>
-                  <TableCell>{formatDate(String(admin.updatedAt))}</TableCell>
-                  <TableCell className={s.actionsCell}>
-                    <ActionMenu
-                      ariaLabel={`Actions for ${admin.email}`}
-                      items={getAdminActionItems({ admin, showPermissionsControlAction })}
-                    />
-                  </TableCell>
-                </TableRow>
-              ))
-            ) : (
-              <TableRow>
-                <TableCell className={s.emptyCell} colSpan={ADMIN_TABLE_COLUMN_COUNT}>
-                  {NO_MODERATORS_FOUND_MESSAGE}
-                </TableCell>
-              </TableRow>
-            )}
-          </TableBody>
-        </Table>
-      </Scroll>
-    </div>
+            ))
+          ) : (
+            <TableRow>
+              <TableCell colSpan={ADMIN_TABLE_COLUMN_COUNT}>
+                {NO_MODERATORS_FOUND_MESSAGE}
+              </TableCell>
+            </TableRow>
+          )}
+        </TableBody>
+      </Table>
+    </Scroll>
   )
 }

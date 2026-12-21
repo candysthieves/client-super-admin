@@ -22,8 +22,8 @@ export const AdminTableSkeleton = () => {
           <SkeletonCell width={'6rem'} />
           <SkeletonCell width={'6rem'} />
 
-          <TableCell className={s.actionsCell}>
-            <Skeleton className={s.alignMiddle} height={'1.5rem'} width={'1.5rem'} />
+          <TableCell>
+            <Skeleton height={'1.5rem'} width={'1.5rem'} />
           </TableCell>
         </TableRow>
       ))}
