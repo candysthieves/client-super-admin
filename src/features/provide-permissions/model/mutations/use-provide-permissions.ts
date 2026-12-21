@@ -4,7 +4,10 @@ import { providePermissionsKeys } from '@/features/permissions-keys'
 import { ApiError } from '@/shared/api'
 import { ToastError, ToastSuccess } from '@/shared/ui'
 import { providePermissions } from '../../api'
-import { mapProvidePermissionsDomainError } from '../../model/lib'
+import {
+  mapProvidePermissionsDomainError,
+  mapProvidePermissionsValidationError,
+} from '../../model/lib'
 
 export const useProvidePermissions = ({ moderatorId }: { moderatorId: string }) => {
   const queryClient = useQueryClient()
@@ -30,8 +33,15 @@ export const useProvidePermissions = ({ moderatorId }: { moderatorId: string }) 
 
     onError: error => {
       if (error instanceof ApiError) {
+        const isValidationError = mapProvidePermissionsValidationError(error)
         const isDomainError = mapProvidePermissionsDomainError(error)
-        if (isDomainError) {
+
+        if (isValidationError) {
+          ToastError({
+            title: 'Validation Error',
+            messages: error.data.errorsMessages,
+          })
+        } else if (isDomainError) {
           ToastError({
             title: 'Domain Error',
             messages: error.data.errorsMessages,

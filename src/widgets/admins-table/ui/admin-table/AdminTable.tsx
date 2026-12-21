@@ -3,16 +3,10 @@
 import { Select } from '@candy.thieves/ui-kit-lumos'
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 import { useState } from 'react'
-import {
-  mapProvidePermissionsDomainError,
-  mapProvidePermissionsValidationError,
-} from '@/features/provide-permissions/model/lib'
 import { useProvidePermissions } from '@/features/provide-permissions/model/mutations'
 import { useGetAllPermissions } from '@/features/provide-permissions/model/queries'
 import { ManagePermissionsModal } from '@/features/provide-permissions/ui/manage-permissions-modal'
-import { ApiError, isErrorResponse } from '@/shared/api'
 import { AdminPerson, AdminPersonStatus, ProvidePermissionsRequest } from '@/shared/types'
-import { ToastError } from '@/shared/ui'
 import type { AdminPersonFilter } from '../../model/types'
 import { ADMIN_FILTER_QUERY_PARAMETER, ADMIN_PERSON_FILTER_OPTIONS } from '../../model/constants'
 import s from './AdminTable.module.scss'
@@ -64,26 +58,6 @@ export const AdminTable = () => {
     providePermissions(data, {
       onSuccess: () => {
         setSelectedModerator(null)
-      },
-      onError: error => {
-        if (error instanceof ApiError && isErrorResponse(error.data)) {
-          const isValidationError = mapProvidePermissionsValidationError(error)
-          const isDomainError = mapProvidePermissionsDomainError(error)
-
-          if (isValidationError) {
-            ToastError({
-              title: 'Validation Error',
-              messages: error.data.errorsMessages,
-            })
-          } else if (isDomainError) {
-            ToastError({
-              title: 'Domain Error',
-              messages: error.data.errorsMessages,
-            })
-          }
-          return
-        }
-        ToastError({ messages: 'Something went wrong. Please try again.' })
       },
     })
   }
