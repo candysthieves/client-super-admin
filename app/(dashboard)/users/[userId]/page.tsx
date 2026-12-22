@@ -1,6 +1,6 @@
 import { Suspense } from 'react'
 import type { UserProfileParams } from '@/_pages/userProfile/UserProfile'
-import type { UserDetailsPart } from '@/widgets/user-details-tabs'
+import type { UserDetailsPart } from '@/widgets/user-details/ui/user-details-tabs'
 import { UserProfile as UserProfileContent } from '@/_pages/userProfile'
 
 type ProfilePageProps = {

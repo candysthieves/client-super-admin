@@ -7,7 +7,7 @@ import {
   USER_DETAILS_TAB_ICONS,
   USER_DETAILS_TAB_LABELS,
   type UserDetailsPart,
-} from '../model/tabs'
+} from '../../../model/tabs'
 import s from './UserDetailsTabs.module.scss'
 
 type UserDetailsTabsProps = {

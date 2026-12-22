@@ -17,6 +17,7 @@ import { useDebounce } from '@/shared/lib/hooks'
 import { SortDirection, UserSortBy } from '@/shared/types'
 import { Search } from '@/shared/ui'
 import type { ActionHandlers, SortState, TableUser, UsersTableQuery } from '../model/types'
+import { DEFAULT_USER_DETAILS_PART } from '../../user-details/model'
 import { DEFAULT_PAGE, USER_STATUS_FILTER_OPTIONS } from '../model/constants'
 import {
   createUsersTableQuery,
@@ -128,7 +129,7 @@ export const UserTable = () => {
   }
 
   const handleMoreInformation = (userId: string) => {
-    router.push(`/users/${userId}`)
+    router.push(`/users/${userId}?part=${DEFAULT_USER_DETAILS_PART}`)
   }
 
   const handleSort = (field: UserSortBy) => {
