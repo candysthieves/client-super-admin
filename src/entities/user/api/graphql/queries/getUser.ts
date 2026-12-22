@@ -36,6 +36,7 @@ export const GET_USER = graphql(/* GraphQL */ `
       firstName
       lastName
       isBanned
+      isVerified
       email
       posts {
         id
@@ -46,6 +47,18 @@ export const GET_USER = graphql(/* GraphQL */ `
           height
           width
         }
+      }
+      payments {
+        id
+        currency
+        date
+        paymentDate
+        paymentService
+        price
+        status
+        subscriptionEndDate
+        subscriptionName
+        subscriptionType
       }
     }
   }

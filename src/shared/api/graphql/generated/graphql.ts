@@ -5,6 +5,9 @@ type Exact<T extends { [key: string]: unknown }> = { [K in keyof T]: T[K] }
 /** Internal type. DO NOT USE DIRECTLY. */
 export type Incremental<T> =
   T | { [P in keyof T]?: P extends ' $fragmentName' | '__typename' ? T[P] : never }
+/** Payment transaction status */
+export type PaymentHistoryStatus = 'CANCELED' | 'FAILED' | 'PENDING' | 'SUCCEEDED'
+
 /** Sort direction */
 export type SortDirection = 'ASC' | 'DESC'
 
@@ -23,11 +26,24 @@ export type GetUserQuery = {
     firstName: string | null
     lastName: string | null
     isBanned: boolean
+    isVerified: boolean
     email: string
     posts: Array<{
       id: string
       description: string
       images: Array<{ fileId: string; url: string; height: number; width: number } | null> | null
+    } | null> | null
+    payments: Array<{
+      id: string
+      currency: string
+      date: string
+      paymentDate: string | null
+      paymentService: string
+      price: number
+      status: PaymentHistoryStatus
+      subscriptionEndDate: string | null
+      subscriptionName: string
+      subscriptionType: string
     } | null> | null
   } | null
 }
@@ -43,6 +59,9 @@ export type GetUsersQueryVariables = Exact<{
 
 export type GetUsersQuery = {
   users: {
+    page: number
+    pageSize: number
+    totalCount: number
     totalPages: number
     items: Array<{
       id: string
@@ -101,6 +120,7 @@ export const GetUserDocument = {
                 { kind: 'Field', name: { kind: 'Name', value: 'firstName' } },
                 { kind: 'Field', name: { kind: 'Name', value: 'lastName' } },
                 { kind: 'Field', name: { kind: 'Name', value: 'isBanned' } },
+                { kind: 'Field', name: { kind: 'Name', value: 'isVerified' } },
                 { kind: 'Field', name: { kind: 'Name', value: 'email' } },
                 {
                   kind: 'Field',
@@ -123,6 +143,25 @@ export const GetUserDocument = {
                           ],
                         },
                       },
+                    ],
+                  },
+                },
+                {
+                  kind: 'Field',
+                  name: { kind: 'Name', value: 'payments' },
+                  selectionSet: {
+                    kind: 'SelectionSet',
+                    selections: [
+                      { kind: 'Field', name: { kind: 'Name', value: 'id' } },
+                      { kind: 'Field', name: { kind: 'Name', value: 'currency' } },
+                      { kind: 'Field', name: { kind: 'Name', value: 'date' } },
+                      { kind: 'Field', name: { kind: 'Name', value: 'paymentDate' } },
+                      { kind: 'Field', name: { kind: 'Name', value: 'paymentService' } },
+                      { kind: 'Field', name: { kind: 'Name', value: 'price' } },
+                      { kind: 'Field', name: { kind: 'Name', value: 'status' } },
+                      { kind: 'Field', name: { kind: 'Name', value: 'subscriptionEndDate' } },
+                      { kind: 'Field', name: { kind: 'Name', value: 'subscriptionName' } },
+                      { kind: 'Field', name: { kind: 'Name', value: 'subscriptionType' } },
                     ],
                   },
                 },
@@ -261,6 +300,9 @@ export const GetUsersDocument = {
                     ],
                   },
                 },
+                { kind: 'Field', name: { kind: 'Name', value: 'page' } },
+                { kind: 'Field', name: { kind: 'Name', value: 'pageSize' } },
+                { kind: 'Field', name: { kind: 'Name', value: 'totalCount' } },
                 { kind: 'Field', name: { kind: 'Name', value: 'totalPages' } },
               ],
             },

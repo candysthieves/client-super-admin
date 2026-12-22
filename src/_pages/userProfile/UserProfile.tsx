@@ -1,15 +1,21 @@
 'use client'
 
-import type { UserProfile as UserProfileProps } from '@/shared/types'
+import { ArrowBackOutline } from '@candy.thieves/ui-kit-lumos'
 import { useUserQuery } from '@/entities/user'
+import { BackToButton } from '@/shared/ui/components/BackToButton'
+import { type UserDetailsPart, UserDetailsTabs } from '@/widgets/user-details-tabs'
+import { UserDetails } from '@/widgets/user-details/ui/UserDetails'
 
-export function UserProfile({ userId }: UserProfileProps) {
-  const { data, error } = useUserQuery(Number(userId))
+export type UserProfileParams = { userId: string; part?: UserDetailsPart }
 
-  if (!data.user) {
-    // т.к. по контракту от бэкенд user может быть null в ответе
-    return <div>User not found</div>
-  }
+export function UserProfile({ userId, part }: UserProfileParams) {
+  const { data: userData } = useUserQuery(Number(userId))
 
-  return <div>{data.user.username}</div>
+  return (
+    <>
+      <BackToButton title={'Back to Users List'} href={'/users'} icon={<ArrowBackOutline />} />
+      <UserDetails user={userData?.user ?? null} />
+      <UserDetailsTabs userId={userId} part={part} />
+    </>
+  )
 }
