@@ -40,8 +40,15 @@ export const BanUserConfirmModal = ({
   const dictionary: UserAccessControlDictionary = USER_ACCESS_CONTROL_DICTIONARY[mode]
 
   const handleClose = () => {
+    if (isBanPending) return
+
     setReasonId('')
     onCloseAction()
+  }
+
+  const handleConfirm = () => {
+    onConfirmAction(isUnban ? undefined : reasonId)
+    setReasonId('')
   }
 
   return (
@@ -63,7 +70,7 @@ export const BanUserConfirmModal = ({
           <BanReasonSelect
             options={options}
             value={reasonId}
-            onChange={setReasonId}
+            onChangeAction={setReasonId}
             isPending={isReasonsPending}
             isError={isReasonsError}
           />
@@ -81,7 +88,7 @@ export const BanUserConfirmModal = ({
               (!isUnban &&
                 (isReasonsPending || isReasonsError || options.length === 0 || !reasonId))
             }
-            onClick={() => onConfirmAction(isUnban ? undefined : reasonId)}
+            onClick={handleConfirm}
           >
             {isBanPending ? dictionary.pendingButton : dictionary.confirmButton}
           </Button>

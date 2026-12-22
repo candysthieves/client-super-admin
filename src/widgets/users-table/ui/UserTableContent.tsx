@@ -46,9 +46,9 @@ const getActionItems = (user: TableUser, handlers: ActionHandlers) => [
   {
     id: 'toggle-verify',
     icon: user.isVerified ? (
-      <Paid color={"var(--color-dark-100)"} size={18} />
+      <Paid color={'var(--color-dark-100)'} size={18} />
     ) : (
-      <Paid color={"var(--color-accent-100)"} size={18} />
+      <Paid color={'var(--color-accent-100)'} size={18} />
     ),
     label: user.isVerified ? 'Unverify user' : 'Verify user',
     onSelect: () => handlers.onToggleVerify(user),
@@ -62,8 +62,6 @@ const getActionItems = (user: TableUser, handlers: ActionHandlers) => [
 ]
 
 type UserTableContentProps = {
-  page: number
-  pageSize: number
   query: UsersTableQuery
   actionHandlers: ActionHandlers
   onSort: (field: UserSortBy) => void
@@ -72,18 +70,18 @@ type UserTableContentProps = {
 }
 
 export const UserTableContent = ({
-  page,
-  pageSize,
   query,
   actionHandlers,
   onSort,
   onPageChange,
   onPageSizeChange,
 }: UserTableContentProps) => {
+  const { page, pageSize } = query
   const { data } = useUsersQuery({
     page,
     pageSize,
     isBanned: STATUS_FILTER_TO_IS_BANNED[query.statusFilter],
+    searchByUsername: query.search || undefined,
     sortBy: query.sort?.field,
     sortDirection: query.sort?.direction,
   })

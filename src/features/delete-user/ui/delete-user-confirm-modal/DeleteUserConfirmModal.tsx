@@ -18,11 +18,17 @@ export const DeleteUserConfirmModal = ({
   onCloseAction,
   onConfirmAction,
 }: DeleteUserConfirmModalProps) => {
+  const handleClose = () => {
+    if (isPending) return
+
+    onCloseAction()
+  }
+
   return (
     <Modal
       className={s.modal}
       open={open}
-      onClose={onCloseAction}
+      onClose={handleClose}
       modalTitle={'Delete user'}
       size={'s'}
       showHeader
@@ -34,7 +40,7 @@ export const DeleteUserConfirmModal = ({
         </Typography>
 
         <div className={s.controls}>
-          <Button variant={'primary'} disabled={isPending} onClick={onCloseAction}>
+          <Button variant={'primary'} disabled={isPending} onClick={handleClose}>
             No
           </Button>
 

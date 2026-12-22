@@ -11,6 +11,9 @@ export type SortState = null | {
 }
 
 export type UsersTableQuery = {
+  page: number
+  pageSize: number
+  search: string
   sort: SortState
   statusFilter: UserStatusFilter
 }
