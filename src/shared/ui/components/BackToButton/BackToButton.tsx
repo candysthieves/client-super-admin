@@ -14,6 +14,8 @@ export const BackToButton = ({ title = 'Back', href = '/', icon }: BackToButtonP
   const [isHovered, setIsHovered] = useState(false)
 
   const backToButtonStyles = {
+    margin: '1.5rem 0',
+    padding: 0,
     color: isHovered ? 'var(--color-light-700)' : 'var(--color-light-100)',
     transition: 'color 0.25s ease',
   }

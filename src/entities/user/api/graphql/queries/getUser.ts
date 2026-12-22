@@ -28,7 +28,13 @@
 import { graphql } from '@/shared/api/graphql/generated/gql'
 
 export const GET_USER = graphql(/* GraphQL */ `
-  query GetUser($id: Int!) {
+  query GetUser(
+    $id: Int!
+    $postsPage: Int! = 1
+    $postsPageSize: Int! = 8
+    $paymentsPage: Int! = 1
+    $paymentsPageSize: Int! = 8
+  ) {
     user(id: $id) {
       id
       username
@@ -38,7 +44,22 @@ export const GET_USER = graphql(/* GraphQL */ `
       isBanned
       isVerified
       email
-      posts {
+
+      avatarUrl {
+        fileId
+        url
+        height
+        width
+      }
+
+      avatarPreviewUrl {
+        fileId
+        url
+        height
+        width
+      }
+
+      posts(page: $postsPage, pageSize: $postsPageSize) {
         id
         description
         images {
@@ -48,7 +69,8 @@ export const GET_USER = graphql(/* GraphQL */ `
           width
         }
       }
-      payments {
+
+      payments(page: $paymentsPage, pageSize: $paymentsPageSize) {
         id
         currency
         date
