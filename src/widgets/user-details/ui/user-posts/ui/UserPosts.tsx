@@ -83,14 +83,11 @@ export const UserPosts = ({ user }: UserPostsProps) => {
 
   const posts = user.posts?.items || []
   const totalPages = user.posts?.totalPages ?? 0
+  const hasPostsOnPage = posts.length > 0 // if the URL specifies a page beyond the existing pagination
 
   return (
     <section className={!hasPosts ? s.emptyPosts : s.postsContent} aria-label={'Posts'}>
-      {!hasPosts ? (
-        <Typography color={'var(--color-light-900)'} variant={'body1'}>
-          This user has not published any posts yet.
-        </Typography>
-      ) : (
+      {hasPosts ? (
         <>
           <div className={s.toolbar}>
             <Select
@@ -101,12 +98,27 @@ export const UserPosts = ({ user }: UserPostsProps) => {
               value={query.sortDirection}
             />
           </div>
-          <div className={s.postsGrid}>
-            {posts.map((post, index) => (
-              <PostPreview key={post.id} index={index} post={post} userId={String(user.id)} />
-            ))}
-          </div>
+
+          {hasPostsOnPage ? (
+            <div className={s.postsGrid}>
+              {posts.map((post, index) => (
+                <PostPreview key={post.id} index={index} post={post} userId={String(user.id)} />
+              ))}
+            </div>
+          ) : (
+            <Typography
+              className={s.noPostsMessage}
+              color={'var(--color-light-900)'}
+              variant={'body1'}
+            >
+              No posts on this page.
+            </Typography>
+          )}
         </>
+      ) : (
+        <Typography className={s.noPostsMessage} color={'var(--color-light-900)'} variant={'body1'}>
+          This user has not published any posts yet
+        </Typography>
       )}
 
       {hasPosts && totalPages > 1 && (

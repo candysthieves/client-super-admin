@@ -53,12 +53,8 @@ export const createUserPaymentsTableQuery = (
     String(query.page),
     String(DEFAULT_PAGE)
   )
-  setQueryParam(
-    params,
-    USER_PAYMENTS_TABLE_QUERY_PARAMS.pageSize,
-    String(query.pageSize),
-    String(DEFAULT_PAGE_SIZE)
-  )
+
+  params.set(USER_PAYMENTS_TABLE_QUERY_PARAMS.pageSize, String(query.pageSize))
 
   if (query.sort) {
     params.set(USER_PAYMENTS_TABLE_QUERY_PARAMS.sortBy, query.sort.field)
