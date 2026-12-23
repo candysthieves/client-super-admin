@@ -48,8 +48,9 @@ export const UserPaymentsTableContent = ({
     return <Typography variant={'h2'}>User`s payments not found...</Typography>
   }
 
-  const { items: payments, totalPages } = user.payments
-  const isEmpty = payments.length === 0
+  const { items: payments, totalPages, totalCount } = user.payments
+  const hasPayments = totalCount > 0
+  const hasPaymentsOnPage = payments.length > 0 // if the URL specifies a page beyond the existing pagination
 
   const renderSortableHeader = (label: string, field: UserPaymentsSortBy) => {
     const direction = query.sort?.field === field ? query.sort.direction : null
@@ -67,10 +68,10 @@ export const UserPaymentsTableContent = ({
           className={s.sortButton}
           onClick={() => onSort(field)}
           type={'button'}
-          disabled={isEmpty}
+          disabled={!hasPayments}
         >
           {label}
-          {!isEmpty && <SortArrows direction={direction} />}
+          {hasPayments && <SortArrows direction={direction} />}
         </Button>
       </TableHeaderCell>
     )
@@ -96,7 +97,7 @@ export const UserPaymentsTableContent = ({
             </TableHead>
 
             <TableBody>
-              {!isEmpty ? (
+              {hasPaymentsOnPage ? (
                 payments.map(payment => {
                   return (
                     <TableRow key={payment.id}>
@@ -117,7 +118,7 @@ export const UserPaymentsTableContent = ({
               ) : (
                 <TableRow>
                   <TableCell className={s.emptyCell} colSpan={DEFAULT_PAYMENTS_TABLE_COLUMNS}>
-                    No user`s payments found
+                    {hasPayments ? 'No payments on this page' : "No user's payments found"}
                   </TableCell>
                 </TableRow>
               )}

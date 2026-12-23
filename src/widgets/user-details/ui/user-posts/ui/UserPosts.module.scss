@@ -30,13 +30,23 @@
   margin-bottom: 0.75rem;
 }
 
+%posts-block {
+  margin-bottom: 2.5rem;
+}
+
+.postsContent {
+  @extend %posts-block;
+}
+
 .emptyPosts {
+  @extend %posts-block;
+
   min-height: 14rem;
   text-align: center;
 }
 
 .pagination {
-  margin: 2.5rem 0 3rem;
+  margin-top: 2.5rem;
 }
 
 // UserPostsSkeleton

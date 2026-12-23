@@ -1,10 +1,11 @@
 import { Pagination, Select, Typography } from '@candy.thieves/ui-kit-lumos'
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
-import { useCallback, useMemo } from 'react'
+import { useCallback, useEffect, useMemo } from 'react'
 import type { GetUserQuery } from '@/shared/api/graphql/generated/graphql'
 import { DEFAULT_PAGE, PAGE_SIZE_OPTIONS } from '@/shared/constants'
 import { SortDirection } from '@/shared/types'
 import {
+  PROFILE_POSTS_TABLE_QUERY_PARAMS,
   USER_POSTS_SORT_OPTIONS,
   type UserPostsQuery,
 } from '../../../../user-details/ui/user-posts/model'
@@ -16,18 +17,38 @@ type UserPostsProps = {
   user: GetUserQuery['user']
 }
 
-// function PostsSkeletons() {
-//   return Array.from({ length: PROFILE_POSTS_PAGE_SIZE }, (_, index) => (
-//     <div className={s.skeletonPost} key={index} />
-//   ))
-// }
-
 export const UserPosts = ({ user }: UserPostsProps) => {
   const router = useRouter()
   const pathname = usePathname()
   const searchParams = useSearchParams()
 
   const query = useMemo(() => parseUserPostsQuery(searchParams), [searchParams])
+  const hasPosts = (user?.posts?.totalCount ?? 0) > 0
+
+  // To add default query params to URI on first visit of the page (select value is not chose yet)
+  useEffect(() => {
+    if (!hasPosts) return
+
+    const currentSortBy = searchParams.get(PROFILE_POSTS_TABLE_QUERY_PARAMS.sortBy)
+    const currentSortDirection = searchParams.get(PROFILE_POSTS_TABLE_QUERY_PARAMS.sortDirection)
+    const currentPageSize = searchParams.get(PROFILE_POSTS_TABLE_QUERY_PARAMS.pageSize)
+
+    if (
+      currentSortBy === query.sortBy &&
+      currentSortDirection === query.sortDirection &&
+      currentPageSize === String(query.pageSize)
+    ) {
+      return
+    }
+
+    const params = new URLSearchParams(searchParams.toString())
+
+    params.set(PROFILE_POSTS_TABLE_QUERY_PARAMS.sortBy, query.sortBy)
+    params.set(PROFILE_POSTS_TABLE_QUERY_PARAMS.sortDirection, query.sortDirection)
+    params.set(PROFILE_POSTS_TABLE_QUERY_PARAMS.pageSize, String(query.pageSize))
+
+    router.replace(`${pathname}?${params.toString()}`, { scroll: false })
+  }, [hasPosts, pathname, query.sortBy, query.sortDirection, query.pageSize, router, searchParams])
 
   const navigateToQuery = useCallback(
     (nextQuery: UserPostsQuery) => {
@@ -62,11 +83,10 @@ export const UserPosts = ({ user }: UserPostsProps) => {
 
   const posts = user.posts?.items || []
   const totalPages = user.posts?.totalPages ?? 0
-  const isEmpty = posts.length === 0
 
   return (
-    <section className={isEmpty ? s.emptyPosts : ''} aria-label={'Posts'}>
-      {isEmpty ? (
+    <section className={!hasPosts ? s.emptyPosts : s.postsContent} aria-label={'Posts'}>
+      {!hasPosts ? (
         <Typography color={'var(--color-light-900)'} variant={'body1'}>
           This user has not published any posts yet.
         </Typography>
@@ -89,7 +109,7 @@ export const UserPosts = ({ user }: UserPostsProps) => {
         </>
       )}
 
-      {totalPages > 1 && (
+      {hasPosts && totalPages > 1 && (
         <Pagination
           className={s.pagination}
           currentPage={query.page}
