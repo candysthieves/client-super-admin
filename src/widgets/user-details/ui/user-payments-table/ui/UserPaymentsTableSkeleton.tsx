@@ -12,6 +12,7 @@ import {
 import Skeleton from 'react-loading-skeleton'
 import { DEFAULT_PAGE_SIZE } from '@/shared/constants'
 import { SortArrows } from '@/shared/ui'
+import { USER_PAYMENTS_TABLE_COLUMNS } from '../../user-payments-table/model/constants'
 import s from './UserPaymentsTable.module.scss'
 
 const SortableHeader = ({ label }: { label: string }) => {
@@ -36,33 +37,24 @@ export const UserPaymentsTableSkeleton = ({
         <Table>
           <TableHead>
             <TableRow>
-              <TableHeaderCell aria-label={'Ban status'} className={s.statusCell} />
-              <TableHeaderCell>User ID</TableHeaderCell>
-              <SortableHeader label={'Email'} />
-              <SortableHeader label={'Username'} />
-              <SortableHeader label={'Date added'} />
-              <TableHeaderCell className={s.actionsCell}>Actions</TableHeaderCell>
+              {USER_PAYMENTS_TABLE_COLUMNS.map(column =>
+                column.sortable ? (
+                  <SortableHeader key={column.label} label={column.label} />
+                ) : (
+                  <TableHeaderCell key={column.label}>{column.label}</TableHeaderCell>
+                )
+              )}
             </TableRow>
           </TableHead>
+
           <TableBody>
             {Array.from({ length: rowCount }).map((_, index) => (
               <TableRow key={index}>
-                <TableCell className={s.statusCell} />
-                <TableCell>
-                  <Skeleton className={s.alignMiddle} height={'1.9rem'} width={'1.5rem'} />
-                </TableCell>
-                <TableCell>
-                  <Skeleton className={s.alignMiddle} height={'1rem'} width={'12rem'} />
-                </TableCell>
-                <TableCell>
-                  <Skeleton className={s.alignMiddle} height={'1rem'} />
-                </TableCell>
-                <TableCell>
-                  <Skeleton className={s.alignMiddle} height={'1rem'} width={'4.5rem'} />
-                </TableCell>
-                <TableCell className={s.actionsCell}>
-                  <Skeleton className={s.alignMiddle} height={'1.5rem'} width={'1.5rem'} />
-                </TableCell>
+                {USER_PAYMENTS_TABLE_COLUMNS.map(column => (
+                  <TableCell key={column.label}>
+                    <Skeleton className={s.alignMiddle} height={'1rem'} width={'80%'} />
+                  </TableCell>
+                ))}
               </TableRow>
             ))}
           </TableBody>

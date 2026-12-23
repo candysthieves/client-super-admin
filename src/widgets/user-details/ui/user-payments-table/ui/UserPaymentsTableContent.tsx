@@ -22,8 +22,8 @@ import { formatPrice } from '@/shared/lib/price'
 import { SortDirection, UserPaymentsSortBy } from '@/shared/types'
 import { SortArrows } from '@/shared/ui'
 import type { User } from '../../../../user-details/model'
+import type { UserPaymentsTableQuery } from '../model/types'
 import { USER_PAYMENTS_TABLE_COLUMNS } from '../model/constants'
-import { UserPaymentsTableQuery } from '../model/types'
 import s from './UserPaymentsTable.module.scss'
 
 type UserPaymentsTableContentProps = {

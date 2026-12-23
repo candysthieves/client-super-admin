@@ -1,8 +1,9 @@
 'use client'
 
-import { UserTabProps } from '@/widgets/user-details/model'
+import type { UserTabProps } from '../../../../model'
+import { UserPosts } from '../../../../ui/user-posts'
 import s from './PostsTab.module.scss'
 
 export const PostsTab = ({ user }: UserTabProps) => {
-  return <div className={s.layout}>Posts content</div>
+  return <UserPosts user={user} />
 }
