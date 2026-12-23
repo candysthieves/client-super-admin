@@ -4,7 +4,14 @@ import { GET_USER } from '../../../api/graphql/queries'
 
 type UserQueryOptions = Pick<
   GetUserQueryVariables,
-  'paymentsPage' | 'paymentsPageSize' | 'paymentsSortBy' | 'paymentsSortDirection'
+  | 'paymentsPage'
+  | 'paymentsPageSize'
+  | 'paymentsSortBy'
+  | 'paymentsSortDirection'
+  | 'postsPage'
+  | 'postsPageSize'
+  | 'postsSortBy'
+  | 'postsSortDirection'
 >
 
 export const useUserQuery = (id: number, options: UserQueryOptions) => {

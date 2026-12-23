@@ -8,6 +8,9 @@ export type Incremental<T> =
 /** Payment transaction status */
 export type PaymentHistoryStatus = 'CANCELED' | 'FAILED' | 'PENDING' | 'SUCCEEDED'
 
+/** Field to sort posts by */
+export type PostSortBy = 'CREATED_AT' | 'DESCRIPTION' | 'USER_ID'
+
 /** Sort direction */
 export type SortDirection = 'ASC' | 'DESC'
 
@@ -21,6 +24,8 @@ export type GetUserQueryVariables = Exact<{
   id: number
   postsPage?: number
   postsPageSize?: number
+  postsSortBy?: PostSortBy | null | undefined
+  postsSortDirection?: SortDirection | null | undefined
   paymentsPage?: number
   paymentsPageSize?: number
   paymentsSortBy?: UserPaymentSortBy | null | undefined
@@ -47,7 +52,11 @@ export type GetUserQuery = {
       items: Array<{
         id: string
         description: string
-        images: Array<{ fileId: string; url: string; height: number; width: number } | null> | null
+        createdAt: unknown
+        updatedAt: unknown
+        userId: number
+        preview: { fileId: string; url: string; width: number; height: number } | null
+        images: Array<{ fileId: string; url: string; width: number; height: number } | null> | null
       }>
     } | null
     payments: {
@@ -151,6 +160,16 @@ export const GetUserDocument = {
         },
         {
           kind: 'VariableDefinition',
+          variable: { kind: 'Variable', name: { kind: 'Name', value: 'postsSortBy' } },
+          type: { kind: 'NamedType', name: { kind: 'Name', value: 'PostSortBy' } },
+        },
+        {
+          kind: 'VariableDefinition',
+          variable: { kind: 'Variable', name: { kind: 'Name', value: 'postsSortDirection' } },
+          type: { kind: 'NamedType', name: { kind: 'Name', value: 'SortDirection' } },
+        },
+        {
+          kind: 'VariableDefinition',
           variable: { kind: 'Variable', name: { kind: 'Name', value: 'paymentsPage' } },
           type: {
             kind: 'NonNullType',
@@ -242,6 +261,19 @@ export const GetUserDocument = {
                       name: { kind: 'Name', value: 'pageSize' },
                       value: { kind: 'Variable', name: { kind: 'Name', value: 'postsPageSize' } },
                     },
+                    {
+                      kind: 'Argument',
+                      name: { kind: 'Name', value: 'sortBy' },
+                      value: { kind: 'Variable', name: { kind: 'Name', value: 'postsSortBy' } },
+                    },
+                    {
+                      kind: 'Argument',
+                      name: { kind: 'Name', value: 'sortDirection' },
+                      value: {
+                        kind: 'Variable',
+                        name: { kind: 'Name', value: 'postsSortDirection' },
+                      },
+                    },
                   ],
                   selectionSet: {
                     kind: 'SelectionSet',
@@ -254,6 +286,22 @@ export const GetUserDocument = {
                           selections: [
                             { kind: 'Field', name: { kind: 'Name', value: 'id' } },
                             { kind: 'Field', name: { kind: 'Name', value: 'description' } },
+                            { kind: 'Field', name: { kind: 'Name', value: 'createdAt' } },
+                            { kind: 'Field', name: { kind: 'Name', value: 'updatedAt' } },
+                            { kind: 'Field', name: { kind: 'Name', value: 'userId' } },
+                            {
+                              kind: 'Field',
+                              name: { kind: 'Name', value: 'preview' },
+                              selectionSet: {
+                                kind: 'SelectionSet',
+                                selections: [
+                                  { kind: 'Field', name: { kind: 'Name', value: 'fileId' } },
+                                  { kind: 'Field', name: { kind: 'Name', value: 'url' } },
+                                  { kind: 'Field', name: { kind: 'Name', value: 'width' } },
+                                  { kind: 'Field', name: { kind: 'Name', value: 'height' } },
+                                ],
+                              },
+                            },
                             {
                               kind: 'Field',
                               name: { kind: 'Name', value: 'images' },
@@ -262,8 +310,8 @@ export const GetUserDocument = {
                                 selections: [
                                   { kind: 'Field', name: { kind: 'Name', value: 'fileId' } },
                                   { kind: 'Field', name: { kind: 'Name', value: 'url' } },
-                                  { kind: 'Field', name: { kind: 'Name', value: 'height' } },
                                   { kind: 'Field', name: { kind: 'Name', value: 'width' } },
+                                  { kind: 'Field', name: { kind: 'Name', value: 'height' } },
                                 ],
                               },
                             },

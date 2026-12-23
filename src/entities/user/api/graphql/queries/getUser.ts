@@ -32,6 +32,8 @@ export const GET_USER = graphql(/* GraphQL */ `
     $id: Int!
     $postsPage: Int! = 1
     $postsPageSize: Int! = 8
+    $postsSortBy: PostSortBy
+    $postsSortDirection: SortDirection
     $paymentsPage: Int! = 1
     $paymentsPageSize: Int! = 8
     $paymentsSortBy: UserPaymentSortBy
@@ -61,15 +63,29 @@ export const GET_USER = graphql(/* GraphQL */ `
         width
       }
 
-      posts(page: $postsPage, pageSize: $postsPageSize) {
+      posts(
+        page: $postsPage
+        pageSize: $postsPageSize
+        sortBy: $postsSortBy
+        sortDirection: $postsSortDirection
+      ) {
         items {
           id
           description
+          createdAt
+          updatedAt
+          userId
+          preview {
+            fileId
+            url
+            width
+            height
+          }
           images {
             fileId
             url
-            height
             width
+            height
           }
         }
         page

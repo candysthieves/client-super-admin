@@ -1,6 +1,7 @@
 'use client'
 
 import {
+  Button,
   Pagination,
   Scroll,
   Table,
@@ -43,6 +44,13 @@ export const UserPaymentsTableContent = ({
 }: UserPaymentsTableContentProps) => {
   const { page, pageSize } = query
 
+  if (user.payments === null) {
+    return <Typography variant={'h2'}>User`s payments not found...</Typography>
+  }
+
+  const { items: payments, totalPages } = user.payments
+  const isEmpty = payments.length === 0
+
   const renderSortableHeader = (label: string, field: UserPaymentsSortBy) => {
     const direction = query.sort?.field === field ? query.sort.direction : null
 
@@ -55,19 +63,18 @@ export const UserPaymentsTableContent = ({
 
     return (
       <TableHeaderCell aria-sort={ariaSort}>
-        <button className={s.sortButton} onClick={() => onSort(field)} type={'button'}>
+        <Button
+          className={s.sortButton}
+          onClick={() => onSort(field)}
+          type={'button'}
+          disabled={isEmpty}
+        >
           {label}
-          <SortArrows direction={direction} />
-        </button>
+          {!isEmpty && <SortArrows direction={direction} />}
+        </Button>
       </TableHeaderCell>
     )
   }
-
-  if (user.payments === null) {
-    return <Typography variant={'h2'}>User`s payments not found...</Typography>
-  }
-
-  const { items: payments, totalPages } = user.payments
 
   return (
     <>
@@ -89,7 +96,7 @@ export const UserPaymentsTableContent = ({
             </TableHead>
 
             <TableBody>
-              {payments.length > 0 ? (
+              {!isEmpty ? (
                 payments.map(payment => {
                   return (
                     <TableRow key={payment.id}>

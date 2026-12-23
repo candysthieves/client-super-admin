@@ -18,7 +18,7 @@ export const VALID_DELETE_USER_ERROR_FIELDS = ['userId', 'Admin'] as const
 export const VALID_BAN_USER_ERROR_FIELDS = ['userId', 'Admin'] as const
 export const VALID_VERIFY_USER_ERROR_FIELDS = ['userId', 'Admin'] as const
 
-export const ACCESS_TOKEN_LS_KEY = 'accessToken'
+export const ACCESS_TOKEN_LS_KEY = 'adminAccessToken'
 
 export const SIGN_IN_SUCCESS_TITLE = 'Welcome to Lumos SuperAdmin!'
 export const SIGN_IN_SUCCESS_MESSAGE = 'Authentication Successful'

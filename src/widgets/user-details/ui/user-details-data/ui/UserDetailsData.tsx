@@ -1,17 +1,12 @@
 import type { ComponentType } from 'react'
 import type { GetUserQuery } from '@/shared/api/graphql/generated/graphql'
-import {
-  FollowersTab,
-  FollowingTab,
-  PaymentsTab,
-  PostsTab,
-} from '@/widgets/user-details/ui/user-details-content'
+import type { UserTabProps } from '../../../model'
+import { FollowersTab, FollowingTab, PaymentsTab, PostsTab } from '../../../ui/user-details-content'
 import {
   DEFAULT_USER_DETAILS_PART,
   type UserDetailsPart,
   UserDetailsTabs,
-} from '@/widgets/user-details/ui/user-details-tabs'
-import type { UserTabProps } from '../../../model'
+} from '../../../ui/user-details-tabs'
 
 export type UserDetailsTablesProps = {
   user: GetUserQuery['user']
