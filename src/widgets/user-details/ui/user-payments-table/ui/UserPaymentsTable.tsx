@@ -1,7 +1,7 @@
 'use client'
 
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
-import { Suspense, useCallback, useMemo } from 'react'
+import { useCallback, useMemo } from 'react'
 import { DEFAULT_PAGE } from '@/shared/constants'
 import { SortDirection, UserPaymentsSortBy } from '@/shared/types'
 import type {
@@ -11,7 +11,6 @@ import type {
 import { type UserTabProps } from '../../../../user-details/model'
 import { createUserPaymentsTableQuery, parseUserPaymentsTableQuery } from '../model/url-query'
 import { UserPaymentsTableContent } from './UserPaymentsTableContent'
-import { UserPaymentsTableSkeleton } from './UserPaymentsTableSkeleton'
 
 export const UserPaymentsTable = ({ user }: UserTabProps) => {
   const router = useRouter()
@@ -52,16 +51,12 @@ export const UserPaymentsTable = ({ user }: UserTabProps) => {
   }
 
   return (
-    <>
-      <Suspense fallback={<UserPaymentsTableSkeleton rowCount={query.pageSize} />}>
-        <UserPaymentsTableContent
-          user={user}
-          onPageChange={handlePageChange}
-          onPageSizeChange={handlePageSizeChange}
-          onSort={handleSort}
-          query={query}
-        />
-      </Suspense>
-    </>
+    <UserPaymentsTableContent
+      user={user}
+      onPageChange={handlePageChange}
+      onPageSizeChange={handlePageSizeChange}
+      onSort={handleSort}
+      query={query}
+    />
   )
 }
