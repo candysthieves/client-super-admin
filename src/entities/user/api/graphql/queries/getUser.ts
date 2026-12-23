@@ -34,6 +34,8 @@ export const GET_USER = graphql(/* GraphQL */ `
     $postsPageSize: Int! = 8
     $paymentsPage: Int! = 1
     $paymentsPageSize: Int! = 8
+    $paymentsSortBy: UserPaymentSortBy
+    $paymentsSortDirection: SortDirection
   ) {
     user(id: $id) {
       id
@@ -60,27 +62,44 @@ export const GET_USER = graphql(/* GraphQL */ `
       }
 
       posts(page: $postsPage, pageSize: $postsPageSize) {
-        id
-        description
-        images {
-          fileId
-          url
-          height
-          width
+        items {
+          id
+          description
+          images {
+            fileId
+            url
+            height
+            width
+          }
         }
+        page
+        pageSize
+        totalCount
+        totalPages
       }
 
-      payments(page: $paymentsPage, pageSize: $paymentsPageSize) {
-        id
-        currency
-        date
-        paymentDate
-        paymentService
-        price
-        status
-        subscriptionEndDate
-        subscriptionName
-        subscriptionType
+      payments(
+        page: $paymentsPage
+        pageSize: $paymentsPageSize
+        sortBy: $paymentsSortBy
+        sortDirection: $paymentsSortDirection
+      ) {
+        items {
+          id
+          currency
+          date
+          paymentDate
+          paymentService
+          price
+          status
+          subscriptionEndDate
+          subscriptionName
+          subscriptionType
+        }
+        page
+        pageSize
+        totalCount
+        totalPages
       }
     }
   }

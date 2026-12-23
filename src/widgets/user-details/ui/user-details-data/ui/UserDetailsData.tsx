@@ -1,31 +1,44 @@
-import type { ReactNode } from 'react'
-import { PostsTab } from '@/widgets/user-details/ui/user-details-content'
+import type { ComponentType } from 'react'
+import type { GetUserQuery } from '@/shared/api/graphql/generated/graphql'
+import {
+  FollowersTab,
+  FollowingTab,
+  PaymentsTab,
+  PostsTab,
+} from '@/widgets/user-details/ui/user-details-content'
 import {
   DEFAULT_USER_DETAILS_PART,
   type UserDetailsPart,
   UserDetailsTabs,
 } from '@/widgets/user-details/ui/user-details-tabs'
+import type { UserTabProps } from '../../../model'
 
 export type UserDetailsTablesProps = {
-  userId: string
+  user: GetUserQuery['user']
   part?: UserDetailsPart
 }
 
-const CONTENT: Record<UserDetailsPart, ReactNode> = {
-  posts: <PostsTab />,
-  payments: <PostsTab />,
-  followers: <PostsTab />,
-  following: <PostsTab />,
+const CONTENT: Record<UserDetailsPart, ComponentType<UserTabProps>> = {
+  posts: PostsTab,
+  payments: PaymentsTab,
+  followers: FollowersTab,
+  following: FollowingTab,
 }
 
 export const UserDetailsData = ({
-  userId,
+  user,
   part = DEFAULT_USER_DETAILS_PART,
 }: UserDetailsTablesProps) => {
+  if (!user) {
+    return null
+  }
+
+  const Content = CONTENT[part]
+
   return (
     <>
-      <UserDetailsTabs userId={userId} part={part} />
-      <div>{CONTENT[part]}</div>
+      <UserDetailsTabs userId={user.id} part={part} />
+      <Content user={user} />
     </>
   )
 }

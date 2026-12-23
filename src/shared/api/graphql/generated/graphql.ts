@@ -11,6 +11,9 @@ export type PaymentHistoryStatus = 'CANCELED' | 'FAILED' | 'PENDING' | 'SUCCEEDE
 /** Sort direction */
 export type SortDirection = 'ASC' | 'DESC'
 
+/** Field to sort a user’s payments by */
+export type UserPaymentSortBy = 'PAYMENT_DATE' | 'PAYMENT_SERVICE' | 'PRICE' | 'SUBSCRIPTION_TYPE'
+
 /** Field to sort users by */
 export type UserSortBy = 'CREATED_AT' | 'EMAIL' | 'USERNAME'
 
@@ -20,6 +23,8 @@ export type GetUserQueryVariables = Exact<{
   postsPageSize?: number
   paymentsPage?: number
   paymentsPageSize?: number
+  paymentsSortBy?: UserPaymentSortBy | null | undefined
+  paymentsSortDirection?: SortDirection | null | undefined
 }>
 
 export type GetUserQuery = {
@@ -34,23 +39,35 @@ export type GetUserQuery = {
     email: string
     avatarUrl: { fileId: string; url: string; height: number; width: number } | null
     avatarPreviewUrl: { fileId: string; url: string; height: number; width: number } | null
-    posts: Array<{
-      id: string
-      description: string
-      images: Array<{ fileId: string; url: string; height: number; width: number } | null> | null
-    } | null> | null
-    payments: Array<{
-      id: string
-      currency: string
-      date: string
-      paymentDate: string | null
-      paymentService: string
-      price: number
-      status: PaymentHistoryStatus
-      subscriptionEndDate: string | null
-      subscriptionName: string
-      subscriptionType: string
-    } | null> | null
+    posts: {
+      page: number
+      pageSize: number
+      totalCount: number
+      totalPages: number
+      items: Array<{
+        id: string
+        description: string
+        images: Array<{ fileId: string; url: string; height: number; width: number } | null> | null
+      }>
+    } | null
+    payments: {
+      page: number
+      pageSize: number
+      totalCount: number
+      totalPages: number
+      items: Array<{
+        id: string
+        currency: string
+        date: string
+        paymentDate: string | null
+        paymentService: string
+        price: number
+        status: PaymentHistoryStatus
+        subscriptionEndDate: string | null
+        subscriptionName: string
+        subscriptionType: string
+      }>
+    } | null
   } | null
 }
 
@@ -78,11 +95,22 @@ export type GetUsersQuery = {
       isBanned: boolean
       isVerified: boolean
       email: string
-      posts: Array<{
-        id: string
-        description: string
-        images: Array<{ fileId: string; url: string; height: number; width: number } | null> | null
-      } | null> | null
+      posts: {
+        page: number
+        pageSize: number
+        totalCount: number
+        totalPages: number
+        items: Array<{
+          id: string
+          description: string
+          images: Array<{
+            fileId: string
+            url: string
+            height: number
+            width: number
+          } | null> | null
+        }>
+      } | null
     }>
   }
 }
@@ -138,6 +166,16 @@ export const GetUserDocument = {
             type: { kind: 'NamedType', name: { kind: 'Name', value: 'Int' } },
           },
           defaultValue: { kind: 'IntValue', value: '8' },
+        },
+        {
+          kind: 'VariableDefinition',
+          variable: { kind: 'Variable', name: { kind: 'Name', value: 'paymentsSortBy' } },
+          type: { kind: 'NamedType', name: { kind: 'Name', value: 'UserPaymentSortBy' } },
+        },
+        {
+          kind: 'VariableDefinition',
+          variable: { kind: 'Variable', name: { kind: 'Name', value: 'paymentsSortDirection' } },
+          type: { kind: 'NamedType', name: { kind: 'Name', value: 'SortDirection' } },
         },
       ],
       selectionSet: {
@@ -208,21 +246,34 @@ export const GetUserDocument = {
                   selectionSet: {
                     kind: 'SelectionSet',
                     selections: [
-                      { kind: 'Field', name: { kind: 'Name', value: 'id' } },
-                      { kind: 'Field', name: { kind: 'Name', value: 'description' } },
                       {
                         kind: 'Field',
-                        name: { kind: 'Name', value: 'images' },
+                        name: { kind: 'Name', value: 'items' },
                         selectionSet: {
                           kind: 'SelectionSet',
                           selections: [
-                            { kind: 'Field', name: { kind: 'Name', value: 'fileId' } },
-                            { kind: 'Field', name: { kind: 'Name', value: 'url' } },
-                            { kind: 'Field', name: { kind: 'Name', value: 'height' } },
-                            { kind: 'Field', name: { kind: 'Name', value: 'width' } },
+                            { kind: 'Field', name: { kind: 'Name', value: 'id' } },
+                            { kind: 'Field', name: { kind: 'Name', value: 'description' } },
+                            {
+                              kind: 'Field',
+                              name: { kind: 'Name', value: 'images' },
+                              selectionSet: {
+                                kind: 'SelectionSet',
+                                selections: [
+                                  { kind: 'Field', name: { kind: 'Name', value: 'fileId' } },
+                                  { kind: 'Field', name: { kind: 'Name', value: 'url' } },
+                                  { kind: 'Field', name: { kind: 'Name', value: 'height' } },
+                                  { kind: 'Field', name: { kind: 'Name', value: 'width' } },
+                                ],
+                              },
+                            },
                           ],
                         },
                       },
+                      { kind: 'Field', name: { kind: 'Name', value: 'page' } },
+                      { kind: 'Field', name: { kind: 'Name', value: 'pageSize' } },
+                      { kind: 'Field', name: { kind: 'Name', value: 'totalCount' } },
+                      { kind: 'Field', name: { kind: 'Name', value: 'totalPages' } },
                     ],
                   },
                 },
@@ -243,20 +294,46 @@ export const GetUserDocument = {
                         name: { kind: 'Name', value: 'paymentsPageSize' },
                       },
                     },
+                    {
+                      kind: 'Argument',
+                      name: { kind: 'Name', value: 'sortBy' },
+                      value: { kind: 'Variable', name: { kind: 'Name', value: 'paymentsSortBy' } },
+                    },
+                    {
+                      kind: 'Argument',
+                      name: { kind: 'Name', value: 'sortDirection' },
+                      value: {
+                        kind: 'Variable',
+                        name: { kind: 'Name', value: 'paymentsSortDirection' },
+                      },
+                    },
                   ],
                   selectionSet: {
                     kind: 'SelectionSet',
                     selections: [
-                      { kind: 'Field', name: { kind: 'Name', value: 'id' } },
-                      { kind: 'Field', name: { kind: 'Name', value: 'currency' } },
-                      { kind: 'Field', name: { kind: 'Name', value: 'date' } },
-                      { kind: 'Field', name: { kind: 'Name', value: 'paymentDate' } },
-                      { kind: 'Field', name: { kind: 'Name', value: 'paymentService' } },
-                      { kind: 'Field', name: { kind: 'Name', value: 'price' } },
-                      { kind: 'Field', name: { kind: 'Name', value: 'status' } },
-                      { kind: 'Field', name: { kind: 'Name', value: 'subscriptionEndDate' } },
-                      { kind: 'Field', name: { kind: 'Name', value: 'subscriptionName' } },
-                      { kind: 'Field', name: { kind: 'Name', value: 'subscriptionType' } },
+                      {
+                        kind: 'Field',
+                        name: { kind: 'Name', value: 'items' },
+                        selectionSet: {
+                          kind: 'SelectionSet',
+                          selections: [
+                            { kind: 'Field', name: { kind: 'Name', value: 'id' } },
+                            { kind: 'Field', name: { kind: 'Name', value: 'currency' } },
+                            { kind: 'Field', name: { kind: 'Name', value: 'date' } },
+                            { kind: 'Field', name: { kind: 'Name', value: 'paymentDate' } },
+                            { kind: 'Field', name: { kind: 'Name', value: 'paymentService' } },
+                            { kind: 'Field', name: { kind: 'Name', value: 'price' } },
+                            { kind: 'Field', name: { kind: 'Name', value: 'status' } },
+                            { kind: 'Field', name: { kind: 'Name', value: 'subscriptionEndDate' } },
+                            { kind: 'Field', name: { kind: 'Name', value: 'subscriptionName' } },
+                            { kind: 'Field', name: { kind: 'Name', value: 'subscriptionType' } },
+                          ],
+                        },
+                      },
+                      { kind: 'Field', name: { kind: 'Name', value: 'page' } },
+                      { kind: 'Field', name: { kind: 'Name', value: 'pageSize' } },
+                      { kind: 'Field', name: { kind: 'Name', value: 'totalCount' } },
+                      { kind: 'Field', name: { kind: 'Name', value: 'totalPages' } },
                     ],
                   },
                 },
@@ -374,21 +451,34 @@ export const GetUsersDocument = {
                         selectionSet: {
                           kind: 'SelectionSet',
                           selections: [
-                            { kind: 'Field', name: { kind: 'Name', value: 'id' } },
-                            { kind: 'Field', name: { kind: 'Name', value: 'description' } },
                             {
                               kind: 'Field',
-                              name: { kind: 'Name', value: 'images' },
+                              name: { kind: 'Name', value: 'items' },
                               selectionSet: {
                                 kind: 'SelectionSet',
                                 selections: [
-                                  { kind: 'Field', name: { kind: 'Name', value: 'fileId' } },
-                                  { kind: 'Field', name: { kind: 'Name', value: 'url' } },
-                                  { kind: 'Field', name: { kind: 'Name', value: 'height' } },
-                                  { kind: 'Field', name: { kind: 'Name', value: 'width' } },
+                                  { kind: 'Field', name: { kind: 'Name', value: 'id' } },
+                                  { kind: 'Field', name: { kind: 'Name', value: 'description' } },
+                                  {
+                                    kind: 'Field',
+                                    name: { kind: 'Name', value: 'images' },
+                                    selectionSet: {
+                                      kind: 'SelectionSet',
+                                      selections: [
+                                        { kind: 'Field', name: { kind: 'Name', value: 'fileId' } },
+                                        { kind: 'Field', name: { kind: 'Name', value: 'url' } },
+                                        { kind: 'Field', name: { kind: 'Name', value: 'height' } },
+                                        { kind: 'Field', name: { kind: 'Name', value: 'width' } },
+                                      ],
+                                    },
+                                  },
                                 ],
                               },
                             },
+                            { kind: 'Field', name: { kind: 'Name', value: 'page' } },
+                            { kind: 'Field', name: { kind: 'Name', value: 'pageSize' } },
+                            { kind: 'Field', name: { kind: 'Name', value: 'totalCount' } },
+                            { kind: 'Field', name: { kind: 'Name', value: 'totalPages' } },
                           ],
                         },
                       },

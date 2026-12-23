@@ -1,8 +1,8 @@
 'use client'
 
 import { Suspense } from 'react'
+import { DEFAULT_PAGE_SIZE } from '@/shared/constants'
 import { UserTable, UserTableSkeleton } from '@/widgets/users-table'
-import { DEFAULT_PAGE_SIZE } from '@/widgets/users-table/model/constants'
 
 export function UsersList() {
   return (

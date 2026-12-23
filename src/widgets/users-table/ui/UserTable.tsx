@@ -13,12 +13,13 @@ import {
 } from '@/features/ban-user'
 import { DeleteUserConfirmModal, useDeleteUser } from '@/features/delete-user'
 import { useVerifyUser } from '@/features/verify-user'
+import { DEFAULT_PAGE } from '@/shared/constants'
 import { useDebounce } from '@/shared/lib/hooks'
 import { SortDirection, UserSortBy } from '@/shared/types'
 import { Search } from '@/shared/ui'
 import type { ActionHandlers, SortState, TableUser, UsersTableQuery } from '../model/types'
 import { DEFAULT_USER_DETAILS_PART } from '../../user-details/model'
-import { DEFAULT_PAGE, USER_STATUS_FILTER_OPTIONS } from '../model/constants'
+import { USER_STATUS_FILTER_OPTIONS } from '../model/constants'
 import {
   createUsersTableQuery,
   parseUsersTableQuery,
