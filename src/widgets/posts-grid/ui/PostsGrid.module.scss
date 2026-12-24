@@ -22,3 +22,22 @@
   margin-top: 2.25rem;
   margin-bottom: 3rem;
 }
+
+.banButton {
+  @include transition-basic(color);
+
+  cursor: pointer;
+
+  display: flex;
+
+  padding: 0;
+  border: 0;
+
+  color: inherit;
+
+  background: none;
+
+  &:hover {
+    color: var(--color-accent-500);
+  }
+}

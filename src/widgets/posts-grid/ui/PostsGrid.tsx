@@ -1,9 +1,14 @@
 'use client'
 
-import { Pagination } from '@candy.thieves/ui-kit-lumos'
+import { Block, Pagination } from '@candy.thieves/ui-kit-lumos'
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 import { MOCK_POSTS, PostCard } from '@/entities/post'
-import { DEFAULT_PAGE, DEFAULT_PAGE_SIZE, PAGE_SIZE_OPTIONS } from '../model/constants'
+import {
+  BAN_ICON_SIZE,
+  DEFAULT_PAGE,
+  DEFAULT_PAGE_SIZE,
+  PAGE_SIZE_OPTIONS,
+} from '../model/constants'
 import s from './PostsGrid.module.scss'
 
 export const PostsGrid = () => {
@@ -26,6 +31,11 @@ export const PostsGrid = () => {
     router.push(`${pathname}?${params}`, { scroll: false })
   }
 
+  // Temporary: replace with BanUserConfirmModal after PR #12 is merged.
+  const handleBanUser = (userId: number) => {
+    console.log(`Ban user id:${userId}`)
+  }
+
   return (
     <>
       <div className={s.grid}>
@@ -35,6 +45,16 @@ export const PostsGrid = () => {
             key={post.id}
             post={post}
             userName={`User ${post.userId}`}
+            action={
+              <button
+                aria-label={'Ban user'}
+                className={s.banButton}
+                onClick={() => handleBanUser(post.userId)}
+                type={'button'}
+              >
+                <Block size={BAN_ICON_SIZE} />
+              </button>
+            }
           />
         ))}
       </div>
