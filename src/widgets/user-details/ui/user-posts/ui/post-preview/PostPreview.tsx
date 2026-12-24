@@ -2,6 +2,7 @@
 
 import Image from 'next/image'
 import Link from 'next/link'
+import { usePathname, useSearchParams } from 'next/navigation'
 import { useState } from 'react'
 import type { Post } from '../../model'
 import s from './PostPreview.module.scss'
@@ -13,17 +14,26 @@ type PostPreviewProps = {
 }
 
 export function PostPreview({ index, post, userId }: PostPreviewProps) {
+  const pathname = usePathname()
+  const searchParams = useSearchParams()
+
   const [hasImageError, setHasImageError] = useState(false)
 
   const previewUrl = post.preview?.url ?? ''
   const [isImageLoading, setIsImageLoading] = useState(Boolean(previewUrl))
   const showPlaceholder = hasImageError || !previewUrl
 
+  const params = new URLSearchParams(searchParams.toString())
+  params.set('postId', String(post.id))
+
+  const postUrl = `${pathname}?${params.toString()}`
+
   return (
     <Link
-      href={`/users/${userId}?postId=${post.id}`}
+      href={postUrl}
       aria-label={`Open post ${index + 1}`}
       className={s.postPreview}
+      scroll={false}
     >
       {showPlaceholder ? (
         <span className={s.postPlaceholder} aria-hidden={'true'}>
