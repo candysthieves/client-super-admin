@@ -2,7 +2,14 @@
 
 import { Block, Pagination } from '@candy.thieves/ui-kit-lumos'
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
+import { useMemo, useState } from 'react'
 import { MOCK_POSTS, PostCard } from '@/entities/post'
+import {
+  BanUserConfirmModal,
+  useBanReasons,
+  useBanUser,
+  USER_ACCESS_CONTROL_ACTION,
+} from '@/features/ban-user'
 import {
   BAN_ICON_SIZE,
   DEFAULT_PAGE,
@@ -15,6 +22,18 @@ export const PostsGrid = () => {
   const router = useRouter()
   const pathname = usePathname()
   const searchParams = useSearchParams()
+  const [bannedUserId, setBannedUserId] = useState<null | number>(null)
+  const { data: reasons, isPending: isReasonsPending, isError: isReasonsError } = useBanReasons()
+  const { mutate: banUser, isPending: isBanPending } = useBanUser(String(bannedUserId ?? ''))
+  const reasonOptions = useMemo(
+    () =>
+      reasons?.map(reason => ({
+        id: reason.id,
+        value: String(reason.id),
+        label: reason.name,
+      })) ?? [],
+    [reasons]
+  )
 
   const page = Number(searchParams.get('page')) || DEFAULT_PAGE
   const pageSize = Number(searchParams.get('pageSize')) || DEFAULT_PAGE_SIZE
@@ -31,9 +50,10 @@ export const PostsGrid = () => {
     router.push(`${pathname}?${params}`, { scroll: false })
   }
 
-  // Temporary: replace with BanUserConfirmModal after PR #12 is merged.
-  const handleBanUser = (userId: number) => {
-    console.log(`Ban user id:${userId}`)
+  const handleConfirmBan = (reasonId?: string) => {
+    if (!reasonId) return
+
+    banUser({ reasonId: Number(reasonId) }, { onSettled: () => setBannedUserId(null) })
   }
 
   return (
@@ -49,7 +69,7 @@ export const PostsGrid = () => {
               <button
                 aria-label={'Ban user'}
                 className={s.banButton}
-                onClick={() => handleBanUser(post.userId)}
+                onClick={() => setBannedUserId(post.userId)}
                 type={'button'}
               >
                 <Block size={BAN_ICON_SIZE} />
@@ -69,6 +89,17 @@ export const PostsGrid = () => {
           pageSizeOptions={PAGE_SIZE_OPTIONS}
         />
       )}
+      <BanUserConfirmModal
+        isBanPending={isBanPending}
+        isReasonsError={isReasonsError}
+        isReasonsPending={isReasonsPending}
+        mode={USER_ACCESS_CONTROL_ACTION.ban}
+        onCloseAction={() => setBannedUserId(null)}
+        onConfirmAction={handleConfirmBan}
+        open={bannedUserId !== null}
+        options={reasonOptions}
+        userName={bannedUserId === null ? '' : `User ${bannedUserId}`}
+      />
     </>
   )
 }
