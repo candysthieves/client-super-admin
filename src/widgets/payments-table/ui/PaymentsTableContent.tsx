@@ -1,6 +1,7 @@
 'use client'
 
 import {
+  Button,
   Pagination,
   Scroll,
   Table,
@@ -110,6 +111,7 @@ export const PaymentsTableContent = ({
   const isLoading = subLoading && !hasData
   const hasError = errorKey === variablesKey && !hasData
   const payments = currentData?.payments.items ?? []
+  const isEmpty = payments.length === 0
   const totalCount = currentData?.payments.totalCount ?? 0
   const pageCount = Math.max(MIN_PAYMENTS_PAGE_COUNT, Math.ceil(totalCount / pageSize))
 
@@ -130,10 +132,15 @@ export const PaymentsTableContent = ({
 
     return (
       <TableHeaderCell aria-sort={ariaSort} key={column.label}>
-        <button className={s.sortButton} onClick={() => onSort(field)} type={'button'}>
+        <Button
+          className={s.sortButton}
+          disabled={isEmpty}
+          onClick={() => onSort(field)}
+          type={'button'}
+        >
           {column.label}
-          <SortArrows direction={direction} />
-        </button>
+          {!isEmpty && <SortArrows direction={direction} />}
+        </Button>
       </TableHeaderCell>
     )
   }
@@ -156,7 +163,7 @@ export const PaymentsTableContent = ({
                       Failed to load payments
                     </TableCell>
                   </TableRow>
-                ) : payments.length > 0 ? (
+                ) : !isEmpty ? (
                   payments.map(payment => <PaymentTableRow key={payment.id} payment={payment} />)
                 ) : (
                   <TableRow>
