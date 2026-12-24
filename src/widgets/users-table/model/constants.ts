@@ -8,6 +8,7 @@ export const PAGE_SIZE_OPTIONS = [8, 16, 24]
 export const USERS_TABLE_QUERY_PARAMS = {
   page: 'page',
   pageSize: 'pageSize',
+  search: 'search',
   sortBy: 'sortBy',
   sortDirection: 'sortDirection',
   statusFilter: 'statusFilter',

@@ -32,6 +32,7 @@ export const GET_USERS = graphql(/* GraphQL */ `
     $page: Int!
     $pageSize: Int!
     $isBanned: Boolean
+    $searchByUsername: String
     $sortBy: UserSortBy
     $sortDirection: SortDirection
   ) {
@@ -39,6 +40,7 @@ export const GET_USERS = graphql(/* GraphQL */ `
       page: $page
       pageSize: $pageSize
       isBanned: $isBanned
+      searchByUsername: $searchByUsername
       sortBy: $sortBy
       sortDirection: $sortDirection
     ) {
