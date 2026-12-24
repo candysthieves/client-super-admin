@@ -20,6 +20,7 @@ export type PaymentsSubscriptionVariables = Exact<{
   page?: number
   pageSize?: number
   searchByUsername?: string | null | undefined
+  skip?: boolean
   sortBy?: AdminPaymentSortBy
   sortDirection?: SortDirection
 }>
@@ -130,6 +131,15 @@ export const PaymentsDocument = {
         },
         {
           kind: 'VariableDefinition',
+          variable: { kind: 'Variable', name: { kind: 'Name', value: 'skip' } },
+          type: {
+            kind: 'NonNullType',
+            type: { kind: 'NamedType', name: { kind: 'Name', value: 'Boolean' } },
+          },
+          defaultValue: { kind: 'BooleanValue', value: false },
+        },
+        {
+          kind: 'VariableDefinition',
           variable: { kind: 'Variable', name: { kind: 'Name', value: 'sortBy' } },
           type: {
             kind: 'NonNullType',
@@ -168,6 +178,11 @@ export const PaymentsDocument = {
                 kind: 'Argument',
                 name: { kind: 'Name', value: 'searchByUsername' },
                 value: { kind: 'Variable', name: { kind: 'Name', value: 'searchByUsername' } },
+              },
+              {
+                kind: 'Argument',
+                name: { kind: 'Name', value: 'skip' },
+                value: { kind: 'Variable', name: { kind: 'Name', value: 'skip' } },
               },
               {
                 kind: 'Argument',

@@ -11,7 +11,7 @@ import {
   TableHeaderCell,
   TableRow,
 } from '@candy.thieves/ui-kit-lumos'
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useMemo, useState } from 'react'
 import type {
   PaymentsSubscription,
   PaymentsSubscriptionVariables,
@@ -50,42 +50,31 @@ export const PaymentsTableContent = ({
   const { page, pageSize, search, sort } = query
   const sortField = sort?.field ?? AdminPaymentSortBy.Date
   const sortDirection = sort?.direction ?? SortDirection.Desc
+  const queryKey = `${page}|${pageSize}|${search}|${sortField}|${sortDirection}`
   const variables = useMemo<PaymentsSubscriptionVariables>(
     () => ({
       page,
       pageSize,
       searchByUsername: search || undefined,
+      skip: !autoUpdate,
       sortBy: sortField,
       sortDirection,
     }),
-    [page, pageSize, search, sortDirection, sortField]
+    [autoUpdate, page, pageSize, search, sortDirection, sortField]
   )
-  const variablesKey = `${page}|${pageSize}|${search}|${sortField}|${sortDirection}`
-
-  const autoUpdateRef = useRef(autoUpdate)
-  useEffect(() => {
-    autoUpdateRef.current = autoUpdate
-  }, [autoUpdate])
 
   const [snapshots, setSnapshots] = useState<ReadonlyMap<string, PaymentsSubscription>>(
     () => new Map<string, PaymentsSubscription>()
   )
-  const [errorKey, setErrorKey] = useState<null | string>(null)
 
-  const { data: subData, loading: subLoading } = usePaymentsSubscription(variables, {
+  const { data, loading, error } = usePaymentsSubscription(variables, {
     onData: options => {
       const nextData = options.data.data
       if (!nextData) return
 
-      setErrorKey(null)
       setSnapshots(prev => {
-        if (!autoUpdateRef.current && prev.has(variablesKey)) {
-          return prev
-        }
-
         const next = new Map(prev)
-        next.delete(variablesKey)
-        next.set(variablesKey, nextData)
+        next.set(queryKey, nextData)
 
         while (next.size > MAX_PAYMENTS_SNAPSHOTS) {
           const oldestKey = next.keys().next().value
@@ -99,17 +88,12 @@ export const PaymentsTableContent = ({
         return next
       })
     },
-    onError: () => {
-      setErrorKey(variablesKey)
-    },
   })
 
-  const liveData = subData ?? null
-  const frozenData = snapshots.get(variablesKey) ?? null
-  const currentData = autoUpdate ? (liveData ?? frozenData) : (frozenData ?? liveData)
-  const hasData = currentData != null
-  const isLoading = subLoading && !hasData
-  const hasError = errorKey === variablesKey && !hasData
+  const currentData = data ?? snapshots.get(queryKey) ?? null
+  const isLoading = autoUpdate && loading && !currentData
+  const hasError = !!error && !currentData
+  const isPausedWithoutData = !autoUpdate && !currentData
   const payments = currentData?.payments.items ?? []
   const isEmpty = payments.length === 0
   const totalCount = currentData?.payments.totalCount ?? 0
@@ -161,6 +145,12 @@ export const PaymentsTableContent = ({
                   <TableRow>
                     <TableCell className={s.emptyCell} colSpan={PAYMENTS_TABLE_COLUMN_COUNT}>
                       Failed to load payments
+                    </TableCell>
+                  </TableRow>
+                ) : isPausedWithoutData ? (
+                  <TableRow>
+                    <TableCell className={s.emptyCell} colSpan={PAYMENTS_TABLE_COLUMN_COUNT}>
+                      Autoupdate is disabled. No data for these parameters.
                     </TableCell>
                   </TableRow>
                 ) : !isEmpty ? (

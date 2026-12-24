@@ -5,6 +5,7 @@ export const PAYMENTS_SUBSCRIPTION = graphql(/* GraphQL */ `
     $page: Int! = 1
     $pageSize: Int! = 8
     $searchByUsername: String
+    $skip: Boolean! = false
     $sortBy: AdminPaymentSortBy! = DATE
     $sortDirection: SortDirection! = DESC
   ) {
@@ -12,6 +13,7 @@ export const PAYMENTS_SUBSCRIPTION = graphql(/* GraphQL */ `
       page: $page
       pageSize: $pageSize
       searchByUsername: $searchByUsername
+      skip: $skip
       sortBy: $sortBy
       sortDirection: $sortDirection
     ) {
