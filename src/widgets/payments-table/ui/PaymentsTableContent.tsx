@@ -12,6 +12,7 @@ import {
   TableHeaderCell,
   TableRow,
 } from '@candy.thieves/ui-kit-lumos'
+import { useRouter } from 'next/navigation'
 import { useEffect, useMemo, useRef } from 'react'
 import type { PaymentsQueryQueryVariables } from '@/shared/api/graphql/generated/graphql'
 import { PAYMENTS_QUERY, usePaymentsQuery, usePaymentsSubscription } from '@/entities/payment'
@@ -172,12 +173,17 @@ export const PaymentsTableContent = ({
 }
 
 const PaymentTableRow = ({ payment }: { payment: TablePayment }) => {
-  const { avatarPreviewUrl, username } = payment.user
+  const router = useRouter()
+  const { avatarPreviewUrl, userId, username } = payment.user
+
+  const handleUserClick = () => {
+    router.push(`/users/${userId}`)
+  }
 
   return (
     <TableRow>
       <TableCell>
-        <div className={s.userCell}>
+        <button className={s.userCell} onClick={handleUserClick} type={'button'}>
           <Avatar
             className={s.userAvatar}
             delayMs={0}
@@ -186,7 +192,7 @@ const PaymentTableRow = ({ payment }: { payment: TablePayment }) => {
             userName={username}
           />
           <span>{username}</span>
-        </div>
+        </button>
       </TableCell>
       <TableCell>{formatDate(payment.date)}</TableCell>
       <TableCell className={s.amountCell}>
