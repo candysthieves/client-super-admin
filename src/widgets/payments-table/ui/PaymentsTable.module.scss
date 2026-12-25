@@ -64,6 +64,18 @@
   white-space: nowrap;
 }
 
+.userCell {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.userAvatar {
+  @include width-height(2.25rem, 2.25rem);
+
+  flex-shrink: 0;
+}
+
 .emptyCell {
   padding: 2rem 1rem;
   color: var(--color-light-900);

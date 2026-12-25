@@ -40,7 +40,7 @@ export type PaymentsQueryQuery = {
       subscriptionEndDate: string | null
       subscriptionName: string
       subscriptionType: string
-      user: { userId: string; username: string }
+      user: { userId: string; username: string; avatarPreviewUrl: { url: string } | null }
     }>
   }
 }
@@ -69,7 +69,7 @@ export type PaymentsSubscription = {
       subscriptionEndDate: string | null
       subscriptionName: string
       subscriptionType: string
-      user: { userId: string; username: string }
+      user: { userId: string; username: string; avatarPreviewUrl: { url: string } | null }
     }>
   }
 }
@@ -242,6 +242,16 @@ export const PaymentsQueryDocument = {
                         selectionSet: {
                           kind: 'SelectionSet',
                           selections: [
+                            {
+                              kind: 'Field',
+                              name: { kind: 'Name', value: 'avatarPreviewUrl' },
+                              selectionSet: {
+                                kind: 'SelectionSet',
+                                selections: [
+                                  { kind: 'Field', name: { kind: 'Name', value: 'url' } },
+                                ],
+                              },
+                            },
                             { kind: 'Field', name: { kind: 'Name', value: 'userId' } },
                             { kind: 'Field', name: { kind: 'Name', value: 'username' } },
                           ],
@@ -369,6 +379,16 @@ export const PaymentsDocument = {
                         selectionSet: {
                           kind: 'SelectionSet',
                           selections: [
+                            {
+                              kind: 'Field',
+                              name: { kind: 'Name', value: 'avatarPreviewUrl' },
+                              selectionSet: {
+                                kind: 'SelectionSet',
+                                selections: [
+                                  { kind: 'Field', name: { kind: 'Name', value: 'url' } },
+                                ],
+                              },
+                            },
                             { kind: 'Field', name: { kind: 'Name', value: 'userId' } },
                             { kind: 'Field', name: { kind: 'Name', value: 'username' } },
                           ],

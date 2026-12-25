@@ -36,6 +36,7 @@ export const PaymentsTableSkeleton = ({
         <Table>
           <TableHead>
             <TableRow>
+              <TableHeaderCell>Avatar</TableHeaderCell>
               <SortableHeader label={'Username'} />
               <SortableHeader label={'Date added'} />
               <SortableHeader label={'Amount, $'} />
@@ -46,6 +47,9 @@ export const PaymentsTableSkeleton = ({
           <TableBody>
             {Array.from({ length: rowCount }).map((_, index) => (
               <TableRow key={index}>
+                <TableCell>
+                  <Skeleton circle className={s.alignMiddle} height={'2.25rem'} width={'2.25rem'} />
+                </TableCell>
                 <TableCell>
                   <Skeleton className={s.alignMiddle} height={'1rem'} width={'8rem'} />
                 </TableCell>

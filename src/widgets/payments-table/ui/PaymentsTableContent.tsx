@@ -1,6 +1,7 @@
 'use client'
 
 import {
+  Avatar,
   Button,
   Pagination,
   Scroll,
@@ -171,9 +172,20 @@ export const PaymentsTableContent = ({
 }
 
 const PaymentTableRow = ({ payment }: { payment: TablePayment }) => {
+  const { avatarPreviewUrl, username } = payment.user
+
   return (
     <TableRow>
-      <TableCell>{payment.user.username}</TableCell>
+      <TableCell>
+        <Avatar
+          className={s.userAvatar}
+          delayMs={0}
+          size={'s'}
+          src={avatarPreviewUrl?.url || ''}
+          userName={username}
+        />
+      </TableCell>
+      <TableCell>{username}</TableCell>
       <TableCell>{formatDate(payment.date)}</TableCell>
       <TableCell className={s.amountCell}>
         {formatAmount(payment.price, payment.currency)}

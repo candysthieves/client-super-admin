@@ -27,6 +27,9 @@ export const PAYMENTS_QUERY = graphql(/* GraphQL */ `
         subscriptionName
         subscriptionType
         user {
+          avatarPreviewUrl {
+            url
+          }
           userId
           username
         }
