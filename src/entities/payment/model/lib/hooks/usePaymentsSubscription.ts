@@ -7,7 +7,7 @@ import { PAYMENTS_SUBSCRIPTION } from '../../../api/graphql/subscriptions'
 
 type PaymentsSubscriptionOptions = Omit<
   useSubscription.Options<PaymentsSubscription, PaymentsSubscriptionVariables>,
-  'variables'
+  'subscription' | 'variables'
 >
 
 export const usePaymentsSubscription = (

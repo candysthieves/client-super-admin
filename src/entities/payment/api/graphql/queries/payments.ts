@@ -1,0 +1,39 @@
+import { graphql } from '@/shared/api/graphql/generated/gql'
+
+export const PAYMENTS_QUERY = graphql(/* GraphQL */ `
+  query PaymentsQuery(
+    $page: Int! = 1
+    $pageSize: Int! = 8
+    $searchByUsername: String
+    $sortBy: AdminPaymentSortBy! = DATE
+    $sortDirection: SortDirection! = DESC
+  ) {
+    payments(
+      page: $page
+      pageSize: $pageSize
+      searchByUsername: $searchByUsername
+      sortBy: $sortBy
+      sortDirection: $sortDirection
+    ) {
+      items {
+        id
+        currency
+        date
+        paymentDate
+        paymentService
+        price
+        status
+        subscriptionEndDate
+        subscriptionName
+        subscriptionType
+        user {
+          userId
+          username
+        }
+      }
+      page
+      pageSize
+      totalCount
+    }
+  }
+`)
