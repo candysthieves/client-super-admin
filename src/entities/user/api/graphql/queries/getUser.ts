@@ -38,13 +38,15 @@ export const GET_USER = graphql(/* GraphQL */ `
       isBanned
       email
       posts {
-        id
-        description
-        images {
-          fileId
-          url
-          height
-          width
+        items {
+          id
+          description
+          images {
+            fileId
+            url
+            height
+            width
+          }
         }
       }
     }

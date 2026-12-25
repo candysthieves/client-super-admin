@@ -11,19 +11,15 @@ import {
   TableHeaderCell,
   TableRow,
 } from '@candy.thieves/ui-kit-lumos'
-import { useMemo, useState } from 'react'
-import type {
-  PaymentsSubscription,
-  PaymentsSubscriptionVariables,
-} from '@/shared/api/graphql/generated/graphql'
-import { usePaymentsSubscription } from '@/entities/payment'
+import { useEffect, useMemo, useRef } from 'react'
+import type { PaymentsQueryQueryVariables } from '@/shared/api/graphql/generated/graphql'
+import { PAYMENTS_QUERY, usePaymentsQuery, usePaymentsSubscription } from '@/entities/payment'
 import { formatAmount, formatDate } from '@/shared/lib'
 import { AdminPaymentSortBy, SortDirection } from '@/shared/types'
 import { SortArrows } from '@/shared/ui'
 import type { PaymentsTableQuery, TablePayment } from '../model/types'
 import {
   DEFAULT_PAYMENTS_PAGE_SIZE,
-  MAX_PAYMENTS_SNAPSHOTS,
   MIN_PAYMENTS_PAGE_COUNT,
   PAYMENTS_PAGE_SIZE_OPTIONS,
   PAYMENTS_TABLE_COLUMNS,
@@ -50,53 +46,51 @@ export const PaymentsTableContent = ({
   const { page, pageSize, search, sort } = query
   const sortField = sort?.field ?? AdminPaymentSortBy.Date
   const sortDirection = sort?.direction ?? SortDirection.Desc
-  const queryKey = `${page}|${pageSize}|${search}|${sortField}|${sortDirection}`
-  const variables = useMemo<PaymentsSubscriptionVariables>(
+  const variables = useMemo<PaymentsQueryQueryVariables>(
     () => ({
       page,
       pageSize,
       searchByUsername: search || undefined,
-      skip: !autoUpdate,
       sortBy: sortField,
       sortDirection,
     }),
-    [autoUpdate, page, pageSize, search, sortDirection, sortField]
+    [page, pageSize, search, sortDirection, sortField]
   )
 
-  const [snapshots, setSnapshots] = useState<ReadonlyMap<string, PaymentsSubscription>>(
-    () => new Map<string, PaymentsSubscription>()
-  )
+  const { data, loading, error, refetch } = usePaymentsQuery(variables, {
+    fetchPolicy: 'cache-and-network',
+    notifyOnNetworkStatusChange: true,
+  })
 
-  const { data, loading, error } = usePaymentsSubscription(variables, {
-    onData: options => {
-      const nextData = options.data.data
+  const wasAutoUpdateEnabled = useRef(autoUpdate)
+
+  useEffect(() => {
+    if (autoUpdate && !wasAutoUpdateEnabled.current) {
+      void refetch()
+    }
+
+    wasAutoUpdateEnabled.current = autoUpdate
+  }, [autoUpdate, refetch])
+
+  usePaymentsSubscription(variables, {
+    skip: !autoUpdate,
+    onData: ({ client, data: result }) => {
+      const nextData = result.data
       if (!nextData) return
 
-      setSnapshots(prev => {
-        const next = new Map(prev)
-        next.set(queryKey, nextData)
-
-        while (next.size > MAX_PAYMENTS_SNAPSHOTS) {
-          const oldestKey = next.keys().next().value
-          if (oldestKey === undefined) {
-            break
-          }
-
-          next.delete(oldestKey)
-        }
-
-        return next
+      client.cache.writeQuery({
+        data: nextData,
+        query: PAYMENTS_QUERY,
+        variables,
       })
     },
   })
 
-  const currentData = data ?? snapshots.get(queryKey) ?? null
-  const isLoading = autoUpdate && loading && !currentData
-  const hasError = !!error && !currentData
-  const isPausedWithoutData = !autoUpdate && !currentData
-  const payments = currentData?.payments.items ?? []
+  const payments = data?.payments.items ?? []
   const isEmpty = payments.length === 0
-  const totalCount = currentData?.payments.totalCount ?? 0
+  const isLoading = loading && !data
+  const hasError = !!error && !data
+  const totalCount = data?.payments.totalCount ?? 0
   const pageCount = Math.max(MIN_PAYMENTS_PAGE_COUNT, Math.ceil(totalCount / pageSize))
 
   const renderHeader = (column: (typeof PAYMENTS_TABLE_COLUMNS)[number]) => {
@@ -147,12 +141,6 @@ export const PaymentsTableContent = ({
                       Failed to load payments
                     </TableCell>
                   </TableRow>
-                ) : isPausedWithoutData ? (
-                  <TableRow>
-                    <TableCell className={s.emptyCell} colSpan={PAYMENTS_TABLE_COLUMN_COUNT}>
-                      Autoupdate is disabled. No data for these parameters.
-                    </TableCell>
-                  </TableRow>
                 ) : !isEmpty ? (
                   payments.map(payment => <PaymentTableRow key={payment.id} payment={payment} />)
                 ) : (
@@ -175,7 +163,7 @@ export const PaymentsTableContent = ({
           onPageSizeChange={onPageSizeChange}
           pageCount={pageCount}
           pageSize={pageSize}
-          pageSizeOptions={PAYMENTS_PAGE_SIZE_OPTIONS}
+          pageSizeOptions={[...PAYMENTS_PAGE_SIZE_OPTIONS]}
         />
       )}
     </>
@@ -185,7 +173,7 @@ export const PaymentsTableContent = ({
 const PaymentTableRow = ({ payment }: { payment: TablePayment }) => {
   return (
     <TableRow>
-      <TableCell>{payment.username}</TableCell>
+      <TableCell>{payment.user.username}</TableCell>
       <TableCell>{formatDate(payment.date)}</TableCell>
       <TableCell className={s.amountCell}>
         {formatAmount(payment.price, payment.currency)}

@@ -54,13 +54,15 @@ export const GET_USERS = graphql(/* GraphQL */ `
         isVerified
         email
         posts {
-          id
-          description
-          images {
-            fileId
-            url
-            height
-            width
+          items {
+            id
+            description
+            images {
+              fileId
+              url
+              height
+              width
+            }
           }
         }
       }

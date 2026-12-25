@@ -2,9 +2,8 @@ import { AdminPaymentSortBy } from '@/shared/types'
 
 export const DEFAULT_PAYMENTS_PAGE = 1
 export const DEFAULT_PAYMENTS_PAGE_SIZE = 8
-export const MAX_PAYMENTS_SNAPSHOTS = 10
 export const MIN_PAYMENTS_PAGE_COUNT = 1
-export const PAYMENTS_PAGE_SIZE_OPTIONS = [8, 16, 24]
+export const PAYMENTS_PAGE_SIZE_OPTIONS = [8, 16, 24] as const
 
 export const PAYMENTS_TABLE_QUERY_PARAMS = {
   page: 'page',
