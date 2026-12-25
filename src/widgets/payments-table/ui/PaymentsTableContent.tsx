@@ -177,15 +177,17 @@ const PaymentTableRow = ({ payment }: { payment: TablePayment }) => {
   return (
     <TableRow>
       <TableCell>
-        <Avatar
-          className={s.userAvatar}
-          delayMs={0}
-          size={'s'}
-          src={avatarPreviewUrl?.url || ''}
-          userName={username}
-        />
+        <div className={s.userCell}>
+          <Avatar
+            className={s.userAvatar}
+            delayMs={0}
+            size={'s'}
+            src={avatarPreviewUrl?.url || ''}
+            userName={username}
+          />
+          <span>{username}</span>
+        </div>
       </TableCell>
-      <TableCell>{username}</TableCell>
       <TableCell>{formatDate(payment.date)}</TableCell>
       <TableCell className={s.amountCell}>
         {formatAmount(payment.price, payment.currency)}

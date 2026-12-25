@@ -14,7 +14,6 @@ export const PAYMENTS_TABLE_QUERY_PARAMS = {
 } as const
 
 export const PAYMENTS_TABLE_COLUMNS = [
-  { label: 'Avatar', sortBy: null },
   { label: 'Username', sortBy: AdminPaymentSortBy.UserName },
   { label: 'Date added', sortBy: AdminPaymentSortBy.Date },
   { label: 'Amount, $', sortBy: AdminPaymentSortBy.Amount },
