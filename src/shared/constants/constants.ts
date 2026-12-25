@@ -16,7 +16,9 @@ export const VALID_LOGIN_FIELDS = ['email', 'password'] as const
 export const VALID_LOGIN_ERROR_FIELDS: LoginErrorField[] = ['email', 'credentials'] as const
 export const VALID_DELETE_USER_ERROR_FIELDS = ['userId', 'Admin'] as const
 export const VALID_BAN_USER_ERROR_FIELDS = ['userId', 'Admin'] as const
-export const VALID_VERIFY_USER_ERROR_FIELDS = ['userId', 'Admin'] as const
+export const VALID_VERIFY_USER_ERROR_FIELDS = ['userId', 'token', 'Admin'] as const
+export const VALID_DELETE_POST_ERROR_FIELDS = ['postId', 'token', 'Admin'] as const
+export const VALID_EDIT_POST_ERROR_FIELDS = ['postId', 'token', 'Admin'] as const
 
 export const ACCESS_TOKEN_LS_KEY = 'adminAccessToken'
 

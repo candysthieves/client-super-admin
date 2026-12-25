@@ -1,7 +1,9 @@
 import type { LoginField } from '@/shared/model'
 import type {
   BanUserErrorField,
+  DeletePostErrorField,
   DeleteUserErrorField,
+  EditPostErrorField,
   LoginErrorField,
   VerifyUserErrorField,
 } from '@/shared/types'
@@ -9,7 +11,9 @@ import type {
 // используем для проверки Domain ошибки при sign-in
 import {
   VALID_BAN_USER_ERROR_FIELDS,
+  VALID_DELETE_POST_ERROR_FIELDS,
   VALID_DELETE_USER_ERROR_FIELDS,
+  VALID_EDIT_POST_ERROR_FIELDS,
   VALID_LOGIN_ERROR_FIELDS,
   VALID_LOGIN_FIELDS,
   VALID_VERIFY_USER_ERROR_FIELDS,
@@ -37,4 +41,14 @@ export const isValidBanUserField = (field: string): field is BanUserErrorField =
 // используем для проверки Domain ошибки при verify/unverify user from users list
 export const isValidVerifyUserField = (field: string): field is VerifyUserErrorField => {
   return VALID_VERIFY_USER_ERROR_FIELDS.includes(field as VerifyUserErrorField)
+}
+
+// используем для проверки Domain ошибки при delete post
+export const isValidDeletePostField = (field: string): field is DeletePostErrorField => {
+  return VALID_DELETE_POST_ERROR_FIELDS.includes(field as DeletePostErrorField)
+}
+
+// используем для проверки Domain ошибки при edit post
+export const isValidEditPostField = (field: string): field is EditPostErrorField => {
+  return VALID_EDIT_POST_ERROR_FIELDS.includes(field as EditPostErrorField)
 }
