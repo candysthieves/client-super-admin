@@ -1,0 +1,42 @@
+import type { Comment } from '@/entities/comment'
+
+export const mockComments: Comment[] = [
+  {
+    id: '1',
+    username: 'anna.murphy',
+    avatarUrl: 'https://i.pravatar.cc/40?img=8',
+    text: 'Lorem ipsum dolor sit amet, consectetur adipisicing elit.',
+    createdAt: '2 hours ago',
+    likesCount: 12,
+  },
+  {
+    id: '2',
+    username: 'dmitry_k',
+    avatarUrl: 'https://i.pravatar.cc/40?img=9',
+    text: 'This is a really nice photo!',
+    createdAt: '1 hour ago',
+    likesCount: 5,
+  },
+  {
+    id: '3',
+    username: 'johndoe_official',
+    avatarUrl: 'https://i.pravatar.cc/40?img=10',
+    text: 'Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt.',
+    createdAt: '30 minutes ago',
+  },
+  {
+    id: '4',
+    username: 'jane_doe',
+    avatarUrl: 'https://i.pravatar.cc/40?img=11',
+    text: 'Amazing!',
+    createdAt: '10 minutes ago',
+    likesCount: 1,
+  },
+  {
+    id: '5',
+    username: 'sheldon_lee_cooper',
+    avatarUrl: 'https://i.pravatar.cc/40?img=7',
+    text: 'Bazinga!',
+    createdAt: '3 minutes ago',
+  },
+]

@@ -1,0 +1,10 @@
+export const MODAL_TITLE_ADMIN = 'The admin '
+export const MODAL_TITLE_MODERATOR = 'You are configuring the access level for moderator '
+export const MODAL_SUBTITLE_ADMIN =
+  ' possesses all available permissions and may grant the following rights to other moderators:'
+export const SUBMIT_BTN_TITLE_ADMIN = 'Ok'
+export const SUBMIT_BTN_TITLE_MODERATOR = 'Confirm'
+export const SUBMIT_BTN_TITLE_PENDING = 'Managing...'
+export const MODAL_PERMISSIONS_TITLE = 'Manage Permissions'
+export const LOADING_PERMISSIONS_MESSAGE = 'Loading permissions...'
+export const NO_PERMISSIONS_MESSAGE = 'No permissions available'

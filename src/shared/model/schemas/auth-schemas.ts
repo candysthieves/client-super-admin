@@ -1,6 +1,7 @@
 import { z } from 'zod'
 import { ErrorStatus } from '@/shared/config/api/error-status'
 import { PASSWORD_PATTERN, PASSWORD_PATTERN_MESSAGE } from '../../constants'
+import { AdminPersonStatus } from '../../types'
 
 export const emailSchema = z
   .string()
@@ -34,6 +35,7 @@ export const accessTokenResponseSchema = z.object({
 })
 
 export const loginResponseSchema = accessTokenResponseSchema
+export const adminPersonStatusSchema = z.enum(AdminPersonStatus)
 
 export type ErrorMessageResponse = z.infer<typeof errorMessageSchema>
 export type ApiErrorResponse = z.infer<typeof apiErrorResponseSchema>
@@ -41,3 +43,4 @@ export type AccessTokenResponse = z.infer<typeof accessTokenResponseSchema>
 export type LoginResponse = z.infer<typeof loginResponseSchema>
 export type LoginRequest = z.infer<typeof loginSchema>
 export type LoginField = keyof LoginRequest
+// export type UserStatus = z.infer<typeof userStatusSchema> // is not used yet

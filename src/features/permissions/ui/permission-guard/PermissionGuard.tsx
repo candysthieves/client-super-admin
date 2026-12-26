@@ -2,7 +2,7 @@
 'use client'
 
 import type { ReactNode } from 'react'
-import type { Permission } from '../../model/types'
+import { Permission } from '@/shared/types'
 import { usePermissions } from '../../model/use-permissions'
 
 type Props = {

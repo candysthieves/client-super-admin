@@ -1,0 +1,42 @@
+@use '@/shared/ui/styles/mixins' as *;
+
+.postPreview {
+  position: relative;
+
+  overflow: hidden;
+  display: block;
+
+  aspect-ratio: 1 / 1;
+  border-radius: 0.125rem;
+
+  background: transparent;
+  outline: none;
+
+  &:focus-visible {
+    box-shadow: 0 0 0 2px var(--color-accent-500);
+  }
+
+  &:hover .postImage {
+    transform: scale(1.03);
+    opacity: 0.75;
+  }
+}
+
+.postImage {
+  @include transition-basic(opacity, transform);
+
+  object-fit: cover;
+}
+
+.postPlaceholder {
+  display: grid;
+  place-items: center;
+
+  @include width-height(100%);
+
+  font-size: clamp(1.5rem, 5vw, 3rem);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-light-100);
+
+  background: linear-gradient(135deg, var(--color-accent-700), var(--color-dark-100));
+}
