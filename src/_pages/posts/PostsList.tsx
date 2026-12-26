@@ -1,9 +1,9 @@
 import { Suspense } from 'react'
-import { PostsGrid } from '@/widgets/posts-grid'
+import { PostsGrid, PostsGridSkeleton } from '@/widgets/posts-grid'
 
 export const PostsList = () => {
   return (
-    <Suspense>
+    <Suspense fallback={<PostsGridSkeleton />}>
       <PostsGrid />
     </Suspense>
   )

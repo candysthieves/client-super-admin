@@ -109,3 +109,15 @@
     min-height: 0;
   }
 }
+
+.skeletonAvatar {
+  @include width-height(2.25rem);
+
+  flex-shrink: 0;
+  line-height: 0;
+}
+
+.skeletonTime {
+  height: 1rem;
+  line-height: 1;
+}
