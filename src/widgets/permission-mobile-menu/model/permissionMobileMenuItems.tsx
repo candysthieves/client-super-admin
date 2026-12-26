@@ -1,6 +1,13 @@
 import type { ReactNode } from 'react'
-import { CreditCardOutline, ImageOutline, Person, TrendingUp } from '@candy.thieves/ui-kit-lumos'
-import { Permissions, type Permission } from '@/features/permissions'
+import {
+  CreditCardOutline,
+  ImageOutline,
+  Layers,
+  Person,
+  TrendingUp,
+} from '@candy.thieves/ui-kit-lumos'
+import type { Permission } from '@/shared/types'
+import { PERMISSIONS } from '@/shared/constants'
 
 type MenuItem = {
   id: string
@@ -21,7 +28,7 @@ export const permissionMobileMenuItems: PermissionMenuItem[] = [
     icon: <Person />,
     id: 'users list',
     label: 'Users list',
-    permission: Permissions.UsersRead,
+    permission: PERMISSIONS.UsersRead,
   },
   {
     activeIcon: <TrendingUp />,
@@ -30,7 +37,7 @@ export const permissionMobileMenuItems: PermissionMenuItem[] = [
     id: 'statistics',
     label: 'Statistics',
     // permission: Permissions.StatisticsRead,
-    permission: Permissions.AllSuperAdmin, // ToDo change later to Permissions.StatisticsRead
+    permission: PERMISSIONS.AllSuperAdmin, // ToDo change later to Permissions.StatisticsRead
   },
 
   {
@@ -39,7 +46,7 @@ export const permissionMobileMenuItems: PermissionMenuItem[] = [
     icon: <CreditCardOutline />,
     id: 'payments list',
     label: 'PaymentsList list',
-    permission: Permissions.PaymentsRead,
+    permission: PERMISSIONS.PaymentsRead,
   },
   {
     activeIcon: <ImageOutline />,
@@ -47,6 +54,14 @@ export const permissionMobileMenuItems: PermissionMenuItem[] = [
     icon: <ImageOutline />,
     id: 'posts list',
     label: 'Posts list',
-    permission: Permissions.PostsRead,
+    permission: PERMISSIONS.PostsRead,
+  },
+  {
+    activeIcon: <Layers />,
+    href: '/permissions',
+    icon: <Layers />,
+    id: 'permissions',
+    label: 'Permissions',
+    permission: PERMISSIONS.RolesManage,
   },
 ]

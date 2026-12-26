@@ -6,9 +6,9 @@ import { Suspense, useCallback, useEffect, useMemo, useState } from 'react'
 import {
   type BanReasonSelectOption,
   BanUserConfirmModal,
+  USER_ACCESS_CONTROL_ACTION,
   useBanReasons,
   useBanUser,
-  USER_ACCESS_CONTROL_ACTION,
   useUnBanUser,
 } from '@/features/ban-user'
 import { DeleteUserConfirmModal, useDeleteUser } from '@/features/delete-user'
@@ -16,7 +16,7 @@ import { useVerifyUser } from '@/features/verify-user'
 import { useDebounce } from '@/shared/lib/hooks'
 import { SortDirection, UserSortBy } from '@/shared/types'
 import { Search } from '@/shared/ui'
-import type { ActionHandlers, SortState, TableUser, UsersTableQuery } from '../model/types'
+import type { ActionHandlers, TableUser, SortState, UsersTableQuery } from '../model/types'
 import { DEFAULT_PAGE, USER_STATUS_FILTER_OPTIONS } from '../model/constants'
 import {
   createUsersTableQuery,

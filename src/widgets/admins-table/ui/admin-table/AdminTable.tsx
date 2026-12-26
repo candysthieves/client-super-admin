@@ -1,0 +1,99 @@
+'use client'
+
+import { Select } from '@candy.thieves/ui-kit-lumos'
+import { usePathname, useRouter, useSearchParams } from 'next/navigation'
+import { useState } from 'react'
+import { useProvidePermissions } from '@/features/provide-permissions/model/mutations'
+import { useGetAllPermissions } from '@/features/provide-permissions/model/queries'
+import { ManagePermissionsModal } from '@/features/provide-permissions/ui/manage-permissions-modal'
+import { AdminPerson, AdminPersonStatus, ProvidePermissionsRequest } from '@/shared/types'
+import type { AdminPersonFilter } from '../../model/types'
+import { ADMIN_FILTER_QUERY_PARAMETER, ADMIN_PERSON_FILTER_OPTIONS } from '../../model/constants'
+import s from './AdminTable.module.scss'
+import { AdminTableContent } from './AdminTableContent'
+
+export const AdminTable = () => {
+  const router = useRouter()
+  const pathname = usePathname()
+  const searchParams = useSearchParams()
+
+  const [selectedModerator, setSelectedModerator] = useState<AdminPerson | null>(null)
+
+  const { data: permissions, isPending: isPermissionsPending } = useGetAllPermissions()
+
+  const { mutate: providePermissions, isPending: isManaging } = useProvidePermissions({
+    moderatorId: String(selectedModerator?.id ?? ''),
+  })
+
+  const queryFilter = searchParams.get(ADMIN_FILTER_QUERY_PARAMETER)
+
+  const adminFilter: AdminPersonFilter =
+    queryFilter === AdminPersonStatus.Admin || queryFilter === AdminPersonStatus.Moderator
+      ? queryFilter
+      : 'all'
+
+  const handleAdminFilterChange = (value: string) => {
+    const params = new URLSearchParams(searchParams.toString())
+
+    if (value === 'all') {
+      params.delete(ADMIN_FILTER_QUERY_PARAMETER)
+    } else {
+      params.set(ADMIN_FILTER_QUERY_PARAMETER, value)
+    }
+
+    const queryString = params.toString()
+
+    router.replace(queryString ? `${pathname}?${queryString}` : pathname, {
+      scroll: false,
+    })
+  }
+
+  const showPermissionsControlModal = (admin: AdminPerson) => {
+    setSelectedModerator(admin)
+  }
+
+  const handleConfirmManagePermissions = (data: ProvidePermissionsRequest) => {
+    if (!selectedModerator) return
+
+    providePermissions(data, {
+      onSuccess: () => {
+        setSelectedModerator(null)
+      },
+    })
+  }
+
+  const handleCloseManagePermissions = () => {
+    if (isManaging) return
+
+    setSelectedModerator(null)
+  }
+
+  return (
+    <div className={s.permissionsContent}>
+      <Select
+        className={s.statusSelect}
+        options={ADMIN_PERSON_FILTER_OPTIONS}
+        value={adminFilter}
+        onValueChange={handleAdminFilterChange}
+      />
+
+      <AdminTableContent
+        adminFilter={adminFilter}
+        showPermissionsControlAction={showPermissionsControlModal}
+      />
+
+      {selectedModerator && (
+        <ManagePermissionsModal
+          key={selectedModerator.id} // is used to remount ManagePermissionsModal on moderator change to update current moderator's permissions
+          moderator={selectedModerator}
+          permissions={permissions ?? []}
+          open={!!selectedModerator}
+          isManagePending={isManaging}
+          isPermissionsPending={isPermissionsPending}
+          onCloseAction={handleCloseManagePermissions}
+          onConfirmAction={handleConfirmManagePermissions}
+        />
+      )}
+    </div>
+  )
+}

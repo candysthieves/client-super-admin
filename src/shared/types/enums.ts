@@ -3,6 +3,11 @@ import type {
   UserSortBy as GraphQLUserSortBy,
 } from '@/shared/api/graphql/generated/graphql'
 
+export enum AdminPersonStatus {
+  Admin = 'ADMIN',
+  Moderator = 'MODERATOR',
+}
+
 export const SortDirection = {
   Asc: 'ASC',
   Desc: 'DESC',

@@ -1,4 +1,6 @@
 export * from './schemas/auth-schemas'
 export * from './schemas/delete-user-schemas'
 export * from './schemas/ban-user-schemas'
+export * from './schemas/permission-schemas'
+export * from './schemas/provide-permissions-schemas'
 export * from './schemas/verify-user-schemas'

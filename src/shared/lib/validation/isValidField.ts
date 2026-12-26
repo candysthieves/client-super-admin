@@ -3,6 +3,7 @@ import type {
   BanUserErrorField,
   DeleteUserErrorField,
   LoginErrorField,
+  ProvidePermissionsErrorField,
   VerifyUserErrorField,
 } from '@/shared/types'
 // isValidErrorLoginField !== isValidLoginField согласно ответам от бэкенда => далее будут две разных функции-валидатора:
@@ -13,6 +14,7 @@ import {
   VALID_LOGIN_ERROR_FIELDS,
   VALID_LOGIN_FIELDS,
   VALID_VERIFY_USER_ERROR_FIELDS,
+  VALID_PROVIDE_PERMISSION_ERROR_FIELDS,
 } from '@/shared/constants'
 
 export const isValidErrorLoginField = (field: string): field is LoginErrorField => {
@@ -37,4 +39,11 @@ export const isValidBanUserField = (field: string): field is BanUserErrorField =
 // используем для проверки Domain ошибки при verify/unverify user from users list
 export const isValidVerifyUserField = (field: string): field is VerifyUserErrorField => {
   return VALID_VERIFY_USER_ERROR_FIELDS.includes(field as VerifyUserErrorField)
+}
+
+// используем для проверки Domain / Validation ошибок при provide permissions
+export const isValidProvidePermissionsField = (
+  field: string
+): field is ProvidePermissionsErrorField => {
+  return VALID_PROVIDE_PERMISSION_ERROR_FIELDS.includes(field as ProvidePermissionsErrorField)
 }
