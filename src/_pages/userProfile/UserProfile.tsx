@@ -1,15 +1,19 @@
 'use client'
 
-import type { UserProfile as UserProfileProps } from '@/shared/types'
-import { useUserQuery } from '@/entities/user'
+import { Suspense } from 'react'
+import type { UserDetailsPart } from '@/widgets/user-details/model'
+import { UserProfileContent } from './UserProfileContent'
+import { UserProfileSkeleton } from './UserProfileSkeleton'
 
-export function UserProfile({ userId }: UserProfileProps) {
-  const { data, error } = useUserQuery(Number(userId))
+export type UserProfileParams = {
+  userId: string
+  part?: UserDetailsPart
+}
 
-  if (!data.user) {
-    // т.к. по контракту от бэкенд user может быть null в ответе
-    return <div>User not found</div>
-  }
-
-  return <div>{data.user.username}</div>
+export function UserProfile({ userId, part }: UserProfileParams) {
+  return (
+    <Suspense fallback={<UserProfileSkeleton />}>
+      <UserProfileContent userId={userId} part={part} />
+    </Suspense>
+  )
 }

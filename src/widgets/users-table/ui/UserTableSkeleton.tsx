@@ -10,8 +10,8 @@ import {
   TableRow,
 } from '@candy.thieves/ui-kit-lumos'
 import Skeleton from 'react-loading-skeleton'
+import { DEFAULT_PAGE_SIZE } from '@/shared/constants'
 import { SortArrows } from '@/shared/ui'
-import { DEFAULT_PAGE_SIZE } from '../model/constants'
 import s from './UserTable.module.scss'
 
 const SortableHeader = ({ label }: { label: string }) => {

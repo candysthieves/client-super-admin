@@ -1,4 +1,5 @@
-import type { LoginErrorField } from '@/shared/types'
+import type { SortDirection as GraphQLSortDirection } from '../api/graphql/generated/graphql'
+import { type LoginErrorField, SortDirection } from '../types'
 
 export const APP_NAME = 'LumosSuperAdmin'
 export const NEXT_PUBLIC_API_URL = process.env.NEXT_PUBLIC_API_URL
@@ -17,8 +18,10 @@ export const VALID_DELETE_USER_ERROR_FIELDS = ['userId', 'Admin'] as const
 export const VALID_BAN_USER_ERROR_FIELDS = ['userId', 'Admin'] as const
 export const VALID_VERIFY_USER_ERROR_FIELDS = ['userId', 'Admin'] as const
 export const VALID_PROVIDE_PERMISSION_ERROR_FIELDS = ['permissions'] as const
+export const VALID_DELETE_POST_ERROR_FIELDS = ['postId', 'token', 'Admin'] as const
+export const VALID_EDIT_POST_ERROR_FIELDS = ['postId', 'token', 'Admin'] as const
 
-export const ACCESS_TOKEN_LS_KEY = 'accessToken'
+export const ACCESS_TOKEN_LS_KEY = 'adminAccessToken'
 
 export const SIGN_IN_SUCCESS_TITLE = 'Welcome to Lumos SuperAdmin!'
 export const SIGN_IN_SUCCESS_MESSAGE = 'Authentication Successful'
@@ -29,6 +32,14 @@ export const DOMAIN_LOGIN_ERROR_MESSAGE = 'Invalid email or password'
 export const DOMAIN_LOGIN_NOT_FOUND_ERROR_MESSAGE = 'User or email is not found'
 export const DOMAIN_ADMIN_INVALID_CREDENTIALS_MESSAGE =
   'Access denied: your account does not have administrator or moderator privileges'
+
+export const SORT_DIRECTION_VALUES: readonly GraphQLSortDirection[] = Object.values(SortDirection)
+
+export const DEFAULT_PAYMENTS_TABLE_COLUMNS = 5
+
+export const DEFAULT_PAGE = 1
+export const DEFAULT_PAGE_SIZE = 8
+export const PAGE_SIZE_OPTIONS = [8, 16, 24]
 
 // Список доступных permissions
 export const PERMISSIONS = {

@@ -17,11 +17,11 @@ import {
   TableRow,
 } from '@candy.thieves/ui-kit-lumos'
 import { useUsersQuery } from '@/entities/user'
+import { DEFAULT_PAGE_SIZE, PAGE_SIZE_OPTIONS } from '@/shared/constants'
 import { formatDate } from '@/shared/lib'
 import { SortDirection, UserSortBy } from '@/shared/types'
 import { SortArrows } from '@/shared/ui'
 import type { ActionHandlers, TableUser, UserStatusFilter, UsersTableQuery } from '../model/types'
-import { DEFAULT_PAGE_SIZE, PAGE_SIZE_OPTIONS } from '../model/constants'
 import s from './UserTable.module.scss'
 
 const STATUS_FILTER_TO_IS_BANNED: Record<UserStatusFilter, boolean | undefined> = {

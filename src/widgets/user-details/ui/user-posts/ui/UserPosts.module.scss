@@ -1,0 +1,76 @@
+@use '@/shared/ui/styles/mixins' as *;
+
+.postsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+
+  @include media-desktop {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  @include media-tablet {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include media-tablet-small {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5rem;
+  }
+}
+
+.toolbar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 1rem;
+}
+
+.sortSelect {
+  min-width: 10rem;
+  margin-bottom: 0.75rem;
+}
+
+%posts-block {
+  margin-bottom: 2.5rem;
+}
+
+.postsContent {
+  @extend %posts-block;
+}
+
+.emptyPosts {
+  @extend %posts-block;
+
+  min-height: 14rem;
+  text-align: center;
+}
+
+.noPostsMessage {
+  text-align: center;
+}
+
+.pagination {
+  margin-top: 2.5rem;
+}
+
+// UserPostsSkeleton
+.skeletonPost {
+  aspect-ratio: 1;
+  width: 100%;
+  border-radius: 0.5rem;
+
+  background: var(--color-dark-300);
+
+  animation: skeleton-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes skeleton-pulse {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
