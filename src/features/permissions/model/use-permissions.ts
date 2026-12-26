@@ -1,8 +1,8 @@
 'use client'
 
 import { useAuth } from '@/features/auth/me'
-import type { Permission } from './types'
-import { Permissions } from './permissions'
+import { PERMISSIONS } from '@/shared/constants'
+import { Permission } from '@/shared/types'
 
 export const usePermissions = () => {
   const { user, isSessionResolved } = useAuth()
@@ -13,7 +13,7 @@ export const usePermissions = () => {
     if (!userPermissions) return false
 
     return (
-      userPermissions.includes(Permissions.AllSuperAdmin) || userPermissions.includes(permission)
+      userPermissions.includes(PERMISSIONS.AllSuperAdmin) || userPermissions.includes(permission)
     )
   }
 

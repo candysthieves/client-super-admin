@@ -1,5 +1,11 @@
 import type { ReactNode } from 'react'
-import { CreditCardOutline, ImageOutline, Person, TrendingUp } from '@candy.thieves/ui-kit-lumos'
+import {
+  CreditCardOutline,
+  ImageOutline,
+  Layers,
+  Person,
+  TrendingUp,
+} from '@candy.thieves/ui-kit-lumos'
 
 type NavigationItem = {
   id: string
@@ -38,5 +44,12 @@ export const mobileMenuItems: NavigationItem[] = [
     icon: <ImageOutline />,
     id: 'posts list',
     label: 'Posts list',
+  },
+  {
+    activeIcon: <Layers />,
+    href: '/permissions',
+    icon: <Layers />,
+    id: 'permissions',
+    label: 'Permissions',
   },
 ]

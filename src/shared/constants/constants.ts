@@ -16,7 +16,8 @@ export const VALID_LOGIN_FIELDS = ['email', 'password'] as const
 export const VALID_LOGIN_ERROR_FIELDS: LoginErrorField[] = ['email', 'credentials'] as const
 export const VALID_DELETE_USER_ERROR_FIELDS = ['userId', 'Admin'] as const
 export const VALID_BAN_USER_ERROR_FIELDS = ['userId', 'Admin'] as const
-export const VALID_VERIFY_USER_ERROR_FIELDS = ['userId', 'token', 'Admin'] as const
+export const VALID_VERIFY_USER_ERROR_FIELDS = ['userId', 'Admin'] as const
+export const VALID_PROVIDE_PERMISSION_ERROR_FIELDS = ['permissions'] as const
 export const VALID_DELETE_POST_ERROR_FIELDS = ['postId', 'token', 'Admin'] as const
 export const VALID_EDIT_POST_ERROR_FIELDS = ['postId', 'token', 'Admin'] as const
 
@@ -39,3 +40,51 @@ export const DEFAULT_PAYMENTS_TABLE_COLUMNS = 5
 export const DEFAULT_PAGE = 1
 export const DEFAULT_PAGE_SIZE = 8
 export const PAGE_SIZE_OPTIONS = [8, 16, 24]
+
+// Список доступных permissions
+export const PERMISSIONS = {
+  // Users
+  UsersRead: 'users:read',
+  UsersDelete: 'users:delete',
+  UsersBlock: 'users:block',
+  UsersUnblock: 'users:unblock',
+  // Posts
+  PostsRead: 'posts:read',
+  PostsDelete: 'posts:delete',
+  // Payments
+  PaymentsRead: 'payments:read',
+  // Statistics
+  // StatisticsRead: 'statistics:read', // ToDO: add later
+  // Other
+  PremiumGrant: 'premium:grant',
+  VerificationApprove: 'verification:approve',
+  RolesManage: 'roles:manage',
+  AuditRead: 'audit:read',
+  // Special
+  AllSuperAdmin: 'X',
+} as const
+
+// // Moderator
+// users:read
+// users:block
+// users:unblock
+// posts:read
+// posts:delete
+// // Admin
+// users:read
+// users:delete
+// users:block
+// users:unblock
+// posts:read
+// posts:delete
+// payments:read
+// premium:grant
+// verification:approve
+// roles:manage
+
+// permissions используются для:
+// Sidebar - Отображение доступных разделов
+// Routes	- Проверка доступа к страницам
+// Components	- Отображение доступных компонентов
+// Buttons - Управление доступностью действий
+// API - Проверка полномочий на сервере (со стороны backend)

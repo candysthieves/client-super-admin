@@ -6,9 +6,9 @@ import { Suspense, useCallback, useEffect, useMemo, useState } from 'react'
 import {
   type BanReasonSelectOption,
   BanUserConfirmModal,
+  USER_ACCESS_CONTROL_ACTION,
   useBanReasons,
   useBanUser,
-  USER_ACCESS_CONTROL_ACTION,
   useUnBanUser,
 } from '@/features/ban-user'
 import { DeleteUserConfirmModal, useDeleteUser } from '@/features/delete-user'
