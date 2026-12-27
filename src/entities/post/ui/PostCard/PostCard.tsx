@@ -37,7 +37,7 @@ export const PostCard = ({ post, href, userName, avatarUrl, action }: Props) => 
   const imageWrapperRef = useRef<HTMLDivElement>(null)
   const [isExpanded, setIsExpanded] = useState(false)
   const [imageWidth, setImageWidth] = useState(0)
-  const timeAgo = useTimeAgo(post.createdAt)
+  const timeAgo = useTimeAgo(String(post.createdAt))
   const slides = useMemo(
     () => (post.images ?? []).filter(image => image !== null).map(image => image.url),
     [post.images]

@@ -1,5 +1,4 @@
-export const DEFAULT_PAGE = 1
-export const DEFAULT_PAGE_SIZE = 8
-export const PAGE_SIZE_OPTIONS = [8, 16, 24]
 export const BAN_ICON_SIZE = 24
 export const EMPTY_POSTS_TEXT = 'No posts found'
+export const POSTS_ERROR_TEXT = 'Failed to load posts. Please try again later'
+export const BAN_STATUS_ERROR_TEXT = 'Failed to check the user status. Please try again'
