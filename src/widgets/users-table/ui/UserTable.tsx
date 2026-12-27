@@ -3,18 +3,28 @@
 import { Select } from '@candy.thieves/ui-kit-lumos'
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 import { Suspense, useCallback, useEffect, useMemo, useState } from 'react'
+import {
+  type BanReasonSelectOption,
+  BanUserConfirmModal,
+  USER_ACCESS_CONTROL_ACTION,
+  useBanReasons,
+  useBanUser,
+  useUnBanUser,
+} from '@/features/ban-user'
 import { DeleteUserConfirmModal, useDeleteUser } from '@/features/delete-user'
 import { useVerifyUser } from '@/features/verify-user'
+import { DEFAULT_PAGE } from '@/shared/constants'
 import { getNextSortState } from '@/shared/lib'
 import { useDebounce } from '@/shared/lib/hooks'
 import { UserSortBy } from '@/shared/types'
 import { Search } from '@/shared/ui'
 import type { ActionHandlers, TableUser, UsersTableQuery } from '../model/types'
-import { DEFAULT_PAGE, USER_STATUS_FILTER_OPTIONS } from '../model/constants'
+import { DEFAULT_USER_DETAILS_PART } from '../../user-details/model'
+import { USER_STATUS_FILTER_OPTIONS } from '../model/constants'
 import {
   createUsersTableQuery,
-  parseUserStatusFilter,
   parseUsersTableQuery,
+  parseUserStatusFilter,
 } from '../model/url-query'
 import s from './UserTable.module.scss'
 import { UserTableContent } from './UserTableContent'
@@ -26,10 +36,18 @@ export const UserTable = () => {
   const searchParams = useSearchParams()
   const query = useMemo(() => parseUsersTableQuery(searchParams), [searchParams])
   const [searchValue, setSearchValue] = useState(query.search)
-  const [selectedUser, setSelectedUser] = useState<null | TableUser>(null)
   const debouncedSearchValue = useDebounce(searchValue)
+  const [selectedDeleteUser, setSelectedDeleteUser] = useState<null | TableUser>(null)
+  const [selectedBanUser, setSelectedBanUser] = useState<null | TableUser>(null)
+  const {
+    data: reasons,
+    isPending: isBanReasonsPending,
+    isError: isBanReasonsError,
+  } = useBanReasons()
   const { mutate: deleteUser, isPending: isDeleting } = useDeleteUser()
   const { mutate: verifyUser } = useVerifyUser()
+  const { mutate: banUser, isPending: isBanning } = useBanUser(selectedBanUser?.id ?? '')
+  const { mutate: unBanUser, isPending: isUnBanning } = useUnBanUser(selectedBanUser?.id ?? '')
 
   const navigateToQuery = useCallback(
     (nextQuery: UsersTableQuery) => {
@@ -44,26 +62,68 @@ export const UserTable = () => {
     navigateToQuery({ ...query, page: DEFAULT_PAGE, search: debouncedSearchValue })
   }, [debouncedSearchValue, navigateToQuery, query])
 
+  const banReasonSelectOptions = useMemo<BanReasonSelectOption[]>(
+    () =>
+      reasons?.map(reason => ({
+        id: reason.id,
+        value: String(reason.id),
+        label: reason.name,
+      })) ?? [],
+    [reasons]
+  )
+
   const handleDeleteUser = (user: TableUser) => {
-    setSelectedUser(user)
+    setSelectedDeleteUser(user)
   }
 
   const handleConfirmDelete = () => {
-    if (!selectedUser) return
+    if (!selectedDeleteUser) return
 
-    deleteUser(selectedUser.id, {
+    deleteUser(selectedDeleteUser.id, {
       onSettled: () => {
-        setSelectedUser(null)
+        setSelectedDeleteUser(null)
       },
     })
   }
 
-  const handleToggleBan = (user: TableUser) => {
-    const action = user.isBanned ? 'Unban' : 'Ban'
+  const handleConfirmBan = (reasonId: string) => {
+    if (!selectedBanUser) return
 
-    console.log(
-      `${action} user: id=${user.id}, username=${user.username}, isBanned=${user.isBanned}`
+    banUser(
+      { reasonId: Number(reasonId) },
+      {
+        onSettled: () => {
+          setSelectedBanUser(null)
+        },
+      }
     )
+  }
+
+  const handleConfirmUnBan = () => {
+    if (!selectedBanUser) return
+
+    unBanUser(undefined, {
+      onSettled: () => {
+        setSelectedBanUser(null)
+      },
+    })
+  }
+
+  const handleConfirmBanAction = (reasonId?: string) => {
+    if (!selectedBanUser) return
+
+    if (selectedBanUser.isBanned) {
+      handleConfirmUnBan()
+      return
+    }
+
+    if (!reasonId) return
+
+    handleConfirmBan(reasonId)
+  }
+
+  const handleToggleBan = (user: TableUser) => {
+    setSelectedBanUser(user)
   }
 
   const handleToggleVerify = (user: TableUser) => {
@@ -71,7 +131,7 @@ export const UserTable = () => {
   }
 
   const handleMoreInformation = (userId: string) => {
-    router.push(`/users/${userId}`)
+    router.push(`/users/${userId}?part=${DEFAULT_USER_DETAILS_PART}`)
   }
 
   const handleSort = (field: UserSortBy) => {
@@ -105,6 +165,10 @@ export const UserTable = () => {
     onToggleVerify: handleToggleVerify,
   }
 
+  const userAccessControlAction = selectedBanUser?.isBanned
+    ? USER_ACCESS_CONTROL_ACTION.unban
+    : USER_ACCESS_CONTROL_ACTION.ban
+
   return (
     <>
       <div className={s.toolbar}>
@@ -135,11 +199,23 @@ export const UserTable = () => {
       </Suspense>
 
       <DeleteUserConfirmModal
-        userName={selectedUser?.username}
-        open={!!selectedUser}
+        userName={selectedDeleteUser?.username}
+        open={!!selectedDeleteUser}
         isPending={isDeleting}
-        onClose={() => setSelectedUser(null)}
-        onConfirm={handleConfirmDelete}
+        onCloseAction={() => setSelectedDeleteUser(null)}
+        onConfirmAction={handleConfirmDelete}
+      />
+
+      <BanUserConfirmModal
+        userName={selectedBanUser?.username}
+        open={!!selectedBanUser}
+        mode={userAccessControlAction}
+        isBanPending={isBanning || isUnBanning}
+        onCloseAction={() => setSelectedBanUser(null)}
+        onConfirmAction={handleConfirmBanAction}
+        options={banReasonSelectOptions}
+        isReasonsPending={isBanReasonsPending}
+        isReasonsError={isBanReasonsError}
       />
     </>
   )

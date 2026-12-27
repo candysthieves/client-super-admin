@@ -1,17 +1,21 @@
 'use client'
 
-import { Header } from '@candy.thieves/ui-kit-lumos'
+import { HeaderSuperAdmin } from '@candy.thieves/ui-kit-lumos'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useState } from 'react'
 import { LogoutModal } from '@/features/auth/logout'
 import { useAuth } from '@/features/auth/me'
 import { mobileHeaderItems } from '@/shared/navigation'
+import { AdminPersonStatus } from '@/shared/types'
+import { STATUS } from '../model'
 
 export const AppHeader = () => {
-  const { isAuthenticated } = useAuth()
+  const { user, isAuthenticated } = useAuth()
   const router = useRouter()
   const [logoutOpen, setLogoutOpen] = useState(false)
+
+  const status = user?.status === AdminPersonStatus.Admin ? STATUS.admin : STATUS.moderator
 
   const signInHandler = () => {
     router.push('/sign-in')
@@ -23,9 +27,11 @@ export const AppHeader = () => {
 
   return (
     <>
-      <Header
+      <HeaderSuperAdmin
         isAuthenticated={isAuthenticated}
-        brandName={'Lumos SuperAdmin'}
+        brandName={'Lumos'}
+        brandNameSubtitle={'SuperAdmin'}
+        roleTitle={status}
         mobileAuthenticatedMenuItems={authenticatedMenuItems}
         onLogInClick={signInHandler}
         showNotifications={false}

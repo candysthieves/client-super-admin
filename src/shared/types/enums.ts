@@ -1,8 +1,14 @@
 import type {
   AdminPaymentSortBy as GraphQLAdminPaymentSortBy,
   SortDirection as GraphQLSortDirection,
+  UserPaymentSortBy as GraphQLUserPaymentSortBy,
   UserSortBy as GraphQLUserSortBy,
 } from '@/shared/api/graphql/generated/graphql'
+
+export enum AdminPersonStatus {
+  Admin = 'ADMIN',
+  Moderator = 'MODERATOR',
+}
 
 export const SortDirection = {
   Asc: 'ASC',
@@ -27,3 +33,12 @@ export const UserSortBy = {
 } as const satisfies Record<string, GraphQLUserSortBy>
 
 export type UserSortBy = GraphQLUserSortBy
+
+export const UserPaymentsSortBy = {
+  PaymentDate: 'PAYMENT_DATE',
+  PaymentService: 'PAYMENT_SERVICE',
+  Price: 'PRICE',
+  SubscriptionType: 'SUBSCRIPTION_TYPE',
+} as const satisfies Record<string, GraphQLUserPaymentSortBy>
+
+export type UserPaymentsSortBy = GraphQLUserPaymentSortBy

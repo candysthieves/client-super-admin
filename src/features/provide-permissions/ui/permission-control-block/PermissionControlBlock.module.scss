@@ -1,0 +1,49 @@
+@use '@/shared/ui/styles/mixins' as *;
+
+.permissionsScroll {
+  flex-shrink: 1;
+  height: 50vh;
+  min-height: 0;
+}
+
+.permissionsList {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.permissionItem {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0.75rem;
+}
+
+.permissionItem input {
+  cursor: pointer;
+  flex-shrink: 0;
+  margin-top: 0.25rem;
+}
+
+.permissionItem input:disabled {
+  cursor: not-allowed;
+}
+
+.permissionItem {
+  & input:disabled {
+    cursor: not-allowed;
+  }
+}
+
+.permissionInfo {
+  display: flex;
+  flex-direction: column;
+}
+
+.permissionCode {
+  font-weight: 600;
+  color: var(--color-success-500);
+}
+
+.permissionSuperAdmin {
+  color: var(--color-danger-500);
+}

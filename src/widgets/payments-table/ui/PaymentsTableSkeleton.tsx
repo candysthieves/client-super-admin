@@ -47,7 +47,7 @@ export const PaymentsTableSkeleton = ({
             {Array.from({ length: rowCount }).map((_, index) => (
               <TableRow key={index}>
                 <TableCell>
-                  <div className={s.userCell}>
+                  <span className={s.userCell}>
                     <Skeleton
                       circle
                       className={s.alignMiddle}
@@ -55,7 +55,7 @@ export const PaymentsTableSkeleton = ({
                       width={'2.25rem'}
                     />
                     <Skeleton className={s.alignMiddle} height={'1rem'} width={'8rem'} />
-                  </div>
+                  </span>
                 </TableCell>
                 <TableCell>
                   <Skeleton className={s.alignMiddle} height={'1rem'} width={'4.5rem'} />

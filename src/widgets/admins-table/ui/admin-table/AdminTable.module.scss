@@ -1,0 +1,25 @@
+@use '@/shared/ui/styles/mixins' as *;
+
+.permissionsContent {
+  margin: 3rem 0;
+}
+
+.statusSelect {
+  margin-bottom: 2rem;
+}
+
+%status {
+  font-weight: bold;
+}
+
+.adminStatus {
+  @extend %status;
+
+  color: var(--color-danger-500);
+}
+
+.moderatorStatus {
+  @extend %status;
+
+  color: var(--color-accent-500);
+}

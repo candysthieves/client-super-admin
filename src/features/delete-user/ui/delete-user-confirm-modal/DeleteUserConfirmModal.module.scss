@@ -1,5 +1,9 @@
 @use '@/shared/ui/styles/mixins' as *;
 
+.modal {
+  width: min($modal-width-m, calc(100vw - 2rem));
+}
+
 .content {
   display: flex;
   flex-direction: column;

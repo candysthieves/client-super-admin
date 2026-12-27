@@ -1,0 +1,33 @@
+@use '@/shared/ui/styles/mixins' as *;
+
+.editForm {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+
+  width: 100%;
+  min-height: 0;
+}
+
+.descriptionSection {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.descriptionInput {
+  width: 100%;
+}
+
+.counter {
+  align-self: flex-end;
+}
+
+.actions {
+  @include flex(flex, flex-end, center);
+
+  gap: 0.75rem;
+  margin-top: auto;
+  padding-top: 1rem;
+}

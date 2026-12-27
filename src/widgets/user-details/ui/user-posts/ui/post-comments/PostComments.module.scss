@@ -1,0 +1,25 @@
+@use '@/shared/ui/styles/mixins' as *;
+
+.commentsBlock {
+  @include flex(flex, flex-start, none);
+
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 1rem;
+}
+
+.emptyComments {
+  @include flex(flex, center, center);
+
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 0.5rem;
+  height: 100%;
+}
+
+@include media-tablet {
+  .commentsBlock {
+    gap: 1rem;
+    padding: 0.75rem;
+  }
+}
