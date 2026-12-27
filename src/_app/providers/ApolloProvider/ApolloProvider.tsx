@@ -7,8 +7,8 @@ import {
   ApolloNextAppProvider,
   InMemoryCache,
 } from '@apollo/client-integration-nextjs'
-import { apolloAuthLink } from '@/shared/api/graphql'
-import { createApolloErrorLink } from '@/shared/api/graphql'
+import { Kind } from 'graphql'
+import { apolloAuthLink, createApolloErrorLink, createApolloWsLink } from '@/shared/api/graphql'
 import { handleApolloGraphQLError } from './apolloErrorHandler'
 
 function makeClient() {
@@ -33,6 +33,16 @@ function makeClient() {
     onGraphQLError: handleApolloGraphQLError,
   })
 
+  const terminatingLink = ApolloLink.split(
+    operation =>
+      operation.query.definitions.some(
+        definition =>
+          definition.kind === Kind.OPERATION_DEFINITION && definition.operation === 'subscription'
+      ),
+    createApolloWsLink(uri),
+    ApolloLink.from([apolloAuthLink, httpLink])
+  )
+
   return new ApolloClient({
     cache: new InMemoryCache(),
 
@@ -47,7 +57,7 @@ function makeClient() {
     // },
     // //
 
-    link: ApolloLink.from([errorLink, apolloAuthLink, httpLink]),
+    link: ApolloLink.from([errorLink, terminatingLink]),
   })
 }
 
