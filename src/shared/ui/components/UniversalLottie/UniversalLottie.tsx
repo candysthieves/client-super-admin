@@ -7,7 +7,7 @@ const LottiePlayer = dynamic(
   { ssr: false } // Отключаем SSR только для самого тяжелого плеера
 )
 
-export type LottieAnimationName = 'payment' | 'robot-404-fixed' | 'went-wrong'
+export type LottieAnimationName = 'forbidden403' | 'payment' | 'robot-404-fixed' | 'went-wrong'
 
 interface UniversalLottieProps {
   animationName: LottieAnimationName
