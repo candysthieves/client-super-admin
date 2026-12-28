@@ -21,7 +21,7 @@ export default function GlobalError({ error, reset }: GlobalErrorProps) {
       <UniversalLottie animationName={'went-wrong'} className={s.animationWrapperError} />
 
       <div className={s.actions}>
-        <Button as={Link} href={'/'} variant={'secondary'}>
+        <Button as={Link} href={'/users'} variant={'secondary'}>
           Go to home
         </Button>
       </div>
