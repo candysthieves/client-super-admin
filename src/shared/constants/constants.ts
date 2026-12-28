@@ -54,7 +54,7 @@ export const PERMISSIONS = {
   // Payments
   PaymentsRead: 'payments:read',
   // Statistics
-  // StatisticsRead: 'statistics:read', // ToDO: add later
+  StatisticsRead: 'statistics:read',
   // Other
   PremiumGrant: 'premium:grant',
   VerificationApprove: 'verification:approve',
