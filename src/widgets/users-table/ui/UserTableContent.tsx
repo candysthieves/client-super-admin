@@ -62,7 +62,12 @@ const getActionItems = (
     ? [
         {
           id: 'toggle-verify',
-          icon: <Paid size={18} />,
+          icon: (
+            <Paid
+              size={18}
+              color={user.isVerified ? 'var(--color-dark-100)' : 'var(--color-accent-100)'}
+            />
+          ),
           label: user.isVerified ? 'Unverify user' : 'Verify user',
           onSelect: () => handlers.onToggleVerify(user),
         },
