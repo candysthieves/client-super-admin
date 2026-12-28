@@ -26,8 +26,7 @@ export const LogoutModal = ({ open, onClose, onSuccess }: LogoutModalProps) => {
           message: 'You have been successfully signed out. See you soon!',
         })
 
-        // router.replace('/sign-in')
-        router.replace('/')
+        router.replace('/sign-in')
       },
     })
   }

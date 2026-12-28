@@ -9,11 +9,11 @@ export const ProtectedShellContent = ({ children }: { children: ReactNode }) => 
   const router = useRouter()
   const { isAuthenticated, isHydrated, isLoading, isSessionResolved } = useAuth()
 
-  const isPublicRoute = pathname === '/'
+  const isPublicRoute = pathname === '/sign-in'
 
   useEffect(() => {
     if (isSessionResolved && !isAuthenticated && !isPublicRoute) {
-      router.replace('/')
+      router.replace('/sign-in')
     }
   }, [isSessionResolved, isAuthenticated, isPublicRoute, router])
 

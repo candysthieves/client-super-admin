@@ -14,10 +14,11 @@ import {
 import { DeleteUserConfirmModal, useDeleteUser } from '@/features/delete-user'
 import { useVerifyUser } from '@/features/verify-user'
 import { DEFAULT_PAGE } from '@/shared/constants'
+import { getNextSortState } from '@/shared/lib'
 import { useDebounce } from '@/shared/lib/hooks'
-import { SortDirection, UserSortBy } from '@/shared/types'
+import { UserSortBy } from '@/shared/types'
 import { Search } from '@/shared/ui'
-import type { ActionHandlers, SortState, TableUser, UsersTableQuery } from '../model/types'
+import type { ActionHandlers, TableUser, UsersTableQuery } from '../model/types'
 import { DEFAULT_USER_DETAILS_PART } from '../../user-details/model'
 import { USER_STATUS_FILTER_OPTIONS } from '../model/constants'
 import {
@@ -134,17 +135,10 @@ export const UserTable = () => {
   }
 
   const handleSort = (field: UserSortBy) => {
-    let sort: SortState = { field, direction: SortDirection.Asc }
-
-    if (query.sort?.field === field) {
-      sort =
-        query.sort.direction === SortDirection.Asc ? { field, direction: SortDirection.Desc } : null
-    }
-
     navigateToQuery({
       ...query,
       page: DEFAULT_PAGE,
-      sort,
+      sort: getNextSortState(query.sort, field),
     })
   }
 

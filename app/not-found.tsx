@@ -15,7 +15,7 @@ export default function NotFound() {
           Oops! The page you are looking for doesn’t exist or has been moved.
         </Typography>
 
-        <Button as={Link} href={'/'} variant={'outlined'}>
+        <Button as={Link} href={'/users'} variant={'outlined'}>
           Back to Home
         </Button>
       </div>

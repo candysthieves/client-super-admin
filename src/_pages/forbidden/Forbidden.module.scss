@@ -1,0 +1,31 @@
+@use '@/shared/ui/styles/mixins' as *;
+
+.content {
+  @include flex(flex, center, center);
+
+  flex-direction: column;
+  gap: 1rem;
+
+  width: 100%;
+  max-width: 25rem;
+
+  text-align: center;
+
+  @include media-mobile {
+    gap: 0.75rem;
+  }
+}
+
+.animation {
+  @include width-height(20rem);
+
+  @include media-mobile {
+    @include width-height(15rem);
+
+    margin-bottom: 0.5rem;
+  }
+}
+
+.actions {
+  margin-top: 0.5rem;
+}
