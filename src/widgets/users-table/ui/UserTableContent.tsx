@@ -17,9 +17,10 @@ import {
   TableRow,
 } from '@candy.thieves/ui-kit-lumos'
 import { useUsersQuery } from '@/entities/user'
-import { DEFAULT_PAGE_SIZE, PAGE_SIZE_OPTIONS } from '@/shared/constants'
+import { usePermissions } from '@/features/permissions'
+import { DEFAULT_PAGE_SIZE, PAGE_SIZE_OPTIONS, PERMISSIONS } from '@/shared/constants'
 import { formatDate } from '@/shared/lib'
-import { SortDirection, UserSortBy } from '@/shared/types'
+import { type Permission, SortDirection, UserSortBy } from '@/shared/types'
 import { SortArrows } from '@/shared/ui'
 import type { ActionHandlers, TableUser, UserStatusFilter, UsersTableQuery } from '../model/types'
 import s from './UserTable.module.scss'
@@ -30,35 +31,54 @@ const STATUS_FILTER_TO_IS_BANNED: Record<UserStatusFilter, boolean | undefined> 
   notBlocked: false,
 }
 
-const getActionItems = (user: TableUser, handlers: ActionHandlers) => [
-  {
-    id: 'delete-user',
-    icon: <PersonRemoveOutline size={18} />,
-    label: 'Delete User',
-    onSelect: () => handlers.onDeleteUser(user),
-  },
-  {
-    id: 'toggle-ban',
-    icon: user.isBanned ? <BlockOutline size={18} /> : <Block size={18} />,
-    label: user.isBanned ? 'Unban in the system' : 'Ban in the system',
-    onSelect: () => handlers.onToggleBan(user),
-  },
-  {
-    id: 'toggle-verify',
-    icon: user.isVerified ? (
-      <Paid color={'var(--color-dark-100)'} size={18} />
-    ) : (
-      <Paid color={'var(--color-accent-100)'} size={18} />
-    ),
-    label: user.isVerified ? 'Unverify user' : 'Verify user',
-    onSelect: () => handlers.onToggleVerify(user),
-  },
-  {
-    id: 'more-information',
-    icon: <MoreHorizontalOutline size={18} />,
-    label: 'More Information',
-    onSelect: () => handlers.onMoreInformation(user.id),
-  },
+const getActionItems = (
+  user: TableUser,
+  handlers: ActionHandlers,
+  can: (permission: Permission) => boolean
+) => [
+  ...(can(PERMISSIONS.UsersDelete)
+    ? [
+        {
+          id: 'delete-user',
+          icon: <PersonRemoveOutline size={18} />,
+          label: 'Delete User',
+          onSelect: () => handlers.onDeleteUser(user),
+        },
+      ]
+    : []),
+
+  ...(can(user.isBanned ? PERMISSIONS.UsersUnblock : PERMISSIONS.UsersBlock)
+    ? [
+        {
+          id: 'toggle-ban',
+          icon: user.isBanned ? <BlockOutline size={18} /> : <Block size={18} />,
+          label: user.isBanned ? 'Unban in the system' : 'Ban in the system',
+          onSelect: () => handlers.onToggleBan(user),
+        },
+      ]
+    : []),
+
+  ...(can(PERMISSIONS.VerificationApprove)
+    ? [
+        {
+          id: 'toggle-verify',
+          icon: <Paid size={18} />,
+          label: user.isVerified ? 'Unverify user' : 'Verify user',
+          onSelect: () => handlers.onToggleVerify(user),
+        },
+      ]
+    : []),
+
+  ...(can(PERMISSIONS.UsersRead)
+    ? [
+        {
+          id: 'more-information',
+          icon: <MoreHorizontalOutline size={18} />,
+          label: 'More Information',
+          onSelect: () => handlers.onMoreInformation(user.id),
+        },
+      ]
+    : []),
 ]
 
 type UserTableContentProps = {
@@ -77,6 +97,8 @@ export const UserTableContent = ({
   onPageSizeChange,
 }: UserTableContentProps) => {
   const { page, pageSize } = query
+  const { can, isReady } = usePermissions()
+
   const { data } = useUsersQuery({
     page,
     pageSize,
@@ -158,10 +180,12 @@ export const UserTableContent = ({
                     </TableCell>
                     <TableCell>{formatDate(String(user.createdAt))}</TableCell>
                     <TableCell className={s.actionsCell}>
-                      <ActionMenu
-                        ariaLabel={`Actions for ${user.username}`}
-                        items={getActionItems(user, actionHandlers)}
-                      />
+                      {isReady && (
+                        <ActionMenu
+                          ariaLabel={`Actions for ${user.username}`}
+                          items={getActionItems(user, actionHandlers, can)}
+                        />
+                      )}
                     </TableCell>
                   </TableRow>
                 ))
