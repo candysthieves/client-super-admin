@@ -10,7 +10,7 @@ type BackToButtonProps = {
   icon?: ReactNode
 }
 
-export const BackToButton = ({ title = 'Back', href = '/', icon }: BackToButtonProps) => {
+export const BackToButton = ({ title = 'Back', href = '/users', icon }: BackToButtonProps) => {
   const [isHovered, setIsHovered] = useState(false)
 
   const backToButtonStyles = {

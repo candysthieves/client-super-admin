@@ -2,7 +2,9 @@
 
 .pageWrapper {
   @include flex(flex, center, center);
-  @include width-height(100%, 100vh); // check when the layout with header be added
 
+  width: 100%;
+  min-height: calc(100vh - #{$header-height});
+  padding: 1.5rem 0;
   background-color: var(--color-dark-900);
 }

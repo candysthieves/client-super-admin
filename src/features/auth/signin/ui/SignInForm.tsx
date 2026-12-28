@@ -39,7 +39,7 @@ export const SignInForm = () => {
           message: SIGN_IN_SUCCESS_MESSAGE,
         })
 
-        router.replace('/')
+        router.replace('/users')
       },
 
       onError: (error: unknown) => {
