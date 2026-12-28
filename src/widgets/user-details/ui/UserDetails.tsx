@@ -1,4 +1,4 @@
-import { Avatar, Block, Typography } from '@candy.thieves/ui-kit-lumos'
+import { Avatar, Block, Paid, Typography } from '@candy.thieves/ui-kit-lumos'
 import type { GetUserQuery } from '@/shared/api/graphql/generated/graphql'
 import { formatDate } from '@/shared/lib'
 import s from './UserDetails.module.scss'
@@ -27,9 +27,17 @@ export const UserDetails = ({ user }: UserDetailsProps) => {
             <Typography variant={'h2'}>
               {user.firstName} {user.lastName}
             </Typography>
-            {user.isBanned && <Block size={18} color={'var(--color-danger-500)'} />}
           </div>
-          <Typography variant={'link'}>{user.username}</Typography>
+
+          <div className={s.userName}>
+            <Typography variant={'h2'}>
+              <Typography variant={'link'}>{user.username}</Typography>
+            </Typography>
+            <div className={s.userStatusBadges}>
+              {user.isVerified && <Paid color={'var(--color-accent-100)'} size={18} />}
+              {user.isBanned && <Block size={18} color={'var(--color-danger-500)'} />}
+            </div>
+          </div>
         </div>
       </div>
 
