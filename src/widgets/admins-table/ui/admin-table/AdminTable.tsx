@@ -3,9 +3,11 @@
 import { Select } from '@candy.thieves/ui-kit-lumos'
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 import { useState } from 'react'
+import { usePermissions } from '@/features/permissions'
 import { useProvidePermissions } from '@/features/provide-permissions/model/mutations'
 import { useGetAllPermissions } from '@/features/provide-permissions/model/queries'
 import { ManagePermissionsModal } from '@/features/provide-permissions/ui/manage-permissions-modal'
+import { PERMISSIONS } from '@/shared/constants'
 import { AdminPerson, AdminPersonStatus, ProvidePermissionsRequest } from '@/shared/types'
 import type { AdminPersonFilter } from '../../model/types'
 import { ADMIN_FILTER_QUERY_PARAMETER, ADMIN_PERSON_FILTER_OPTIONS } from '../../model/constants'
@@ -16,11 +18,13 @@ export const AdminTable = () => {
   const router = useRouter()
   const pathname = usePathname()
   const searchParams = useSearchParams()
-
   const [selectedModerator, setSelectedModerator] = useState<AdminPerson | null>(null)
+  const { can, isReady } = usePermissions()
 
-  const { data: permissions, isPending: isPermissionsPending } = useGetAllPermissions()
+  const canManageRoles = isReady && can(PERMISSIONS.RolesManage)
 
+  const { data: permissions, isPending: isPermissionsPending } =
+    useGetAllPermissions(canManageRoles)
   const { mutate: providePermissions, isPending: isManaging } = useProvidePermissions({
     moderatorId: String(selectedModerator?.id ?? ''),
   })
@@ -78,6 +82,7 @@ export const AdminTable = () => {
       />
 
       <AdminTableContent
+        canManageRoles={canManageRoles}
         adminFilter={adminFilter}
         showPermissionsControlAction={showPermissionsControlModal}
       />

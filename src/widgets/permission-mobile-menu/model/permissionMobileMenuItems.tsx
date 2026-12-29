@@ -36,10 +36,8 @@ export const permissionMobileMenuItems: PermissionMenuItem[] = [
     icon: <TrendingUp />,
     id: 'statistics',
     label: 'Statistics',
-    // permission: Permissions.StatisticsRead,
-    permission: PERMISSIONS.AllSuperAdmin, // ToDo change later to Permissions.StatisticsRead
+    permission: PERMISSIONS.StatisticsRead,
   },
-
   {
     activeIcon: <CreditCardOutline />,
     href: '/payments',
@@ -62,6 +60,6 @@ export const permissionMobileMenuItems: PermissionMenuItem[] = [
     icon: <Layers />,
     id: 'permissions',
     label: 'Permissions',
-    permission: PERMISSIONS.RolesManage,
+    permission: PERMISSIONS.RolesRead,
   },
 ]

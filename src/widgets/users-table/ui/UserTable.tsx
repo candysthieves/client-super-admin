@@ -12,8 +12,9 @@ import {
   useUnBanUser,
 } from '@/features/ban-user'
 import { DeleteUserConfirmModal, useDeleteUser } from '@/features/delete-user'
+import { usePermissions } from '@/features/permissions'
 import { useVerifyUser } from '@/features/verify-user'
-import { DEFAULT_PAGE } from '@/shared/constants'
+import { DEFAULT_PAGE, PERMISSIONS } from '@/shared/constants'
 import { getNextSortState } from '@/shared/lib'
 import { useDebounce } from '@/shared/lib/hooks'
 import { UserSortBy } from '@/shared/types'
@@ -39,11 +40,25 @@ export const UserTable = () => {
   const debouncedSearchValue = useDebounce(searchValue)
   const [selectedDeleteUser, setSelectedDeleteUser] = useState<null | TableUser>(null)
   const [selectedBanUser, setSelectedBanUser] = useState<null | TableUser>(null)
+  const { can, canAny, isReady } = usePermissions()
+
+  const canUserBlock = isReady && can(PERMISSIONS.UsersBlock)
+  const canAnyInActionMenu =
+    isReady &&
+    canAny([
+      PERMISSIONS.UsersRead,
+      PERMISSIONS.UsersDelete,
+      PERMISSIONS.UsersBlock,
+      PERMISSIONS.UsersUnblock,
+      PERMISSIONS.VerificationApprove,
+    ])
+
   const {
     data: reasons,
     isPending: isBanReasonsPending,
     isError: isBanReasonsError,
-  } = useBanReasons()
+  } = useBanReasons(canUserBlock)
+
   const { mutate: deleteUser, isPending: isDeleting } = useDeleteUser()
   const { mutate: verifyUser } = useVerifyUser()
   const { mutate: banUser, isPending: isBanning } = useBanUser(selectedBanUser?.id ?? '')
@@ -188,9 +203,12 @@ export const UserTable = () => {
           value={query.statusFilter}
         />
       </div>
-      <Suspense fallback={<UserTableSkeleton rowCount={query.pageSize} />}>
+      <Suspense
+        fallback={<UserTableSkeleton rowCount={query.pageSize} showActions={canAnyInActionMenu} />}
+      >
         <UserTableContent
           actionHandlers={actionHandlers}
+          showActions={canAnyInActionMenu}
           onPageChange={handlePageChange}
           onPageSizeChange={handlePageSizeChange}
           onSort={handleSort}
