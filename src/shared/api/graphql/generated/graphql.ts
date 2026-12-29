@@ -39,7 +39,12 @@ export type PostsSubscription = {
       description: string
       createdAt: unknown
       updatedAt: unknown
-      user: { userId: string; username: string; avatarPreviewUrl: { url: string } | null }
+      user: {
+        userId: string
+        username: string
+        isBanned: boolean
+        avatarPreviewUrl: { url: string } | null
+      }
       images: Array<{ fileId: string; url: string; width: number; height: number } | null> | null
       preview: { fileId: string; url: string; width: number; height: number } | null
     }>
@@ -150,12 +155,6 @@ export type GetUsersQuery = {
   }
 }
 
-export type UserBanStatusQueryVariables = Exact<{
-  id: number
-}>
-
-export type UserBanStatusQuery = { user: { id: string; isBanned: boolean } | null }
-
 export const PostsDocument = {
   kind: 'Document',
   definitions: [
@@ -258,6 +257,7 @@ export const PostsDocument = {
                           selections: [
                             { kind: 'Field', name: { kind: 'Name', value: 'userId' } },
                             { kind: 'Field', name: { kind: 'Name', value: 'username' } },
+                            { kind: 'Field', name: { kind: 'Name', value: 'isBanned' } },
                             {
                               kind: 'Field',
                               name: { kind: 'Name', value: 'avatarPreviewUrl' },
@@ -733,46 +733,3 @@ export const GetUsersDocument = {
     },
   ],
 } as unknown as DocumentNode<GetUsersQuery, GetUsersQueryVariables>
-export const UserBanStatusDocument = {
-  kind: 'Document',
-  definitions: [
-    {
-      kind: 'OperationDefinition',
-      operation: 'query',
-      name: { kind: 'Name', value: 'UserBanStatus' },
-      variableDefinitions: [
-        {
-          kind: 'VariableDefinition',
-          variable: { kind: 'Variable', name: { kind: 'Name', value: 'id' } },
-          type: {
-            kind: 'NonNullType',
-            type: { kind: 'NamedType', name: { kind: 'Name', value: 'Int' } },
-          },
-        },
-      ],
-      selectionSet: {
-        kind: 'SelectionSet',
-        selections: [
-          {
-            kind: 'Field',
-            name: { kind: 'Name', value: 'user' },
-            arguments: [
-              {
-                kind: 'Argument',
-                name: { kind: 'Name', value: 'id' },
-                value: { kind: 'Variable', name: { kind: 'Name', value: 'id' } },
-              },
-            ],
-            selectionSet: {
-              kind: 'SelectionSet',
-              selections: [
-                { kind: 'Field', name: { kind: 'Name', value: 'id' } },
-                { kind: 'Field', name: { kind: 'Name', value: 'isBanned' } },
-              ],
-            },
-          },
-        ],
-      },
-    },
-  ],
-} as unknown as DocumentNode<UserBanStatusQuery, UserBanStatusQueryVariables>

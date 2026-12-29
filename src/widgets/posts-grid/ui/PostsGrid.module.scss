@@ -58,3 +58,8 @@
     color: var(--color-accent-500);
   }
 }
+
+.banned,
+.banned:hover {
+  color: var(--color-danger-500);
+}
