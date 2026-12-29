@@ -25,6 +25,7 @@ export const AdminTable = () => {
 
   const { data: permissions, isPending: isPermissionsPending } =
     useGetAllPermissions(canManageRoles)
+
   const { mutate: providePermissions, isPending: isManaging } = useProvidePermissions({
     moderatorId: String(selectedModerator?.id ?? ''),
   })

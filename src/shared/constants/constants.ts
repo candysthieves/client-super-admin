@@ -61,7 +61,7 @@ export const PERMISSIONS = {
   VerificationApprove: 'verification:approve',
   AuditRead: 'audit:read',
   // Permissions
-  RolesRead: 'roles:read', // ToDo: ask backend to add
+  RolesRead: 'roles:read',
   RolesManage: 'roles:manage',
   // Special
   AllSuperAdmin: 'X',
