@@ -15,7 +15,7 @@ import {
 } from '@candy.thieves/ui-kit-lumos'
 import { useUsersQuery } from '@/entities/user'
 import { usePermissions } from '@/features/permissions'
-import { DEFAULT_PAGE_SIZE, PAGE_SIZE_OPTIONS } from '@/shared/constants'
+import { DEFAULT_PAGE_SIZE, PAGE_SIZE_OPTIONS, PERMISSIONS } from '@/shared/constants'
 import { formatDate } from '@/shared/lib'
 import { SortDirection, UserSortBy } from '@/shared/types'
 import { SortArrows } from '@/shared/ui'
@@ -30,6 +30,7 @@ const STATUS_FILTER_TO_IS_BANNED: Record<UserStatusFilter, boolean | undefined> 
 }
 
 type UserTableContentProps = {
+  hasPermission?: boolean
   query: UsersTableQuery
   actionHandlers: ActionHandlers
   showActions?: boolean
@@ -39,6 +40,7 @@ type UserTableContentProps = {
 }
 
 export const UserTableContent = ({
+  hasPermission = false,
   query,
   actionHandlers,
   onSort,
@@ -47,16 +49,19 @@ export const UserTableContent = ({
   onPageSizeChange,
 }: UserTableContentProps) => {
   const { page, pageSize } = query
-  const { can, isReady } = usePermissions()
+  const { can } = usePermissions()
 
-  const { data } = useUsersQuery({
-    page,
-    pageSize,
-    isBanned: STATUS_FILTER_TO_IS_BANNED[query.statusFilter],
-    searchByUsername: query.search || undefined,
-    sortBy: query.sort?.field,
-    sortDirection: query.sort?.direction,
-  })
+  const { data } = useUsersQuery(
+    {
+      page,
+      pageSize,
+      isBanned: STATUS_FILTER_TO_IS_BANNED[query.statusFilter],
+      searchByUsername: query.search || undefined,
+      sortBy: query.sort?.field,
+      sortDirection: query.sort?.direction,
+    },
+    hasPermission
+  )
 
   const users = data?.users.items ?? []
   const totalPages = data?.users.totalPages ?? 1

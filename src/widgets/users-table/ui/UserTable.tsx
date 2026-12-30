@@ -1,6 +1,6 @@
 'use client'
 
-import { Select } from '@candy.thieves/ui-kit-lumos'
+import { Select, Typography } from '@candy.thieves/ui-kit-lumos'
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 import { Suspense, useCallback, useEffect, useMemo, useState } from 'react'
 import {
@@ -40,7 +40,7 @@ export const UserTable = () => {
   const debouncedSearchValue = useDebounce(searchValue)
   const [selectedDeleteUser, setSelectedDeleteUser] = useState<null | TableUser>(null)
   const [selectedBanUser, setSelectedBanUser] = useState<null | TableUser>(null)
-  const { can, canAny, isReady } = usePermissions()
+  const { can, canAny, canAll, isReady } = usePermissions()
 
   const canUserBlock = isReady && can(PERMISSIONS.UsersBlock)
   const canAnyInActionMenu =
@@ -52,6 +52,8 @@ export const UserTable = () => {
       PERMISSIONS.UsersUnblock,
       PERMISSIONS.VerificationApprove,
     ])
+  const hasAllPermissionsToUserList =
+    isReady && canAll([PERMISSIONS.UsersRead, PERMISSIONS.PostsRead, PERMISSIONS.PaymentsRead])
 
   const {
     data: reasons,
@@ -184,6 +186,16 @@ export const UserTable = () => {
     ? USER_ACCESS_CONTROL_ACTION.unban
     : USER_ACCESS_CONTROL_ACTION.ban
 
+  if (!isReady) return null
+
+  if (!hasAllPermissionsToUserList) {
+    return (
+      <Typography color={'var(--color-light-900)'} className={s.emptyMessage} mt={'1.5rem'}>
+        {`Access denied, you need next permissions: ${PERMISSIONS.UsersRead}, ${PERMISSIONS.PostsRead}, ${PERMISSIONS.PaymentsRead}`}
+      </Typography>
+    )
+  }
+
   return (
     <>
       <div className={s.toolbar}>
@@ -207,6 +219,7 @@ export const UserTable = () => {
         fallback={<UserTableSkeleton rowCount={query.pageSize} showActions={canAnyInActionMenu} />}
       >
         <UserTableContent
+          hasPermission={hasAllPermissionsToUserList}
           actionHandlers={actionHandlers}
           showActions={canAnyInActionMenu}
           onPageChange={handlePageChange}
