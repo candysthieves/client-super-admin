@@ -9,12 +9,12 @@ type ErrorProps = {
 
 export default function Error({ reset }: ErrorProps) {
   return (
-    <section role={'alert'}>
-      <Typography variant={'h3'} my={'2rem'}>
-        Failed to load user profile.
+    <section role={'alert'} style={{ textAlign: 'center' }}>
+      <Typography color={'var(--color-light-900'} mt={'2rem'} mb={'3rem'}>
+        Failed to load user profile
       </Typography>
 
-      <Button onClick={reset} variant={'primary'}>
+      <Button onClick={reset} variant={'outlined'}>
         Try again
       </Button>
     </section>

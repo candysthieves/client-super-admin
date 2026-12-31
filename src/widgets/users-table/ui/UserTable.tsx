@@ -31,6 +31,14 @@ import s from './UserTable.module.scss'
 import { UserTableContent } from './UserTableContent'
 import { UserTableSkeleton } from './UserTableSkeleton'
 
+const REQUIRED_USERS_LIST_PERMISSIONS = [
+  PERMISSIONS.UsersRead,
+  PERMISSIONS.PostsRead,
+  PERMISSIONS.PaymentsRead,
+]
+
+const USERS_LIST_PERMISSION_ALERT_MESSAGE = `Access denied, you need next permissions: ${REQUIRED_USERS_LIST_PERMISSIONS.join(', ')}`
+
 export const UserTable = () => {
   const router = useRouter()
   const pathname = usePathname()
@@ -52,8 +60,7 @@ export const UserTable = () => {
       PERMISSIONS.UsersUnblock,
       PERMISSIONS.VerificationApprove,
     ])
-  const hasAllPermissionsToUserList =
-    isReady && canAll([PERMISSIONS.UsersRead, PERMISSIONS.PostsRead, PERMISSIONS.PaymentsRead])
+  const hasAllPermissionsToUserList = isReady && canAll(REQUIRED_USERS_LIST_PERMISSIONS)
 
   const {
     data: reasons,
@@ -191,7 +198,7 @@ export const UserTable = () => {
   if (!hasAllPermissionsToUserList) {
     return (
       <Typography color={'var(--color-light-900)'} className={s.emptyMessage} mt={'1.5rem'}>
-        {`Access denied, you need next permissions: ${PERMISSIONS.UsersRead}, ${PERMISSIONS.PostsRead}, ${PERMISSIONS.PaymentsRead}`}
+        {USERS_LIST_PERMISSION_ALERT_MESSAGE}
       </Typography>
     )
   }
