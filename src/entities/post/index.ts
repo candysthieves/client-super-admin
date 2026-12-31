@@ -1,6 +1,6 @@
 export type * from './model/types'
 export * from './model/lib/utils/getPostImageAreaSize'
-export { PostCard, PostCardSkeleton } from './ui/PostCard'
+export { PostCard, PostCardSkeleton } from './ui/post-card'
 export { PostPreview } from './ui/post-preview/PostPreview'
 export { PostDetails } from './ui/post-details/PostDetails'
 export { usePost } from './api/queries/usePost'

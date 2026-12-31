@@ -23,6 +23,7 @@ export const POSTS_SUBSCRIPTION = graphql(/* GraphQL */ `
         user {
           userId
           username
+          isBanned
           avatarPreviewUrl {
             url
           }

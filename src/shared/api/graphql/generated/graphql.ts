@@ -99,7 +99,12 @@ export type PostsSubscription = {
       description: string
       createdAt: unknown
       updatedAt: unknown
-      user: { userId: string; username: string; avatarPreviewUrl: { url: string } | null }
+      user: {
+        userId: string
+        username: string
+        isBanned: boolean
+        avatarPreviewUrl: { url: string } | null
+      }
       images: Array<{ fileId: string; url: string; width: number; height: number } | null> | null
       preview: { fileId: string; url: string; width: number; height: number } | null
     }>
@@ -592,6 +597,7 @@ export const PostsDocument = {
                           selections: [
                             { kind: 'Field', name: { kind: 'Name', value: 'userId' } },
                             { kind: 'Field', name: { kind: 'Name', value: 'username' } },
+                            { kind: 'Field', name: { kind: 'Name', value: 'isBanned' } },
                             {
                               kind: 'Field',
                               name: { kind: 'Name', value: 'avatarPreviewUrl' },
