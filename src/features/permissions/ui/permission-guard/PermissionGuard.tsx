@@ -34,16 +34,3 @@ export const PermissionGuard = ({
 
   return hasAccess ? children : fallback
 }
-
-// <PermissionGuard permission={Permissions.UsersDelete}>
-//   <Button onClick={handleDelete}>Delete user</Button>
-// </PermissionGuard>
-// or
-// <PermissionGuard
-//   permissions={[
-//     Permissions.UsersBlock,
-//     Permissions.UsersDelete,
-//   ]}
-// >
-//   <UserActions />
-// </PermissionGuard>

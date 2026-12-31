@@ -8,6 +8,15 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: __dirname,
   },
+  async redirects() {
+    return [
+      {
+        source: '/',
+        destination: '/users',
+        permanent: false,
+      },
+    ]
+  },
   images: {
     remotePatterns: [
       { protocol: 'https', hostname: '*.s3.eu-north-1.amazonaws.com' },

@@ -1,4 +1,5 @@
 import type {
+  AdminPaymentSortBy as GraphQLAdminPaymentSortBy,
   SortDirection as GraphQLSortDirection,
   UserPaymentSortBy as GraphQLUserPaymentSortBy,
   UserSortBy as GraphQLUserSortBy,
@@ -15,6 +16,15 @@ export const SortDirection = {
 } as const satisfies Record<string, GraphQLSortDirection>
 
 export type SortDirection = GraphQLSortDirection
+
+export const AdminPaymentSortBy = {
+  Amount: 'AMOUNT',
+  Date: 'DATE',
+  PaymentMethod: 'PAYMENT_METHOD',
+  UserName: 'USERNAME',
+} as const satisfies Record<string, GraphQLAdminPaymentSortBy>
+
+export type AdminPaymentSortBy = GraphQLAdminPaymentSortBy
 
 export const UserSortBy = {
   CreatedAt: 'CREATED_AT',

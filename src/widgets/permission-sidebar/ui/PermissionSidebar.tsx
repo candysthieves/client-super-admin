@@ -19,11 +19,9 @@ export const PermissionSidebar = ({
 
   if (!isReady) return null
 
-  // ToDO: change when permissions will be added
-  // const visibleSidebarItems = permissionSidebarItems.filter(
-  //   ({ permission }) => !permission || can(permission)
-  // )
-  const visibleSidebarItems = permissionSidebarItems
+  const visibleSidebarItems = permissionSidebarItems.filter(
+    ({ permission }) => !permission || can(permission)
+  )
 
   return (
     <aside className={s.sidebar}>

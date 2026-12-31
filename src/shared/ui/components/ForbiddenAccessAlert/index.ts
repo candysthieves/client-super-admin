@@ -1,0 +1,1 @@
+export { ForbiddenAccessAlert } from './ForbiddenAccessAlert'

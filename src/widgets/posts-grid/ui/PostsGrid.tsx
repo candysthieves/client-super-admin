@@ -1,6 +1,6 @@
 'use client'
 
-import { Block, clsx, Pagination } from '@candy.thieves/ui-kit-lumos'
+import { Block, Button, clsx, Pagination } from '@candy.thieves/ui-kit-lumos'
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 import { useEffect, useMemo, useState } from 'react'
 import { type Post, PostCard, usePostsSubscription } from '@/entities/post'
@@ -84,14 +84,14 @@ export const PostsGrid = () => {
             userName={post.user.username}
             avatarUrl={post.user.avatarPreviewUrl?.url}
             action={
-              <button
+              <Button
                 aria-label={post.user.isBanned ? 'Unblock user' : 'Ban user'}
                 className={clsx(s.banButton, post.user.isBanned && s.banned)}
                 onClick={() => setSelectedUser(post.user)}
                 type={'button'}
               >
                 <Block size={BAN_ICON_SIZE} />
-              </button>
+              </Button>
             }
           />
         ))}

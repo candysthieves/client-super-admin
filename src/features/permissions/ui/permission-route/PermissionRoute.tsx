@@ -29,5 +29,3 @@ export const PermissionRoute = ({ permission, children }: Props) => {
 
   return children
 }
-
-// used in payments -> _layout.tsx

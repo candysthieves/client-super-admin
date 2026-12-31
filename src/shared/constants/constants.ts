@@ -50,37 +50,22 @@ export const PERMISSIONS = {
   UsersUnblock: 'users:unblock',
   // Posts
   PostsRead: 'posts:read',
-  PostsDelete: 'posts:delete',
+  PostsDelete: 'posts:delete', // Only client part uses this guard for REST request???
+  PostsEdit: 'posts:edit', // Only client part uses this guard for REST request
   // Payments
   PaymentsRead: 'payments:read',
   // Statistics
-  // StatisticsRead: 'statistics:read', // ToDO: add later
+  StatisticsRead: 'statistics:read',
   // Other
   PremiumGrant: 'premium:grant',
   VerificationApprove: 'verification:approve',
-  RolesManage: 'roles:manage',
   AuditRead: 'audit:read',
+  // Permissions
+  RolesRead: 'roles:read',
+  RolesManage: 'roles:manage',
   // Special
   AllSuperAdmin: 'X',
 } as const
-
-// // Moderator
-// users:read
-// users:block
-// users:unblock
-// posts:read
-// posts:delete
-// // Admin
-// users:read
-// users:delete
-// users:block
-// users:unblock
-// posts:read
-// posts:delete
-// payments:read
-// premium:grant
-// verification:approve
-// roles:manage
 
 // permissions используются для:
 // Sidebar - Отображение доступных разделов

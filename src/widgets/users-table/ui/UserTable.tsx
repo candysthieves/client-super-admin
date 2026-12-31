@@ -1,6 +1,6 @@
 'use client'
 
-import { Select } from '@candy.thieves/ui-kit-lumos'
+import { Select, Typography } from '@candy.thieves/ui-kit-lumos'
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 import { Suspense, useCallback, useEffect, useMemo, useState } from 'react'
 import {
@@ -12,12 +12,14 @@ import {
   useUnBanUser,
 } from '@/features/ban-user'
 import { DeleteUserConfirmModal, useDeleteUser } from '@/features/delete-user'
+import { usePermissions } from '@/features/permissions'
 import { useVerifyUser } from '@/features/verify-user'
-import { DEFAULT_PAGE } from '@/shared/constants'
+import { DEFAULT_PAGE, PERMISSIONS } from '@/shared/constants'
+import { getNextSortState } from '@/shared/lib'
 import { useDebounce } from '@/shared/lib/hooks'
-import { SortDirection, UserSortBy } from '@/shared/types'
+import { UserSortBy } from '@/shared/types'
 import { Search } from '@/shared/ui'
-import type { ActionHandlers, SortState, TableUser, UsersTableQuery } from '../model/types'
+import type { ActionHandlers, TableUser, UsersTableQuery } from '../model/types'
 import { DEFAULT_USER_DETAILS_PART } from '../../user-details/model'
 import { USER_STATUS_FILTER_OPTIONS } from '../model/constants'
 import {
@@ -29,6 +31,14 @@ import s from './UserTable.module.scss'
 import { UserTableContent } from './UserTableContent'
 import { UserTableSkeleton } from './UserTableSkeleton'
 
+const REQUIRED_USERS_LIST_PERMISSIONS = [
+  PERMISSIONS.UsersRead,
+  PERMISSIONS.PostsRead,
+  PERMISSIONS.PaymentsRead,
+]
+
+const USERS_LIST_PERMISSION_ALERT_MESSAGE = `Access denied, you need next permissions: ${REQUIRED_USERS_LIST_PERMISSIONS.join(', ')}`
+
 export const UserTable = () => {
   const router = useRouter()
   const pathname = usePathname()
@@ -38,11 +48,26 @@ export const UserTable = () => {
   const debouncedSearchValue = useDebounce(searchValue)
   const [selectedDeleteUser, setSelectedDeleteUser] = useState<null | TableUser>(null)
   const [selectedBanUser, setSelectedBanUser] = useState<null | TableUser>(null)
+  const { can, canAny, canAll, isReady } = usePermissions()
+
+  const canUserBlock = isReady && can(PERMISSIONS.UsersBlock)
+  const canAnyInActionMenu =
+    isReady &&
+    canAny([
+      PERMISSIONS.UsersRead,
+      PERMISSIONS.UsersDelete,
+      PERMISSIONS.UsersBlock,
+      PERMISSIONS.UsersUnblock,
+      PERMISSIONS.VerificationApprove,
+    ])
+  const hasAllPermissionsToUserList = isReady && canAll(REQUIRED_USERS_LIST_PERMISSIONS)
+
   const {
     data: reasons,
     isPending: isBanReasonsPending,
     isError: isBanReasonsError,
-  } = useBanReasons()
+  } = useBanReasons(canUserBlock)
+
   const { mutate: deleteUser, isPending: isDeleting } = useDeleteUser()
   const { mutate: verifyUser } = useVerifyUser()
   const { mutate: banUser, isPending: isBanning } = useBanUser(selectedBanUser?.id ?? '')
@@ -134,17 +159,10 @@ export const UserTable = () => {
   }
 
   const handleSort = (field: UserSortBy) => {
-    let sort: SortState = { field, direction: SortDirection.Asc }
-
-    if (query.sort?.field === field) {
-      sort =
-        query.sort.direction === SortDirection.Asc ? { field, direction: SortDirection.Desc } : null
-    }
-
     navigateToQuery({
       ...query,
       page: DEFAULT_PAGE,
-      sort,
+      sort: getNextSortState(query.sort, field),
     })
   }
 
@@ -175,6 +193,16 @@ export const UserTable = () => {
     ? USER_ACCESS_CONTROL_ACTION.unban
     : USER_ACCESS_CONTROL_ACTION.ban
 
+  if (!isReady) return null
+
+  if (!hasAllPermissionsToUserList) {
+    return (
+      <Typography color={'var(--color-light-900)'} className={s.emptyMessage} mt={'1.5rem'}>
+        {USERS_LIST_PERMISSION_ALERT_MESSAGE}
+      </Typography>
+    )
+  }
+
   return (
     <>
       <div className={s.toolbar}>
@@ -194,9 +222,13 @@ export const UserTable = () => {
           value={query.statusFilter}
         />
       </div>
-      <Suspense fallback={<UserTableSkeleton rowCount={query.pageSize} />}>
+      <Suspense
+        fallback={<UserTableSkeleton rowCount={query.pageSize} showActions={canAnyInActionMenu} />}
+      >
         <UserTableContent
+          hasPermission={hasAllPermissionsToUserList}
           actionHandlers={actionHandlers}
+          showActions={canAnyInActionMenu}
           onPageChange={handlePageChange}
           onPageSizeChange={handlePageSizeChange}
           onSort={handleSort}

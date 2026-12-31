@@ -5,13 +5,17 @@ import Skeleton from 'react-loading-skeleton'
 import { DEFAULT_ADMIN_PAGE_SIZE } from '../../model/constants'
 import s from './AdminTable.module.scss'
 
+type AdminTableSkeletonProps = {
+  hasActionMenu?: boolean
+}
+
 const SkeletonCell = ({ width }: { width?: string }) => (
   <TableCell>
     <Skeleton className={s.alignMiddle} height={'1rem'} width={width} />
   </TableCell>
 )
 
-export const AdminTableSkeleton = () => {
+export const AdminTableSkeleton = ({ hasActionMenu = false }: AdminTableSkeletonProps) => {
   return (
     <>
       {Array.from({ length: DEFAULT_ADMIN_PAGE_SIZE }).map((_, index) => (
@@ -22,9 +26,11 @@ export const AdminTableSkeleton = () => {
           <SkeletonCell width={'6rem'} />
           <SkeletonCell width={'6rem'} />
 
-          <TableCell>
-            <Skeleton height={'1.5rem'} width={'1.5rem'} />
-          </TableCell>
+          {hasActionMenu && (
+            <TableCell>
+              <Skeleton height={'1.5rem'} width={'1.5rem'} />
+            </TableCell>
+          )}
         </TableRow>
       ))}
     </>

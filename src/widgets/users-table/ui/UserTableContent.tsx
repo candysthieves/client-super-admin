@@ -3,11 +3,8 @@
 import {
   ActionMenu,
   Block,
-  BlockOutline,
-  MoreHorizontalOutline,
   Pagination,
   Paid,
-  PersonRemoveOutline,
   Scroll,
   Table,
   TableBody,
@@ -17,11 +14,13 @@ import {
   TableRow,
 } from '@candy.thieves/ui-kit-lumos'
 import { useUsersQuery } from '@/entities/user'
-import { DEFAULT_PAGE_SIZE, PAGE_SIZE_OPTIONS } from '@/shared/constants'
+import { usePermissions } from '@/features/permissions'
+import { DEFAULT_PAGE_SIZE, PAGE_SIZE_OPTIONS, PERMISSIONS } from '@/shared/constants'
 import { formatDate } from '@/shared/lib'
 import { SortDirection, UserSortBy } from '@/shared/types'
 import { SortArrows } from '@/shared/ui'
-import type { ActionHandlers, TableUser, UserStatusFilter, UsersTableQuery } from '../model/types'
+import type { ActionHandlers, UsersTableQuery, UserStatusFilter } from '../model/types'
+import { getUserListActionItems } from '../model/lib/getUserListActionItems'
 import s from './UserTable.module.scss'
 
 const STATUS_FILTER_TO_IS_BANNED: Record<UserStatusFilter, boolean | undefined> = {
@@ -30,61 +29,39 @@ const STATUS_FILTER_TO_IS_BANNED: Record<UserStatusFilter, boolean | undefined> 
   notBlocked: false,
 }
 
-const getActionItems = (user: TableUser, handlers: ActionHandlers) => [
-  {
-    id: 'delete-user',
-    icon: <PersonRemoveOutline size={18} />,
-    label: 'Delete User',
-    onSelect: () => handlers.onDeleteUser(user),
-  },
-  {
-    id: 'toggle-ban',
-    icon: user.isBanned ? <BlockOutline size={18} /> : <Block size={18} />,
-    label: user.isBanned ? 'Unban in the system' : 'Ban in the system',
-    onSelect: () => handlers.onToggleBan(user),
-  },
-  {
-    id: 'toggle-verify',
-    icon: user.isVerified ? (
-      <Paid color={'var(--color-dark-100)'} size={18} />
-    ) : (
-      <Paid color={'var(--color-accent-100)'} size={18} />
-    ),
-    label: user.isVerified ? 'Unverify user' : 'Verify user',
-    onSelect: () => handlers.onToggleVerify(user),
-  },
-  {
-    id: 'more-information',
-    icon: <MoreHorizontalOutline size={18} />,
-    label: 'More Information',
-    onSelect: () => handlers.onMoreInformation(user.id),
-  },
-]
-
 type UserTableContentProps = {
+  hasPermission?: boolean
   query: UsersTableQuery
   actionHandlers: ActionHandlers
+  showActions?: boolean
   onSort: (field: UserSortBy) => void
   onPageChange: (page: number) => void
   onPageSizeChange: (pageSize: number) => void
 }
 
 export const UserTableContent = ({
+  hasPermission = false,
   query,
   actionHandlers,
   onSort,
+  showActions,
   onPageChange,
   onPageSizeChange,
 }: UserTableContentProps) => {
   const { page, pageSize } = query
-  const { data } = useUsersQuery({
-    page,
-    pageSize,
-    isBanned: STATUS_FILTER_TO_IS_BANNED[query.statusFilter],
-    searchByUsername: query.search || undefined,
-    sortBy: query.sort?.field,
-    sortDirection: query.sort?.direction,
-  })
+  const { can } = usePermissions()
+
+  const { data } = useUsersQuery(
+    {
+      page,
+      pageSize,
+      isBanned: STATUS_FILTER_TO_IS_BANNED[query.statusFilter],
+      searchByUsername: query.search || undefined,
+      sortBy: query.sort?.field,
+      sortDirection: query.sort?.direction,
+    },
+    hasPermission
+  )
 
   const users = data?.users.items ?? []
   const totalPages = data?.users.totalPages ?? 1
@@ -120,7 +97,9 @@ export const UserTableContent = ({
                 {renderSortableHeader('Email', UserSortBy.Email)}
                 {renderSortableHeader('Username', UserSortBy.UserName)}
                 {renderSortableHeader('Date added', UserSortBy.CreatedAt)}
-                <TableHeaderCell className={s.actionsCell}>Actions</TableHeaderCell>
+                {showActions && (
+                  <TableHeaderCell className={s.actionsCell}>Actions</TableHeaderCell>
+                )}
               </TableRow>
             </TableHead>
             <TableBody>
@@ -158,10 +137,12 @@ export const UserTableContent = ({
                     </TableCell>
                     <TableCell>{formatDate(String(user.createdAt))}</TableCell>
                     <TableCell className={s.actionsCell}>
-                      <ActionMenu
-                        ariaLabel={`Actions for ${user.username}`}
-                        items={getActionItems(user, actionHandlers)}
-                      />
+                      {showActions && (
+                        <ActionMenu
+                          ariaLabel={`Actions for ${user.username}`}
+                          items={getUserListActionItems(user, actionHandlers, can)}
+                        />
+                      )}
                     </TableCell>
                   </TableRow>
                 ))
