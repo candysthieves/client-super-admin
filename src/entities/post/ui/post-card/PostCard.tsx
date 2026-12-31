@@ -5,18 +5,18 @@ import Link from 'next/link'
 import { type MouseEvent, type ReactNode, useEffect, useMemo, useRef, useState } from 'react'
 import { useTimeAgo } from '@/shared/lib'
 import type { Post } from '../../model/types'
+import {
+  EXPANDED_CAPTION_LINES,
+  READ_MORE_EXPAND_LABEL,
+  READ_MORE_COLLAPSE_LABEL,
+  EXPANDED_CAPTION_ELLIPSIS,
+  INITIAL_COLLAPSED_LENGTH,
+  IMAGE_WIDTH,
+  IMAGE_HEIGHT,
+  MIN_EXPANDED_IMAGE_HEIGHT,
+} from '../../model/constants'
 import s from './PostCard.module.scss'
 import { useReadMoreClamp } from './useReadMoreClamp'
-
-const EXPANDED_CAPTION_LINES = 8
-const READ_MORE_EXPAND_LABEL = 'Show more'
-const READ_MORE_COLLAPSE_LABEL = 'Hide'
-const EXPANDED_CAPTION_ELLIPSIS = '..'
-const INITIAL_COLLAPSED_LENGTH = 60
-
-const IMAGE_WIDTH = 234
-const IMAGE_HEIGHT = 240
-const MIN_EXPANDED_IMAGE_HEIGHT = 60
 
 type Props = {
   post: Post
