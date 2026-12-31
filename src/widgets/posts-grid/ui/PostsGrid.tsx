@@ -78,7 +78,6 @@ export const PostsGrid = () => {
       <div className={s.grid}>
         {posts.map(post => (
           <PostCard
-            href={`/posts?postId=${post.id}`}
             key={post.id}
             post={post}
             userName={post.user.username}
