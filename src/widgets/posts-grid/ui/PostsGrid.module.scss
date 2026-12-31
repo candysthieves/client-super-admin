@@ -1,0 +1,60 @@
+@use '@/shared/ui/styles/mixins' as *;
+
+.search {
+  margin-top: 3.75rem;
+  margin-bottom: 2.25rem;
+}
+
+.searchSkeleton {
+  display: block;
+  height: 2.25rem;
+  line-height: 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.75rem 0.75rem;
+
+  @include media-tablet-large {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  @include media-tablet {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include media-tablet-small {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.empty {
+  padding: 2rem 1rem;
+  color: var(--color-light-900);
+  text-align: center;
+}
+
+.pagination {
+  margin-top: 2.25rem;
+  margin-bottom: 3rem;
+}
+
+.banButton {
+  @include transition-basic(color);
+
+  cursor: pointer;
+
+  display: flex;
+
+  padding: 0;
+  border: 0;
+
+  color: inherit;
+
+  background: none;
+
+  &:hover {
+    color: var(--color-accent-500);
+  }
+}

@@ -3,7 +3,7 @@ import {
   ImageOutline,
   Layers,
   Person,
-  SidebarItem,
+  type SidebarItem,
   TrendingUp,
 } from '@candy.thieves/ui-kit-lumos'
 import type { Permission } from '@/shared/types'
@@ -28,10 +28,8 @@ export const permissionSidebarItems: PermissionSidebarItem[] = [
     icon: <TrendingUp />,
     id: 'statistics',
     label: 'Statistics',
-    // permission: Permissions.StatisticsRead,
-    permission: PERMISSIONS.AllSuperAdmin, // ToDo change later to Permissions.StatisticsRead
+    permission: PERMISSIONS.StatisticsRead,
   },
-
   {
     activeIcon: <CreditCardOutline />,
     href: '/payments',
@@ -54,27 +52,6 @@ export const permissionSidebarItems: PermissionSidebarItem[] = [
     icon: <Layers />,
     id: 'permissions',
     label: 'Permissions',
-    permission: PERMISSIONS.RolesManage,
+    permission: PERMISSIONS.RolesRead,
   },
 ]
-
-// {
-//   title: 'Premium Management',
-//     href: '/premium',
-//   permission: PERMISSIONS.PREMIUM_GRANT,
-// },
-// {
-//   title: 'Verification',
-//     href: '/verification',
-//   permission: PERMISSIONS.VERIFICATION_APPROVE,
-// },
-// {
-//   title: 'Staff & Roles',
-//     href: '/staff',
-//   permission: PERMISSIONS.ROLES_MANAGE,
-// },
-// {
-//   title: 'Audit Log',
-//     href: '/audit',
-//   permission: PERMISSIONS.AUDIT_READ,
-// },

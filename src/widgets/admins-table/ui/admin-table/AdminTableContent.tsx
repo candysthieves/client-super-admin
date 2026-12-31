@@ -11,9 +11,11 @@ import {
   TableHeaderCell,
   TableRow,
 } from '@candy.thieves/ui-kit-lumos'
+import { usePermissions } from '@/features/permissions'
 import { useGetAllAdmins } from '@/features/provide-permissions/model/queries'
+import { PERMISSIONS } from '@/shared/constants'
 import { formatDate } from '@/shared/lib'
-import { AdminPerson, AdminPersonStatus } from '@/shared/types'
+import { type AdminPerson, AdminPersonStatus } from '@/shared/types'
 import type { AdminPersonFilter } from '../../model/types'
 import {
   ADMIN_TABLE_COLUMN_COUNT,
@@ -26,11 +28,13 @@ import s from './AdminTable.module.scss'
 
 type AdminTableContentProps = {
   adminFilter: AdminPersonFilter
+  canManageRoles?: boolean
   showPermissionsControlAction: (admin: AdminPerson) => void
 }
 
 export const AdminTableContent = ({
   adminFilter,
+  canManageRoles = false,
   showPermissionsControlAction,
 }: AdminTableContentProps) => {
   const status = adminFilter === 'all' ? undefined : adminFilter
@@ -51,12 +55,12 @@ export const AdminTableContent = ({
             <TableHeaderCell>Email</TableHeaderCell>
             <TableHeaderCell>Date added</TableHeaderCell>
             <TableHeaderCell>Date updated</TableHeaderCell>
-            <TableHeaderCell>Actions</TableHeaderCell>
+            {canManageRoles && <TableHeaderCell>Actions</TableHeaderCell>}
           </TableRow>
         </TableHead>
         <TableBody>
           {isAdminsPending ? (
-            <AdminTableSkeleton />
+            <AdminTableSkeleton hasActionMenu={canManageRoles} />
           ) : isAdminsError ? (
             <TableRow>
               <TableCell colSpan={ADMIN_TABLE_COLUMN_COUNT}>
@@ -77,12 +81,14 @@ export const AdminTableContent = ({
                 <TableCell>{admin.email}</TableCell>
                 <TableCell>{formatDate(String(admin.createdAt))}</TableCell>
                 <TableCell>{formatDate(String(admin.updatedAt))}</TableCell>
-                <TableCell>
-                  <ActionMenu
-                    ariaLabel={`Actions for ${admin.email}`}
-                    items={getAdminActionItems({ admin, showPermissionsControlAction })}
-                  />
-                </TableCell>
+                {canManageRoles && (
+                  <TableCell>
+                    <ActionMenu
+                      ariaLabel={`Actions for ${admin.email}`}
+                      items={getAdminActionItems({ admin, showPermissionsControlAction })}
+                    />
+                  </TableCell>
+                )}
               </TableRow>
             ))
           ) : (

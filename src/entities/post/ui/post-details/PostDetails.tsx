@@ -31,7 +31,6 @@ export const PostDetails = ({
 }: PostDetailsProps) => {
   const { id, author, images, description, createdAt } = post
 
-  // const deleteLabel= isDeleted ? 'Delete permanently' : 'Delete Post'
   const deleteLabel = 'Delete Post'
 
   return (
@@ -60,7 +59,6 @@ export const PostDetails = ({
             </div>
           </Link>
 
-          {/* TODO: When the posts backend is connected, restore `const isAuthor = !!user && user.id === post.id` and pass isAuthor here. */}
           {showActions && (
             <PostActionMenu
               onEdit={onEditAction}

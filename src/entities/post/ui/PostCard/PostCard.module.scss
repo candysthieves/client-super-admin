@@ -1,0 +1,123 @@
+@use '@/shared/ui/styles/mixins' as *;
+
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.imageLink {
+  cursor: pointer;
+  display: block;
+  flex-shrink: 0;
+}
+
+.imageWrapper {
+  position: relative;
+
+  overflow: hidden;
+
+  aspect-ratio: 234 / 240;
+  width: 100%;
+  border-radius: 0.125rem;
+
+  @include transition-basic(aspect-ratio);
+
+  > * {
+    @include width-height(100%);
+  }
+
+  img {
+    @include transition-basic(opacity);
+  }
+}
+
+.root[data-expanded='true'] .imageWrapper {
+  aspect-ratio: 234 / 120;
+
+  // carousel arrows, dots and the dots' backdrop
+  button,
+  > * > :has(> button) {
+    display: none;
+  }
+}
+
+.imageLink:hover .imageWrapper img {
+  opacity: 0.7;
+}
+
+.userRow {
+  @include flex(flex, null, center);
+
+  flex-shrink: 0;
+  gap: 0.75rem;
+}
+
+.avatar {
+  flex-shrink: 0;
+}
+
+.username {
+  overflow: hidden;
+  flex-grow: 1;
+
+  min-width: 0;
+
+  // shrinks from 16px at 1280px to 14px at 768px
+  font-size: clamp(var(--font-size-s), 0.65rem + 0.39vw, var(--font-size-m)) !important;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.action {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.time {
+  flex-shrink: 0;
+}
+
+.captionWrapper {
+  overflow: hidden;
+  flex-shrink: 0;
+
+  // always 3 lines, whatever the font size
+  height: 3lh;
+
+  // shrinks from 14px at 1280px to 12px at 768px
+  font-size: clamp(var(--font-size-xs), 0.55rem + 0.39vw, var(--font-size-s));
+  line-height: var(--line-height-l);
+}
+
+.caption {
+  display: block;
+  overflow-wrap: anywhere;
+
+  &,
+  button {
+    font-size: inherit !important;
+    line-height: inherit !important;
+  }
+}
+
+.root[data-expanded='true'] {
+  .captionWrapper {
+    flex-shrink: 1;
+    height: auto;
+    min-height: 0;
+  }
+}
+
+.skeletonAvatar {
+  @include width-height(2.25rem);
+
+  flex-shrink: 0;
+  line-height: 0;
+}
+
+.skeletonTime {
+  height: 1rem;
+  line-height: 1;
+}

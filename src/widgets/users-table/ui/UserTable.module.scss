@@ -76,6 +76,10 @@
   }
 }
 
+.emptyMessage {
+  text-align: center;
+}
+
 .sortButton {
   @include transition-basic(color);
 

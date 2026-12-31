@@ -23,6 +23,8 @@ export const USER_POSTS_SORT_OPTIONS = [
   },
 ]
 
+export const STANDARD_POST_MESSAGE_ALERT = "You don't have permission to access this post"
+
 export const DEFAULT_USER_POSTS_SEARCH_PARAMS =
   `${PROFILE_POSTS_TABLE_QUERY_PARAMS.sortBy}=${DEFAULT_USER_POSTS_SORT_BY}` +
   `&${PROFILE_POSTS_TABLE_QUERY_PARAMS.sortDirection}=${DEFAULT_USER_POSTS_SORT_DIRECTION}`

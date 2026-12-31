@@ -11,7 +11,7 @@ export const Forbidden = () => {
       <Typography variant={'h1'}>Access Forbidden</Typography>
 
       <Typography variant={'body1'} color={'var(--color-light-900)'}>
-        You don’t have permission to access this page.
+        You don’t have permission to access this page
       </Typography>
 
       <div className={s.actions}>

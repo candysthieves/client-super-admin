@@ -14,6 +14,11 @@ import { DEFAULT_PAGE_SIZE } from '@/shared/constants'
 import { SortArrows } from '@/shared/ui'
 import s from './UserTable.module.scss'
 
+type UserTableSkeletonProps = {
+  rowCount?: number
+  showActions?: boolean
+}
+
 const SortableHeader = ({ label }: { label: string }) => {
   return (
     <TableHeaderCell aria-sort={'none'}>
@@ -25,7 +30,10 @@ const SortableHeader = ({ label }: { label: string }) => {
   )
 }
 
-export const UserTableSkeleton = ({ rowCount = DEFAULT_PAGE_SIZE }: { rowCount?: number }) => {
+export const UserTableSkeleton = ({
+  rowCount = DEFAULT_PAGE_SIZE,
+  showActions = false,
+}: UserTableSkeletonProps) => {
   return (
     <div className={s.tableWrapper}>
       <Scroll orientation={'horizontal'}>
@@ -37,7 +45,7 @@ export const UserTableSkeleton = ({ rowCount = DEFAULT_PAGE_SIZE }: { rowCount?:
               <SortableHeader label={'Email'} />
               <SortableHeader label={'Username'} />
               <SortableHeader label={'Date added'} />
-              <TableHeaderCell className={s.actionsCell}>Actions</TableHeaderCell>
+              {showActions && <TableHeaderCell className={s.actionsCell}>Actions</TableHeaderCell>}
             </TableRow>
           </TableHead>
           <TableBody>
@@ -56,9 +64,11 @@ export const UserTableSkeleton = ({ rowCount = DEFAULT_PAGE_SIZE }: { rowCount?:
                 <TableCell>
                   <Skeleton className={s.alignMiddle} height={'1rem'} width={'4.5rem'} />
                 </TableCell>
-                <TableCell className={s.actionsCell}>
-                  <Skeleton className={s.alignMiddle} height={'1.5rem'} width={'1.5rem'} />
-                </TableCell>
+                {showActions && (
+                  <TableCell className={s.actionsCell}>
+                    <Skeleton className={s.alignMiddle} height={'1.5rem'} width={'1.5rem'} />
+                  </TableCell>
+                )}
               </TableRow>
             ))}
           </TableBody>

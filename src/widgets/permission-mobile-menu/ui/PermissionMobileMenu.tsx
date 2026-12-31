@@ -14,11 +14,9 @@ export const PermissionMobileMenu = ({ userId = '', activeMobileMenuId }: Permis
 
   if (!isReady) return null
 
-  // ToDO: change when permissions will be added
-  // const visibleMobileMenuItems = permissionMobileMenuItems.filter(
-  //   ({ permission }) => !permission || can(permission)
-  // )
-  const visibleMobileMenuItems = permissionMobileMenuItems
+  const visibleMobileMenuItems = permissionMobileMenuItems.filter(
+    ({ permission }) => !permission || can(permission)
+  )
 
   return (
     <div className={s.navigation}>

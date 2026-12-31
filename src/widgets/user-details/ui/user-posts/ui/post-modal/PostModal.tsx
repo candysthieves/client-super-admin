@@ -7,6 +7,10 @@ import { ConfirmDeletePostModal } from '@/features/delete-post'
 import { useDeletePost } from '@/features/delete-post/model'
 import { ConfirmCloseModal, PostDescriptionEditForm } from '@/features/edit-post'
 import { useEditPost } from '@/features/edit-post/model'
+import { usePermissions } from '@/features/permissions'
+import { PERMISSIONS } from '@/shared/constants'
+import { ForbiddenAccessAlert } from '@/shared/ui'
+import { STANDARD_POST_MESSAGE_ALERT } from '@/widgets/user-details/ui/user-posts/model'
 import type { InteractOutsideEvent } from '../../../../model'
 import type { PostModalState } from '../../../user-posts/model/types'
 import { PostComments } from '../post-comments/PostComments'
@@ -24,6 +28,13 @@ export const PostModal = ({ postId, open, onClose }: PostModalProps) => {
   const [description, setDescription] = useState('')
   const [isConfirmCloseOpen, setIsConfirmCloseOpen] = useState(false)
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false)
+
+  const { can, canAny, isReady } = usePermissions()
+
+  const canReadPost = isReady && can(PERMISSIONS.PostsRead)
+  const canEditPost = isReady && can(PERMISSIONS.PostsEdit)
+  const canDeletePost = isReady && can(PERMISSIONS.PostsDelete)
+  const canAnyInActionMenu = isReady && canAny([PERMISSIONS.PostsEdit, PERMISSIONS.PostsDelete])
 
   const { data: post, isPending, isError } = usePost(postId)
   const { mutate: deletePost, isPending: isDeleting } = useDeletePost(post?.author.id)
@@ -114,13 +125,17 @@ export const PostModal = ({ postId, open, onClose }: PostModalProps) => {
         open={open}
         onClose={handleClose}
         onInteractOutside={handleInteractOutside}
-        size={'xl'}
+        size={canReadPost ? 'xl' : 'm'}
         closeButtonOutside
         fullSize
         className={s.modal}
       >
         <div className={s.modalContent}>
-          {isPending ? (
+          {!isReady ? (
+            <PostModalSkeleton />
+          ) : !canReadPost ? (
+            <ForbiddenAccessAlert message={STANDARD_POST_MESSAGE_ALERT} />
+          ) : isPending ? (
             <PostModalSkeleton />
           ) : isError || !post ? (
             <Typography variant={'h3'}>Post not found</Typography>
@@ -129,9 +144,9 @@ export const PostModal = ({ postId, open, onClose }: PostModalProps) => {
               post={post}
               onEditAction={handleEditPost}
               onDeleteAction={handleOpenDeleteModal}
-              canEdit={mode === 'view'} // ToDo: add permission guard
-              canDelete // ToDo: add permission guard
-              showActions={mode === 'view'}
+              canEdit={mode === 'view' && canEditPost}
+              canDelete={canDeletePost}
+              showActions={mode === 'view' && canAnyInActionMenu}
               isEditing={mode === 'edit'}
             >
               {mode === 'view' ? (
@@ -149,7 +164,7 @@ export const PostModal = ({ postId, open, onClose }: PostModalProps) => {
             </PostDetails>
           )}
 
-          {(isDeleting || isEditing) && (
+          {canReadPost && (isDeleting || isEditing) && (
             <div className={s.loadSpinner}>
               <CircularProgress size={'lg'} color={'success'} />
             </div>
