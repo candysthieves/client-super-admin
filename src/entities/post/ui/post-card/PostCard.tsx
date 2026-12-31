@@ -1,19 +1,18 @@
 'use client'
 
 import { Avatar, Carousel, ReadMore, Typography } from '@candy.thieves/ui-kit-lumos'
-import Link from 'next/link'
-import { type MouseEvent, type ReactNode, useEffect, useMemo, useRef, useState } from 'react'
+import { type ReactNode, useEffect, useMemo, useRef, useState } from 'react'
 import { useTimeAgo } from '@/shared/lib'
 import type { Post } from '../../model/types'
 import {
-  EXPANDED_CAPTION_LINES,
-  READ_MORE_EXPAND_LABEL,
-  READ_MORE_COLLAPSE_LABEL,
   EXPANDED_CAPTION_ELLIPSIS,
-  INITIAL_COLLAPSED_LENGTH,
-  IMAGE_WIDTH,
+  EXPANDED_CAPTION_LINES,
   IMAGE_HEIGHT,
+  IMAGE_WIDTH,
+  INITIAL_COLLAPSED_LENGTH,
   MIN_EXPANDED_IMAGE_HEIGHT,
+  READ_MORE_COLLAPSE_LABEL,
+  READ_MORE_EXPAND_LABEL,
 } from '../../model/constants'
 import s from './PostCard.module.scss'
 import { useReadMoreClamp } from './useReadMoreClamp'
@@ -21,18 +20,13 @@ import { useReadMoreClamp } from './useReadMoreClamp'
 type Props = {
   post: Post
   /** Where the card leads on click (the post view). Built by the caller, the entity knows no routes. */
-  href: string
   userName: string
   avatarUrl?: null | string
   /** Slot on the right of the author row, e.g. the ban button from features/ban-user. */
   action?: ReactNode
 }
 
-// Clicks on carousel controls (arrows, dots) shouldn't navigate the Link.
-const isInteractiveElementTarget = (target: EventTarget | null) =>
-  target instanceof Element && !!target.closest('button')
-
-export const PostCard = ({ post, href, userName, avatarUrl, action }: Props) => {
+export const PostCard = ({ post, userName, avatarUrl, action }: Props) => {
   const captionWrapperRef = useRef<HTMLDivElement>(null)
   const imageWrapperRef = useRef<HTMLDivElement>(null)
   const [isExpanded, setIsExpanded] = useState(false)
@@ -77,24 +71,13 @@ export const PostCard = ({ post, href, userName, avatarUrl, action }: Props) => 
     collapsedImageHeight - (expandedHeight - collapsedHeight)
   )
 
-  const handleClick = (event: MouseEvent<HTMLAnchorElement>) => {
-    if (isInteractiveElementTarget(event.target)) {
-      event.preventDefault()
-    }
-  }
-
   if (slides.length === 0) {
     return null
   }
 
   return (
     <div className={s.root} data-expanded={isExpanded}>
-      <Link
-        aria-label={`Open post by ${userName}`}
-        className={s.imageLink}
-        href={href}
-        onClick={handleClick}
-      >
+      <div className={s.imageLink}>
         <div
           className={s.imageWrapper}
           ref={imageWrapperRef}
@@ -103,7 +86,8 @@ export const PostCard = ({ post, href, userName, avatarUrl, action }: Props) => 
           {/* Stays mounted while expanded (controls hidden via CSS) to keep the current slide. */}
           <Carousel controlsSize={'s'} slides={slides} />
         </div>
-      </Link>
+      </div>
+
       <div className={s.userRow}>
         <Avatar className={s.avatar} src={avatarUrl ?? ''} userName={userName} />
         <Typography className={s.username} title={userName} variant={'h3'}>
